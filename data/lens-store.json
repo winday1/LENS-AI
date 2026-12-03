@@ -1,0 +1,4952 @@
+{
+  "watchlist": [
+    "BTC/USD",
+    "ETH/USD",
+    "SOL/USD",
+    "EUR/USD",
+    "GBP/USD",
+    "USD/JPY",
+    "XAU/USD",
+    "NASDAQ",
+    "S&P 500"
+  ],
+  "analyses": [
+    {
+      "id": "sig_1796305563427_jplzj",
+      "assetId": "EUR/USD",
+      "symbol": "EUR/USD",
+      "provider": "yahoo",
+      "providerSymbol": "EURUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.0819,
+      "dataTimestamp": "2026-12-03T13:45:34.000Z",
+      "createdAt": "2026-12-03T13:46:03.427Z",
+      "signal": "SELL",
+      "confidence": 88,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "1,08190",
+      "stopLoss": "1,08460",
+      "takeProfit": "1,07622",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL identifiée sur EUR/USD (15m) à 1,08190. Objectif 1,07622, protection 1,08460.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 38.0 avec marge de baisse",
+        "Configuration détectée : Compression Bollinger (Squeeze)"
+      ],
+      "invalidation": "Clôture au-dessus de 1,08460",
+      "indicators": {
+        "rsi14": 37.95268484461073,
+        "macd": {
+          "macd": -0.00011830475119434247,
+          "signal": 0.00007773007611554075,
+          "histogram": -0.00019603482730988324
+        },
+        "ema20": 1.082893492953782,
+        "ema50": 1.0830691116912705,
+        "sma20": 1.0831248342990876,
+        "sma50": 1.0827319264411925,
+        "sma200": 1.0852624398469926,
+        "bollinger": {
+          "upper": 1.084523318046275,
+          "middle": 1.0831248342990876,
+          "lower": 1.0817263505519001
+        },
+        "atr14": 0.00047977869736229165,
+        "volatilityPct": 0.044345947207460885,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.081548810005188,
+          1.081548810005188
+        ],
+        "resistanceLevels": [
+          1.0828369855880737,
+          1.0836584568023682
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796305561742_ea4bj",
+      "assetId": "ETH/USD",
+      "symbol": "ETH/USD",
+      "provider": "binance",
+      "providerSymbol": "ETHUSDT",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1547.06,
+      "dataTimestamp": "2026-12-03T13:46:01.022Z",
+      "createdAt": "2026-12-03T13:46:01.742Z",
+      "signal": "BUY",
+      "confidence": 69,
+      "marketBias": "BULLISH",
+      "setupDetected": "Impulsion / Rebond haussier quantitatif",
+      "entryZone": "1 547,06",
+      "stopLoss": "1 522,34",
+      "takeProfit": "1 598,98",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité BUY identifiée sur ETH/USD (15m) à 1 547,06. Objectif 1 598,98, protection 1 522,34.",
+      "keyFactors": [
+        "Momentum MACD haussier en accélération"
+      ],
+      "invalidation": "Clôture sous 1 522,34",
+      "indicators": {
+        "rsi14": 49.95910897427846,
+        "macd": {
+          "macd": -14.251162522073855,
+          "signal": -20.99398330240283,
+          "histogram": 6.742820780328977
+        },
+        "ema20": 1537.9016955830607,
+        "ema50": 1573.3080025395973,
+        "sma20": 1530.0375,
+        "sma50": 1586.5600000000006,
+        "sma200": 1652.9850500000002,
+        "bollinger": {
+          "upper": 1565.9640566816524,
+          "middle": 1530.0375,
+          "lower": 1494.1109433183474
+        },
+        "atr14": 17.660040487434927,
+        "volatilityPct": 1.1418990971798473,
+        "trend": "BULLISH",
+        "detectedPatterns": [],
+        "supportLevels": [
+          1514.33,
+          1505.87
+        ],
+        "resistanceLevels": [
+          1586.14,
+          1609.43
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796305529765_2q8wq",
+      "assetId": "ETH/USD",
+      "symbol": "ETH/USD",
+      "provider": "binance",
+      "providerSymbol": "ETHUSDT",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1549.04,
+      "dataTimestamp": "2026-12-03T13:45:29.018Z",
+      "createdAt": "2026-12-03T13:45:29.765Z",
+      "signal": "BUY",
+      "confidence": 69,
+      "marketBias": "BULLISH",
+      "setupDetected": "Impulsion / Rebond haussier quantitatif",
+      "entryZone": "1 549,04",
+      "stopLoss": "1 524,49",
+      "takeProfit": "1 600,59",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité BUY identifiée sur ETH/USD (15m) à 1 549,04. Objectif 1 600,59, protection 1 524,49.",
+      "keyFactors": [
+        "Momentum MACD haussier en accélération"
+      ],
+      "invalidation": "Clôture sous 1 524,49",
+      "indicators": {
+        "rsi14": 50.94125618454425,
+        "macd": {
+          "macd": -14.074866225777669,
+          "signal": -20.958724043143597,
+          "histogram": 6.883857817365929
+        },
+        "ema20": 1538.1121717735368,
+        "ema50": 1573.3946692062639,
+        "sma20": 1530.148,
+        "sma50": 1586.6042000000004,
+        "sma200": 1652.9961000000005,
+        "bollinger": {
+          "upper": 1566.2899770350211,
+          "middle": 1530.148,
+          "lower": 1494.0060229649787
+        },
+        "atr14": 17.535040487434927,
+        "volatilityPct": 1.1321986936281236,
+        "trend": "BULLISH",
+        "detectedPatterns": [],
+        "supportLevels": [
+          1514.33,
+          1505.87
+        ],
+        "resistanceLevels": [
+          1586.14,
+          1609.43
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796305498689_uysa5",
+      "assetId": "AAPL",
+      "symbol": "AAPL",
+      "provider": "yahoo",
+      "providerSymbol": "AAPL",
+      "timeframe": "15m",
+      "priceAtAnalysis": 350.95,
+      "dataTimestamp": "2026-12-02T21:00:01.000Z",
+      "createdAt": "2026-12-03T13:44:58.689Z",
+      "signal": "SELL",
+      "confidence": 88,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "350,95",
+      "stopLoss": "352,02",
+      "takeProfit": "348,70",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL identifiée sur AAPL (15m) à 350,95. Objectif 348,70, protection 352,02.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 43.4 avec marge de baisse",
+        "Configuration détectée : Compression Bollinger (Squeeze)"
+      ],
+      "invalidation": "Clôture au-dessus de 352,02",
+      "indicators": {
+        "rsi14": 43.352052238177336,
+        "macd": {
+          "macd": 0.02297183954749471,
+          "signal": 0.07537915439178526,
+          "histogram": -0.05240731484429055
+        },
+        "ema20": 351.4784162750935,
+        "ema50": 351.66292389900667,
+        "sma20": 351.506120300293,
+        "sma50": 351.0910980224609,
+        "sma200": null,
+        "bollinger": {
+          "upper": 352.23214480428703,
+          "middle": 351.506120300293,
+          "lower": 350.78009579629895
+        },
+        "atr14": 0.766173516679008,
+        "volatilityPct": 0.21831414447338143,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          350.5,
+          350.30999755859375
+        ],
+        "resistanceLevels": [
+          351.1300048828125,
+          351.6911926269531
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796305453698_whxhs",
+      "assetId": "USD/JPY",
+      "symbol": "USD/JPY",
+      "provider": "yahoo",
+      "providerSymbol": "USDJPY=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 160.348,
+      "dataTimestamp": "2026-12-03T13:44:00.000Z",
+      "createdAt": "2026-12-03T13:44:13.698Z",
+      "signal": "SELL",
+      "confidence": 75,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "160,348",
+      "stopLoss": "160,749",
+      "takeProfit": "159,506",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL identifiée sur USD/JPY (15m) à 160,348. Objectif 159,506, protection 160,749.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD haussier en accélération",
+        "RSI(14) baissier à 40.2 avec marge de baisse",
+        "Contact bande de Bollinger supérieure (essoufflement)"
+      ],
+      "invalidation": "Clôture au-dessus de 160,749",
+      "indicators": {
+        "rsi14": 40.19251867195786,
+        "macd": {
+          "macd": -0.10686876800787104,
+          "signal": -0.11306353685752349,
+          "histogram": 0.006194768849652449
+        },
+        "ema20": 160.4414415287651,
+        "ema50": 160.60341948878778,
+        "sma20": 160.41815032958985,
+        "sma50": 160.68017974853515,
+        "sma200": 160.74120986938476,
+        "bollinger": {
+          "upper": 160.63983522188488,
+          "middle": 160.41815032958985,
+          "lower": 160.19646543729482
+        },
+        "atr14": 0.11320140968821445,
+        "volatilityPct": 0.07059777208306706,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          160.22500610351562,
+          160.17999267578125
+        ],
+        "resistanceLevels": [
+          160.41299438476562,
+          160.4499969482422
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796305438701_narop",
+      "assetId": "GBP/USD",
+      "symbol": "GBP/USD",
+      "provider": "yahoo",
+      "providerSymbol": "GBPUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.2974,
+      "dataTimestamp": "2026-12-03T13:43:34.000Z",
+      "createdAt": "2026-12-03T13:43:58.701Z",
+      "signal": "SELL",
+      "confidence": 91,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "1,29740",
+      "stopLoss": "1,30064",
+      "takeProfit": "1,29059",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL identifiée sur GBP/USD (15m) à 1,29740. Objectif 1,29059, protection 1,30064.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 46.6 avec marge de baisse",
+        "Contact bande de Bollinger supérieure (essoufflement)"
+      ],
+      "invalidation": "Clôture au-dessus de 1,30064",
+      "indicators": {
+        "rsi14": 46.57987536792465,
+        "macd": {
+          "macd": 0.000013983318710053538,
+          "signal": 0.00008838523748221455,
+          "histogram": -0.00007440191877216101
+        },
+        "ema20": 1.297765061651707,
+        "ema50": 1.2981189021896373,
+        "sma20": 1.297755479812622,
+        "sma50": 1.2975588488578795,
+        "sma200": 1.3008806264400483,
+        "bollinger": {
+          "upper": 1.2994220825947578,
+          "middle": 1.297755479812622,
+          "lower": 1.2960888770304864
+        },
+        "atr14": 0.0006235199028765705,
+        "volatilityPct": 0.04805904219043808,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.2973029613494873,
+          1.2968486547470093
+        ],
+        "resistanceLevels": [
+          1.298060655593872,
+          1.2990386486053467
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796305400433_lhyt7",
+      "assetId": "EUR/USD",
+      "symbol": "EUR/USD",
+      "provider": "yahoo",
+      "providerSymbol": "EURUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.0821,
+      "dataTimestamp": "2026-12-03T13:42:34.000Z",
+      "createdAt": "2026-12-03T13:43:20.433Z",
+      "signal": "SELL",
+      "confidence": 88,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "1,08210",
+      "stopLoss": "1,08481",
+      "takeProfit": "1,07642",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL identifiée sur EUR/USD (15m) à 1,08210. Objectif 1,07642, protection 1,08481.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 39.9 avec marge de baisse",
+        "Configuration détectée : Compression Bollinger (Squeeze)"
+      ],
+      "invalidation": "Clôture au-dessus de 1,08481",
+      "indicators": {
+        "rsi14": 39.863196106692676,
+        "macd": {
+          "macd": -0.00008519111770799448,
+          "signal": 0.00008734261255008972,
+          "histogram": -0.0001725337302580842
+        },
+        "ema20": 1.0829359866052954,
+        "ema50": 1.0830871237061854,
+        "sma20": 1.0831482589244843,
+        "sma50": 1.0827412962913514,
+        "sma200": 1.0852647823095323,
+        "bollinger": {
+          "upper": 1.0844737415874224,
+          "middle": 1.0831482589244843,
+          "lower": 1.0818227762615462
+        },
+        "atr14": 0.00047977869736229165,
+        "volatilityPct": 0.04433634777529142,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.081548810005188,
+          1.081548810005188
+        ],
+        "resistanceLevels": [
+          1.0828369855880737,
+          1.0836584568023682
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796305397607_zi161",
+      "assetId": "BTC/USD",
+      "symbol": "BTC/USD",
+      "provider": "binance",
+      "providerSymbol": "BTCUSDT",
+      "timeframe": "15m",
+      "priceAtAnalysis": 51679.37,
+      "dataTimestamp": "2026-12-03T13:43:17.021Z",
+      "createdAt": "2026-12-03T13:43:17.607Z",
+      "signal": "BUY",
+      "confidence": 72,
+      "marketBias": "BULLISH",
+      "setupDetected": "RSI Survente (29.6)",
+      "entryZone": "51 679,37",
+      "stopLoss": "50 643,22",
+      "takeProfit": "53 855,29",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité BUY identifiée sur BTC/USD (15m) à 51 679,37. Objectif 53 855,29, protection 50 643,22.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD haussier en accélération",
+        "RSI(14) en zone de survente à 29.6",
+        "Configuration détectée : RSI Survente (29.6)"
+      ],
+      "invalidation": "Clôture sous 50 643,22",
+      "indicators": {
+        "rsi14": 29.58713006212878,
+        "macd": {
+          "macd": -1275.3038640770392,
+          "signal": -1324.8402788146445,
+          "histogram": 49.536414737605355
+        },
+        "ema20": 53091.70599183046,
+        "ema50": 55213.16332690936,
+        "sma20": 53054.81149999999,
+        "sma50": 56063.85679999999,
+        "sma200": 59011.01989999998,
+        "bollinger": {
+          "upper": 55768.48509870913,
+          "middle": 53054.81149999999,
+          "lower": 50341.13790129085
+        },
+        "atr14": 740.1076092572714,
+        "volatilityPct": 1.4321142251874808,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "RSI Survente (29.6)"
+        ],
+        "supportLevels": [
+          50855
+        ],
+        "resistanceLevels": [
+          56476.92,
+          57633.1
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796304984276_g0x98",
+      "assetId": "EUR/USD",
+      "symbol": "EUR/USD",
+      "provider": "yahoo",
+      "providerSymbol": "EURUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.0823,
+      "dataTimestamp": "2026-12-03T13:35:33.000Z",
+      "createdAt": "2026-12-03T13:36:24.276Z",
+      "signal": "SELL",
+      "confidence": 88,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "1,08230",
+      "stopLoss": "1,08501",
+      "takeProfit": "1,07662",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL identifiée sur EUR/USD (15m) à 1,08230. Objectif 1,07662, protection 1,08501.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 41.5 avec marge de baisse",
+        "Configuration détectée : Compression Bollinger (Squeeze)"
+      ],
+      "invalidation": "Clôture au-dessus de 1,08501",
+      "indicators": {
+        "rsi14": 41.527688625439964,
+        "macd": {
+          "macd": -0.0000830627073051815,
+          "signal": 0.00008627415052784516,
+          "histogram": -0.00016933685783302667
+        },
+        "ema20": 1.0829370484059513,
+        "ema50": 1.0830873037346704,
+        "sma20": 1.0831482589244843,
+        "sma50": 1.0827412962913514,
+        "sma200": 1.0852647823095323,
+        "bollinger": {
+          "upper": 1.0844737415874224,
+          "middle": 1.0831482589244843,
+          "lower": 1.0818227762615462
+        },
+        "atr14": 0.0004720063733257128,
+        "volatilityPct": 0.043613389311225555,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.0820168256759644,
+          1.081548810005188
+        ],
+        "resistanceLevels": [
+          1.0828369855880737,
+          1.0836584568023682
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796304983989_5vyvm",
+      "assetId": "BTC/USD",
+      "symbol": "BTC/USD",
+      "provider": "binance",
+      "providerSymbol": "BTCUSDT",
+      "timeframe": "1h",
+      "priceAtAnalysis": 51744.93,
+      "dataTimestamp": "2026-12-03T13:36:20.021Z",
+      "createdAt": "2026-12-03T13:36:23.990Z",
+      "signal": "SELL",
+      "confidence": 50,
+      "marketBias": "BEARISH",
+      "setupDetected": "RSI Survente (28.4)",
+      "entryZone": "51989.86 - 52052.24",
+      "stopLoss": "51457.58",
+      "takeProfit": "51152.15",
+      "riskReward": 1.1,
+      "summary": "BTC/USD à court terme : RSI et MACD suggèrent une vente avec un risque élevé",
+      "keyFactors": [
+        "RSI Survente (28.4)",
+        "MACD (-0.24)",
+        "Haut volatilité (209.5)",
+        "Price à l'ouverture de la barre 24h à 51744.93",
+        "Supérieur à la zone d'entrée (51989.86 - 52052.24)"
+      ],
+      "indicators": {
+        "rsi14": 13.841889331890727,
+        "macd": {
+          "macd": -1999.9886919796263,
+          "signal": -1302.6004126785535,
+          "histogram": -697.3882793010728
+        },
+        "ema20": 56021.26172052103,
+        "ema50": 57991.19865695046,
+        "sma20": 56996.77400000001,
+        "sma50": 58887.70560000001,
+        "sma200": 59687.320800000016,
+        "bollinger": {
+          "upper": 62868.54630409492,
+          "middle": 56996.77400000001,
+          "lower": 51125.001695905106
+        },
+        "atr14": 967.0157690529461,
+        "volatilityPct": 1.8688125948821384,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "RSI Survente (13.8)"
+        ],
+        "supportLevels": [],
+        "resistanceLevels": [
+          59639.82,
+          59854.59
+        ]
+      },
+      "status": "INVALIDATED",
+      "deepReport": {
+        "multiTimeframe": [
+          {
+            "timeframe": "15m",
+            "price": 51744.93,
+            "trend": "BEARISH",
+            "rsi14": 29.954481106051006,
+            "macdHistogram": 53.72030077749696,
+            "ema20": 53097.94980135426,
+            "ema50": 55215.734307301514,
+            "volatilityPct": 1.4068675119615996,
+            "candlesCount": 220
+          },
+          {
+            "timeframe": "1h",
+            "price": 51744.93,
+            "trend": "BEARISH",
+            "rsi14": 13.841889331890727,
+            "macdHistogram": -697.3882793010728,
+            "ema20": 56021.26172052103,
+            "ema50": 57991.19865695046,
+            "volatilityPct": 1.8688125948821384,
+            "candlesCount": 220
+          },
+          {
+            "timeframe": "4h",
+            "price": 51742.38,
+            "trend": "BEARISH",
+            "rsi14": 19.24962054762507,
+            "macdHistogram": -871.0973275012981,
+            "ema20": 58161.20523213525,
+            "ema50": 59461.422324548905,
+            "volatilityPct": 2.7369562449999107,
+            "candlesCount": 220
+          },
+          {
+            "timeframe": "1D",
+            "price": 51742.38,
+            "trend": "BEARISH",
+            "rsi14": 16.9400585895456,
+            "macdHistogram": -33.08474844219563,
+            "ema20": 61738.99346595775,
+            "ema50": 68333.54635142404,
+            "volatilityPct": 6.1664570520785915,
+            "candlesCount": 220
+          }
+        ],
+        "cards": [
+          {
+            "id": "market_overview",
+            "title": "Market Overview",
+            "badge": "BTC/USD · 51 744,93",
+            "tone": "negative",
+            "summary": "Cours actuel à 51 744,93 (-13.73% sur 24h).",
+            "details": [
+              "Actif : Bitcoin / US Dollar (CRYPTO)",
+              "Plus haut / Plus bas récent (20 bougies) : 59 854,59 / 50 855,00",
+              "Amplitude 24h observée : 50 855,00 – 60 199,28",
+              "Volume dernière bougie : 1.24× la moyenne des 20 dernières périodes"
+            ]
+          },
+          {
+            "id": "market_structure",
+            "title": "Market Structure",
+            "badge": "Structure Baissière",
+            "tone": "negative",
+            "summary": "Prix sous l’EMA20 (56 021,26) et EMA20 < EMA50.",
+            "details": [
+              "Position vs EMA 20 : 56 021,26 (en dessous)",
+              "Position vs EMA 50 : 57 991,20 (en dessous)",
+              "Position vs SMA 200 : 59 687,32 (biais macro baissier)",
+              "Zone pivot 20 bougies : borne haute 59 854,59 · borne basse 50 855,00"
+            ]
+          },
+          {
+            "id": "trend_direction",
+            "title": "Trend Direction",
+            "badge": "Confluence baissière (4/4 UT)",
+            "tone": "negative",
+            "summary": "Confluence baissière (4/4 UT) sur l’analyse comparée 15m / 1h / 4h / 1D.",
+            "details": [
+              "15m : Tendance BEARISH · RSI(14) 30.0 · MACD Hist +53.7203",
+              "1h : Tendance BEARISH · RSI(14) 13.8 · MACD Hist -697.3883",
+              "4h : Tendance BEARISH · RSI(14) 19.2 · MACD Hist -871.0973",
+              "1D : Tendance BEARISH · RSI(14) 16.9 · MACD Hist -33.0847"
+            ]
+          },
+          {
+            "id": "technical_indicators",
+            "title": "Technical Indicators",
+            "badge": "RSI 13.8 · BEARISH",
+            "tone": "negative",
+            "summary": "RSI(14) : Survente (13.8) · MACD : Baissier (Hist -697.3883).",
+            "details": [
+              "RSI (14) : Survente (13.8)",
+              "MACD (12, 26, 9) : Baissier (Hist -697.3883) (Ligne -1999.9887 / Signal -1302.6004)",
+              "Moyennes mobiles : EMA20 56 021,26 · EMA50 57 991,20 · SMA50 58 887,71",
+              "Bandes de Bollinger (20, 2) : Sup 62 868,55 · Méd 56 996,77 · Inf 51 125,00"
+            ]
+          },
+          {
+            "id": "pattern_recognition",
+            "title": "Pattern Recognition",
+            "badge": "2 configuration(s)",
+            "tone": "warning",
+            "summary": "Configuration principale : Étoile filante / Rejet vendeur (Shooting Star).",
+            "details": [
+              "Détecté : Étoile filante / Rejet vendeur (Shooting Star)",
+              "Détecté : RSI Survente (13.8)"
+            ]
+          },
+          {
+            "id": "support_resistance",
+            "title": "Support & Resistance",
+            "badge": "S1 50 855,00 · R1 59 639,82",
+            "tone": "neutral",
+            "summary": "Support proche à 50 855,00 (-1.72%) et résistance proche à 59 639,82 (+15.26%).",
+            "details": [
+              "Résistances pivots : 59 639,82 · 59 854,59",
+              "Supports pivots : 50 855,00",
+              "Distance au prochain support : 1.72%",
+              "Distance à la prochaine résistance : 15.26%"
+            ]
+          },
+          {
+            "id": "volatility_analysis",
+            "title": "Volatility Analysis",
+            "badge": "ATR 1.87%",
+            "tone": "warning",
+            "summary": "ATR(14) estimé à 967,02 (1.87% du prix).",
+            "details": [
+              "ATR (14 périodes) : 967,02 par bougie 1h",
+              "Volatilité relative : 1.87%",
+              "Largeur des bandes de Bollinger : 20.60% (Dispersion normale)",
+              "Écart suggéré pour Stop Loss technique (1.4× ATR) : ±1 353,82"
+            ]
+          },
+          {
+            "id": "bullish_scenario",
+            "title": "Bullish Scenario",
+            "badge": "Seuil > 59 639,82",
+            "tone": "positive",
+            "summary": "Activation haussière sur maintien au-dessus de 50 855,00 et franchissement de 59 639,82.",
+            "details": [
+              "Déclencheur : Clôture 1h au-dessus de 59 639,82 (ou rebond confirmé sur 50 855,00)",
+              "Objectif technique potentiel : 59 639,82",
+              "Condition RSI / Momentum : RSI(14) orienté > 50 avec histogramme MACD en progression",
+              "Invalidation du scénario haussier : Cassure nette sous 50 855,00"
+            ]
+          },
+          {
+            "id": "bearish_scenario",
+            "title": "Bearish Scenario",
+            "badge": "Seuil < 50 855,00",
+            "tone": "negative",
+            "summary": "Activation baissière sur cassure de 50 855,00 ou rejet confirmé sous 59 639,82.",
+            "details": [
+              "Déclencheur : Clôture 1h sous le support 50 855,00",
+              "Objectif technique potentiel : 49 617,50",
+              "Condition RSI / Momentum : Pression vendeuse sous l’EMA20 (56 021,26)",
+              "Invalidation du scénario baissier : Reprise durable au-dessus de 59 639,82"
+            ]
+          },
+          {
+            "id": "neutral_scenario",
+            "title": "Neutral Scenario",
+            "badge": "Range 50 855,00 – 59 639,82",
+            "tone": "warning",
+            "summary": "Consolidation probable entre 50 855,00 et 59 639,82 tant qu’aucune borne ne cède.",
+            "details": [
+              "Zone d’équilibre : [50 855,00 — 59 639,82]",
+              "Contexte actuel : Alternative de latéralisation si les volumes diminuent.",
+              "Signal de sortie de range : Bougie de rupture avec volume > 1.3× la moyenne"
+            ]
+          },
+          {
+            "id": "ai_conclusion",
+            "title": "AI Conclusion",
+            "badge": "SELL (50%)",
+            "tone": "negative",
+            "summary": "BTC/USD à court terme : RSI et MACD suggèrent une vente avec un risque élevé",
+            "details": [
+              "Signal principal : SELL · Confiance 50% · Biais BEARISH",
+              "Zone d’entrée : 51989.86 - 52052.24 · SL : 51457.58 · TP : 51152.15 (R:R 1.1)",
+              "RSI Survente (28.4)",
+              "MACD (-0.24)",
+              "Haut volatilité (209.5)",
+              "Price à l'ouverture de la barre 24h à 51744.93",
+              "Supérieur à la zone d'entrée (51989.86 - 52052.24)",
+              "Invalidation : undefined"
+            ]
+          },
+          {
+            "id": "data_reliability",
+            "title": "Data Reliability",
+            "badge": "LIVE DATA",
+            "tone": "positive",
+            "summary": "Flux Binance (BTCUSDT) · 220 bougies vérifiées.",
+            "details": [
+              "Statut du flux : LIVE DATA",
+              "Source des données : Binance Spot REST / WebSocket",
+              "Horodatage dernière donnée : 03/12/2026 13:36:20",
+              "Cohérence multi-timeframes : 4 unités de temps contrôlées (15m:220, 1h:220, 4h:220, 1D:220)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sig_1796304981509_orwhe",
+      "assetId": "BTC/USD",
+      "symbol": "BTC/USD",
+      "provider": "binance",
+      "providerSymbol": "BTCUSDT",
+      "timeframe": "15m",
+      "priceAtAnalysis": 51731.46,
+      "dataTimestamp": "2026-12-03T13:36:21.021Z",
+      "createdAt": "2026-12-03T13:36:21.509Z",
+      "signal": "BUY",
+      "confidence": 72,
+      "marketBias": "BULLISH",
+      "setupDetected": "RSI Survente (29.9)",
+      "entryZone": "51 731,46",
+      "stopLoss": "50 712,28",
+      "takeProfit": "53 871,73",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité BUY identifiée sur BTC/USD (15m) à 51 731,46. Objectif 53 871,73, protection 50 712,28.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD haussier en accélération",
+        "RSI(14) en zone de survente à 29.9",
+        "Configuration détectée : RSI Survente (29.9)"
+      ],
+      "invalidation": "Clôture sous 50 712,28",
+      "indicators": {
+        "rsi14": 29.878205810468785,
+        "macd": {
+          "macd": -1271.14933416251,
+          "signal": -1324.0093728317388,
+          "histogram": 52.86003866922874
+        },
+        "ema20": 53096.66599183045,
+        "ema50": 55215.20567985054,
+        "sma20": 53057.41549999998,
+        "sma50": 56064.89839999999,
+        "sma200": 59011.28029999998,
+        "bollinger": {
+          "upper": 55765.899678469366,
+          "middle": 53057.41549999998,
+          "lower": 50348.931321530596
+        },
+        "atr14": 727.9826092572714,
+        "volatilityPct": 1.40723410856891,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "RSI Survente (29.9)"
+        ],
+        "supportLevels": [
+          50855
+        ],
+        "resistanceLevels": [
+          56476.92,
+          57633.1
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796304964732_vm5r3",
+      "assetId": "GBP/USD",
+      "symbol": "GBP/USD",
+      "provider": "yahoo",
+      "providerSymbol": "GBPUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.2972,
+      "dataTimestamp": "2026-12-03T13:35:33.000Z",
+      "createdAt": "2026-12-03T13:36:04.732Z",
+      "signal": "SELL",
+      "confidence": 91,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "1,29720",
+      "stopLoss": "1,30044",
+      "takeProfit": "1,29039",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL identifiée sur GBP/USD (15m) à 1,29720. Objectif 1,29039, protection 1,30044.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 44.9 avec marge de baisse",
+        "Contact bande de Bollinger supérieure (essoufflement)"
+      ],
+      "invalidation": "Clôture au-dessus de 1,30044",
+      "indicators": {
+        "rsi14": 44.91649557137501,
+        "macd": {
+          "macd": -0.000008046433371822204,
+          "signal": 0.00008247449224137654,
+          "histogram": -0.00009052092561319874
+        },
+        "ema20": 1.2977372710198698,
+        "ema50": 1.2981071999714586,
+        "sma20": 1.2977403283119202,
+        "sma50": 1.2975527882575988,
+        "sma200": 1.300879111289978,
+        "bollinger": {
+          "upper": 1.2994239100700187,
+          "middle": 1.2977403283119202,
+          "lower": 1.2960567465538217
+        },
+        "atr14": 0.0006097907636264186,
+        "volatilityPct": 0.04700754905946855,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.2968486547470093,
+          1.2962098121643066
+        ],
+        "resistanceLevels": [
+          1.298060655593872,
+          1.2990386486053467
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796304946673_7nafm",
+      "assetId": "BTC/USD",
+      "symbol": "BTC/USD",
+      "provider": "binance",
+      "providerSymbol": "BTCUSDT",
+      "timeframe": "1h",
+      "priceAtAnalysis": 51794.83,
+      "dataTimestamp": "2026-12-03T13:35:43.022Z",
+      "createdAt": "2026-12-03T13:35:46.673Z",
+      "signal": "NO TRADE",
+      "confidence": 0,
+      "marketBias": "NEUTRAL",
+      "setupDetected": "Structure neutre",
+      "entryZone": "N/A",
+      "stopLoss": "N/A",
+      "takeProfit": "N/A",
+      "riskReward": "N/A",
+      "keyFactors": [],
+      "indicators": {
+        "rsi14": 14.270545206286329,
+        "macd": {
+          "macd": -1997.0108002417328,
+          "signal": -1302.0048343309747,
+          "histogram": -695.005965910758
+        },
+        "ema20": 56024.81695861628,
+        "ema50": 57992.662578519084,
+        "sma20": 56998.640500000016,
+        "sma50": 58888.4522,
+        "sma200": 59687.50745000002,
+        "bollinger": {
+          "upper": 62863.75381749176,
+          "middle": 56998.640500000016,
+          "lower": 51133.527182508275
+        },
+        "atr14": 967.0157690529461,
+        "volatilityPct": 1.867465361791753,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "RSI Survente (14.3)"
+        ],
+        "supportLevels": [],
+        "resistanceLevels": [
+          59639.82,
+          59854.59
+        ]
+      },
+      "status": "ACTIVE",
+      "deepReport": {
+        "multiTimeframe": [
+          {
+            "timeframe": "15m",
+            "price": 51782.26,
+            "trend": "BEARISH",
+            "rsi14": 30.167756373232976,
+            "macdHistogram": 56.102614167805996,
+            "ema20": 53101.505039449505,
+            "ema50": 55217.19822887014,
+            "volatilityPct": 1.3962043771087687,
+            "candlesCount": 220
+          },
+          {
+            "timeframe": "1h",
+            "price": 51782.26,
+            "trend": "BEARISH",
+            "rsi14": 14.270545206286329,
+            "macdHistogram": -695.005965910758,
+            "ema20": 56024.81695861628,
+            "ema50": 57992.662578519084,
+            "volatilityPct": 1.867465361791753,
+            "candlesCount": 220
+          },
+          {
+            "timeframe": "4h",
+            "price": 51790.96,
+            "trend": "BEARISH",
+            "rsi14": 19.327834609322693,
+            "macdHistogram": -867.9970653930334,
+            "ema20": 58165.83189880192,
+            "ema50": 59463.32742258812,
+            "volatilityPct": 2.73438897583977,
+            "candlesCount": 220
+          },
+          {
+            "timeframe": "1D",
+            "price": 51790.96,
+            "trend": "BEARISH",
+            "rsi14": 16.982306309741517,
+            "macdHistogram": -29.984486333931272,
+            "ema20": 61743.62013262441,
+            "ema50": 68335.45144946326,
+            "volatilityPct": 6.160672905895744,
+            "candlesCount": 220
+          }
+        ],
+        "cards": [
+          {
+            "id": "market_overview",
+            "title": "Market Overview",
+            "badge": "BTC/USD · 51 794,83",
+            "tone": "negative",
+            "summary": "Cours actuel à 51 794,83 (-13.65% sur 24h).",
+            "details": [
+              "Actif : Bitcoin / US Dollar (CRYPTO)",
+              "Plus haut / Plus bas récent (20 bougies) : 59 854,59 / 50 855,00",
+              "Amplitude 24h observée : 50 855,00 – 60 199,28",
+              "Volume dernière bougie : 1.22× la moyenne des 20 dernières périodes"
+            ]
+          },
+          {
+            "id": "market_structure",
+            "title": "Market Structure",
+            "badge": "Structure Baissière",
+            "tone": "negative",
+            "summary": "Prix sous l’EMA20 (56 024,82) et EMA20 < EMA50.",
+            "details": [
+              "Position vs EMA 20 : 56 024,82 (en dessous)",
+              "Position vs EMA 50 : 57 992,66 (en dessous)",
+              "Position vs SMA 200 : 59 687,51 (biais macro baissier)",
+              "Zone pivot 20 bougies : borne haute 59 854,59 · borne basse 50 855,00"
+            ]
+          },
+          {
+            "id": "trend_direction",
+            "title": "Trend Direction",
+            "badge": "Confluence baissière (4/4 UT)",
+            "tone": "negative",
+            "summary": "Confluence baissière (4/4 UT) sur l’analyse comparée 15m / 1h / 4h / 1D.",
+            "details": [
+              "15m : Tendance BEARISH · RSI(14) 30.2 · MACD Hist +56.1026",
+              "1h : Tendance BEARISH · RSI(14) 14.3 · MACD Hist -695.0060",
+              "4h : Tendance BEARISH · RSI(14) 19.3 · MACD Hist -867.9971",
+              "1D : Tendance BEARISH · RSI(14) 17.0 · MACD Hist -29.9845"
+            ]
+          },
+          {
+            "id": "technical_indicators",
+            "title": "Technical Indicators",
+            "badge": "RSI 14.3 · BEARISH",
+            "tone": "negative",
+            "summary": "RSI(14) : Survente (14.3) · MACD : Baissier (Hist -695.0060).",
+            "details": [
+              "RSI (14) : Survente (14.3)",
+              "MACD (12, 26, 9) : Baissier (Hist -695.0060) (Ligne -1997.0108 / Signal -1302.0048)",
+              "Moyennes mobiles : EMA20 56 024,82 · EMA50 57 992,66 · SMA50 58 888,45",
+              "Bandes de Bollinger (20, 2) : Sup 62 863,75 · Méd 56 998,64 · Inf 51 133,53"
+            ]
+          },
+          {
+            "id": "pattern_recognition",
+            "title": "Pattern Recognition",
+            "badge": "1 configuration(s)",
+            "tone": "warning",
+            "summary": "Configuration principale : RSI Survente (14.3).",
+            "details": [
+              "Détecté : RSI Survente (14.3)"
+            ]
+          },
+          {
+            "id": "support_resistance",
+            "title": "Support & Resistance",
+            "badge": "S1 50 855,00 · R1 59 639,82",
+            "tone": "neutral",
+            "summary": "Support proche à 50 855,00 (-1.81%) et résistance proche à 59 639,82 (+15.15%).",
+            "details": [
+              "Résistances pivots : 59 639,82 · 59 854,59",
+              "Supports pivots : 50 855,00",
+              "Distance au prochain support : 1.81%",
+              "Distance à la prochaine résistance : 15.15%"
+            ]
+          },
+          {
+            "id": "volatility_analysis",
+            "title": "Volatility Analysis",
+            "badge": "ATR 1.87%",
+            "tone": "warning",
+            "summary": "ATR(14) estimé à 967,02 (1.87% du prix).",
+            "details": [
+              "ATR (14 périodes) : 967,02 par bougie 1h",
+              "Volatilité relative : 1.87%",
+              "Largeur des bandes de Bollinger : 20.58% (Dispersion normale)",
+              "Écart suggéré pour Stop Loss technique (1.4× ATR) : ±1 353,82"
+            ]
+          },
+          {
+            "id": "bullish_scenario",
+            "title": "Bullish Scenario",
+            "badge": "Seuil > 59 639,82",
+            "tone": "positive",
+            "summary": "Activation haussière sur maintien au-dessus de 50 855,00 et franchissement de 59 639,82.",
+            "details": [
+              "Déclencheur : Clôture 1h au-dessus de 59 639,82 (ou rebond confirmé sur 50 855,00)",
+              "Objectif technique potentiel : 59 639,82",
+              "Condition RSI / Momentum : RSI(14) orienté > 50 avec histogramme MACD en progression",
+              "Invalidation du scénario haussier : Cassure nette sous 50 855,00"
+            ]
+          },
+          {
+            "id": "bearish_scenario",
+            "title": "Bearish Scenario",
+            "badge": "Seuil < 50 855,00",
+            "tone": "negative",
+            "summary": "Activation baissière sur cassure de 50 855,00 ou rejet confirmé sous 59 639,82.",
+            "details": [
+              "Déclencheur : Clôture 1h sous le support 50 855,00",
+              "Objectif technique potentiel : 49 667,40",
+              "Condition RSI / Momentum : Pression vendeuse sous l’EMA20 (56 024,82)",
+              "Invalidation du scénario baissier : Reprise durable au-dessus de 59 639,82"
+            ]
+          },
+          {
+            "id": "neutral_scenario",
+            "title": "Neutral Scenario",
+            "badge": "Range 50 855,00 – 59 639,82",
+            "tone": "warning",
+            "summary": "Consolidation probable entre 50 855,00 et 59 639,82 tant qu’aucune borne ne cède.",
+            "details": [
+              "Zone d’équilibre : [50 855,00 — 59 639,82]",
+              "Contexte actuel : Patience recommandée avant sortie de range.",
+              "Signal de sortie de range : Bougie de rupture avec volume > 1.3× la moyenne"
+            ]
+          },
+          {
+            "id": "ai_conclusion",
+            "title": "AI Conclusion",
+            "badge": "NO TRADE (0%)",
+            "tone": "warning",
+            "details": [
+              "Signal principal : NO TRADE · Confiance 0% · Biais NEUTRAL",
+              "Zone d’entrée : N/A · SL : N/A · TP : N/A (R:R N/A)",
+              "Invalidation : undefined"
+            ]
+          },
+          {
+            "id": "data_reliability",
+            "title": "Data Reliability",
+            "badge": "LIVE DATA",
+            "tone": "positive",
+            "summary": "Flux Binance (BTCUSDT) · 220 bougies vérifiées.",
+            "details": [
+              "Statut du flux : LIVE DATA",
+              "Source des données : Binance Spot REST / WebSocket",
+              "Horodatage dernière donnée : 03/12/2026 13:35:43",
+              "Cohérence multi-timeframes : 4 unités de temps contrôlées (15m:220, 1h:220, 4h:220, 1D:220)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sig_1796304926164_7d7lq",
+      "assetId": "EUR/USD",
+      "symbol": "EUR/USD",
+      "provider": "yahoo",
+      "providerSymbol": "EURUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.0821,
+      "dataTimestamp": "2026-12-03T13:34:33.000Z",
+      "createdAt": "2026-12-03T13:35:26.164Z",
+      "signal": "SELL",
+      "confidence": 88,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "1,08210",
+      "stopLoss": "1,08481",
+      "takeProfit": "1,07642",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL identifiée sur EUR/USD (15m) à 1,08210. Objectif 1,07642, protection 1,08481.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 40.3 avec marge de baisse",
+        "Configuration détectée : Compression Bollinger (Squeeze)"
+      ],
+      "invalidation": "Clôture au-dessus de 1,08481",
+      "indicators": {
+        "rsi14": 40.274978778495374,
+        "macd": {
+          "macd": -0.00007797378531959609,
+          "signal": 0.00009028174466220608,
+          "histogram": -0.00016825552998180217
+        },
+        "ema20": 1.082946083983531,
+        "ema50": 1.0830915388956124,
+        "sma20": 1.0831541180610658,
+        "sma50": 1.082743639945984,
+        "sma200": 1.0852653682231903,
+        "bollinger": {
+          "upper": 1.0844646368137818,
+          "middle": 1.0831541180610658,
+          "lower": 1.0818435993083497
+        },
+        "atr14": 0.0004803765684420284,
+        "volatilityPct": 0.04439159703971631,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.0820168256759644,
+          1.081548810005188
+        ],
+        "resistanceLevels": [
+          1.0828369855880737,
+          1.0836584568023682
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796304925996_rvcrj",
+      "assetId": "BTC/USD",
+      "symbol": "BTC/USD",
+      "provider": "binance",
+      "providerSymbol": "BTCUSDT",
+      "timeframe": "1h",
+      "priceAtAnalysis": 51907.98,
+      "dataTimestamp": "2026-12-03T13:35:20.011Z",
+      "createdAt": "2026-12-03T13:35:25.996Z",
+      "signal": "NO TRADE",
+      "confidence": 65,
+      "marketBias": "BEARISH",
+      "setupDetected": "RSI oversold (15.7) amid bearish EMA20/EMA50 alignment and negative MACD",
+      "entryZone": "N/A",
+      "stopLoss": "N/A",
+      "takeProfit": "N/A",
+      "riskReward": "N/A",
+      "summary": "Le prix de BTC/USD (51 908) reste bien en dessous des EMA20 (56 037) et EMA50 (57 998), le MACD est fortement négatif et la tendance est marquée BEARISH. Malgré un RSI très bas indiquant une survente, l'absence de support clair et le volume faible rendent le signal de retournement incertain, d'où l'absence de trade recommandé.",
+      "keyFactors": [
+        "RSI 14 à 15.7 (survente)",
+        "MACD histogram -687 (momentum baissier)",
+        "Prix < EMA20 et EMA50",
+        "Trend BEARISH",
+        "ATR 967 (volatilité modérée)",
+        "Volume 1.86 % (faible)"
+      ],
+      "invalidation": "Annulation si le prix franchit et clôture au-dessus de l'EMA20 (56 037)",
+      "indicators": {
+        "rsi14": 15.669943206258395,
+        "macd": {
+          "macd": -1987.0783785893072,
+          "signal": -1300.0183500004896,
+          "histogram": -687.0600285888177
+        },
+        "ema20": 56036.67505385437,
+        "ema50": 57997.54532361713,
+        "sma20": 57004.866000000016,
+        "sma50": 58890.9424,
+        "sma200": 59688.13000000002,
+        "bollinger": {
+          "upper": 62848.041774629426,
+          "middle": 57004.866000000016,
+          "lower": 51161.69022537061
+        },
+        "atr14": 967.0157690529461,
+        "volatilityPct": 1.862985828347528,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "RSI Survente (15.7)"
+        ],
+        "supportLevels": [],
+        "resistanceLevels": [
+          59639.82,
+          59854.59
+        ]
+      },
+      "status": "ACTIVE",
+      "deepReport": {
+        "multiTimeframe": [
+          {
+            "timeframe": "15m",
+            "price": 51892.2,
+            "trend": "BEARISH",
+            "rsi14": 30.81919709143969,
+            "macdHistogram": 63.11872812792035,
+            "ema20": 53111.97551563998,
+            "ema50": 55221.509601419166,
+            "volatilityPct": 1.3883006542686849,
+            "candlesCount": 220
+          },
+          {
+            "timeframe": "1h",
+            "price": 51906.77,
+            "trend": "BEARISH",
+            "rsi14": 15.669943206258395,
+            "macdHistogram": -687.0600285888177,
+            "ema20": 56036.67505385437,
+            "ema50": 57997.54532361713,
+            "volatilityPct": 1.862985828347528,
+            "candlesCount": 220
+          },
+          {
+            "timeframe": "4h",
+            "price": 51892.21,
+            "trend": "BEARISH",
+            "rsi14": 19.492907903821404,
+            "macdHistogram": -861.5355269314957,
+            "ema20": 58175.47475594478,
+            "ema50": 59467.29801082341,
+            "volatilityPct": 2.7290537456808734,
+            "candlesCount": 220
+          },
+          {
+            "timeframe": "1D",
+            "price": 51892.21,
+            "trend": "BEARISH",
+            "rsi14": 17.071039451246364,
+            "macdHistogram": -23.52294787239316,
+            "ema20": 61753.262989767274,
+            "ema50": 68339.42203769855,
+            "volatilityPct": 6.1486524478785975,
+            "candlesCount": 220
+          }
+        ],
+        "cards": [
+          {
+            "id": "market_overview",
+            "title": "Market Overview",
+            "badge": "BTC/USD · 51 907,98",
+            "tone": "negative",
+            "summary": "Cours actuel à 51 907,98 (-13.44% sur 24h).",
+            "details": [
+              "Actif : Bitcoin / US Dollar (CRYPTO)",
+              "Plus haut / Plus bas récent (20 bougies) : 59 854,59 / 50 855,00",
+              "Amplitude 24h observée : 50 855,00 – 60 199,28",
+              "Volume dernière bougie : 1.20× la moyenne des 20 dernières périodes"
+            ]
+          },
+          {
+            "id": "market_structure",
+            "title": "Market Structure",
+            "badge": "Structure Baissière",
+            "tone": "negative",
+            "summary": "Prix sous l’EMA20 (56 036,68) et EMA20 < EMA50.",
+            "details": [
+              "Position vs EMA 20 : 56 036,68 (en dessous)",
+              "Position vs EMA 50 : 57 997,55 (en dessous)",
+              "Position vs SMA 200 : 59 688,13 (biais macro baissier)",
+              "Zone pivot 20 bougies : borne haute 59 854,59 · borne basse 50 855,00"
+            ]
+          },
+          {
+            "id": "trend_direction",
+            "title": "Trend Direction",
+            "badge": "Confluence baissière (4/4 UT)",
+            "tone": "negative",
+            "summary": "Confluence baissière (4/4 UT) sur l’analyse comparée 15m / 1h / 4h / 1D.",
+            "details": [
+              "15m : Tendance BEARISH · RSI(14) 30.8 · MACD Hist +63.1187",
+              "1h : Tendance BEARISH · RSI(14) 15.7 · MACD Hist -687.0600",
+              "4h : Tendance BEARISH · RSI(14) 19.5 · MACD Hist -861.5355",
+              "1D : Tendance BEARISH · RSI(14) 17.1 · MACD Hist -23.5229"
+            ]
+          },
+          {
+            "id": "technical_indicators",
+            "title": "Technical Indicators",
+            "badge": "RSI 15.7 · BEARISH",
+            "tone": "negative",
+            "summary": "RSI(14) : Survente (15.7) · MACD : Baissier (Hist -687.0600).",
+            "details": [
+              "RSI (14) : Survente (15.7)",
+              "MACD (12, 26, 9) : Baissier (Hist -687.0600) (Ligne -1987.0784 / Signal -1300.0184)",
+              "Moyennes mobiles : EMA20 56 036,68 · EMA50 57 997,55 · SMA50 58 890,94",
+              "Bandes de Bollinger (20, 2) : Sup 62 848,04 · Méd 57 004,87 · Inf 51 161,69"
+            ]
+          },
+          {
+            "id": "pattern_recognition",
+            "title": "Pattern Recognition",
+            "badge": "1 configuration(s)",
+            "tone": "warning",
+            "summary": "Configuration principale : RSI Survente (15.7).",
+            "details": [
+              "Détecté : RSI Survente (15.7)"
+            ]
+          },
+          {
+            "id": "support_resistance",
+            "title": "Support & Resistance",
+            "badge": "S1 50 855,00 · R1 59 639,82",
+            "tone": "neutral",
+            "summary": "Support proche à 50 855,00 (-2.03%) et résistance proche à 59 639,82 (+14.90%).",
+            "details": [
+              "Résistances pivots : 59 639,82 · 59 854,59",
+              "Supports pivots : 50 855,00",
+              "Distance au prochain support : 2.03%",
+              "Distance à la prochaine résistance : 14.90%"
+            ]
+          },
+          {
+            "id": "volatility_analysis",
+            "title": "Volatility Analysis",
+            "badge": "ATR 1.86%",
+            "tone": "warning",
+            "summary": "ATR(14) estimé à 967,02 (1.86% du prix).",
+            "details": [
+              "ATR (14 périodes) : 967,02 par bougie 1h",
+              "Volatilité relative : 1.86%",
+              "Largeur des bandes de Bollinger : 20.50% (Dispersion normale)",
+              "Écart suggéré pour Stop Loss technique (1.4× ATR) : ±1 353,82"
+            ]
+          },
+          {
+            "id": "bullish_scenario",
+            "title": "Bullish Scenario",
+            "badge": "Seuil > 59 639,82",
+            "tone": "positive",
+            "summary": "Activation haussière sur maintien au-dessus de 50 855,00 et franchissement de 59 639,82.",
+            "details": [
+              "Déclencheur : Clôture 1h au-dessus de 59 639,82 (ou rebond confirmé sur 50 855,00)",
+              "Objectif technique potentiel : 59 639,82",
+              "Condition RSI / Momentum : RSI(14) orienté > 50 avec histogramme MACD en progression",
+              "Invalidation du scénario haussier : Cassure nette sous 50 855,00"
+            ]
+          },
+          {
+            "id": "bearish_scenario",
+            "title": "Bearish Scenario",
+            "badge": "Seuil < 50 855,00",
+            "tone": "negative",
+            "summary": "Activation baissière sur cassure de 50 855,00 ou rejet confirmé sous 59 639,82.",
+            "details": [
+              "Déclencheur : Clôture 1h sous le support 50 855,00",
+              "Objectif technique potentiel : 49 780,55",
+              "Condition RSI / Momentum : Pression vendeuse sous l’EMA20 (56 036,68)",
+              "Invalidation du scénario baissier : Reprise durable au-dessus de 59 639,82"
+            ]
+          },
+          {
+            "id": "neutral_scenario",
+            "title": "Neutral Scenario",
+            "badge": "Range 50 855,00 – 59 639,82",
+            "tone": "warning",
+            "summary": "Consolidation probable entre 50 855,00 et 59 639,82 tant qu’aucune borne ne cède.",
+            "details": [
+              "Zone d’équilibre : [50 855,00 — 59 639,82]",
+              "Contexte actuel : Patience recommandée avant sortie de range.",
+              "Signal de sortie de range : Bougie de rupture avec volume > 1.3× la moyenne"
+            ]
+          },
+          {
+            "id": "ai_conclusion",
+            "title": "AI Conclusion",
+            "badge": "NO TRADE (65%)",
+            "tone": "warning",
+            "summary": "Le prix de BTC/USD (51 908) reste bien en dessous des EMA20 (56 037) et EMA50 (57 998), le MACD est fortement négatif et la tendance est marquée BEARISH. Malgré un RSI très bas indiquant une survente, l'absence de support clair et le volume faible rendent le signal de retournement incertain, d'où l'absence de trade recommandé.",
+            "details": [
+              "Signal principal : NO TRADE · Confiance 65% · Biais BEARISH",
+              "Zone d’entrée : N/A · SL : N/A · TP : N/A (R:R N/A)",
+              "RSI 14 à 15.7 (survente)",
+              "MACD histogram -687 (momentum baissier)",
+              "Prix < EMA20 et EMA50",
+              "Trend BEARISH",
+              "ATR 967 (volatilité modérée)",
+              "Volume 1.86 % (faible)",
+              "Invalidation : Annulation si le prix franchit et clôture au-dessus de l'EMA20 (56 037)"
+            ]
+          },
+          {
+            "id": "data_reliability",
+            "title": "Data Reliability",
+            "badge": "LIVE DATA",
+            "tone": "positive",
+            "summary": "Flux Binance (BTCUSDT) · 220 bougies vérifiées.",
+            "details": [
+              "Statut du flux : LIVE DATA",
+              "Source des données : Binance Spot REST / WebSocket",
+              "Horodatage dernière donnée : 03/12/2026 13:35:20",
+              "Cohérence multi-timeframes : 4 unités de temps contrôlées (15m:220, 1h:220, 4h:220, 1D:220)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sig_1796304923408_q8p2h",
+      "assetId": "BTC/USD",
+      "symbol": "BTC/USD",
+      "provider": "binance",
+      "providerSymbol": "BTCUSDT",
+      "timeframe": "15m",
+      "priceAtAnalysis": 51906.76,
+      "dataTimestamp": "2026-12-03T13:35:23.022Z",
+      "createdAt": "2026-12-03T13:35:23.408Z",
+      "signal": "BUY",
+      "confidence": 72,
+      "marketBias": "BULLISH",
+      "setupDetected": "Impulsion / Rebond haussier quantitatif",
+      "entryZone": "51 906,76",
+      "stopLoss": "50 898,17",
+      "takeProfit": "54 024,79",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité BUY identifiée sur BTC/USD (15m) à 51 906,76. Objectif 54 024,79, protection 50 898,17.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD haussier en accélération",
+        "RSI(14) en zone de survente à 31.0"
+      ],
+      "invalidation": "Clôture sous 50 898,17",
+      "indicators": {
+        "rsi14": 31.014820706095094,
+        "macd": {
+          "macd": -1257.1644908576636,
+          "signal": -1321.2124041707696,
+          "histogram": 64.04791331310594
+        },
+        "ema20": 53113.36218230664,
+        "ema50": 55222.08058181132,
+        "sma20": 53066.18099999998,
+        "sma50": 56068.40459999998,
+        "sma200": 59012.15684999998,
+        "bollinger": {
+          "upper": 55758.530145923665,
+          "middle": 53066.18099999998,
+          "lower": 50373.8318540763
+        },
+        "atr14": 720.4197521144145,
+        "volatilityPct": 1.3879112318210853,
+        "trend": "BEARISH",
+        "detectedPatterns": [],
+        "supportLevels": [
+          50855
+        ],
+        "resistanceLevels": [
+          56476.92,
+          57633.1
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796304834306_zkuxc",
+      "assetId": "AAPL",
+      "symbol": "AAPL",
+      "provider": "yahoo",
+      "providerSymbol": "AAPL",
+      "timeframe": "15m",
+      "priceAtAnalysis": 350.95,
+      "dataTimestamp": "2026-12-02T21:00:01.000Z",
+      "createdAt": "2026-12-03T13:33:54.306Z",
+      "signal": "SELL",
+      "confidence": 88,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "350,95",
+      "stopLoss": "352,02",
+      "takeProfit": "348,70",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL identifiée sur AAPL (15m) à 350,95. Objectif 348,70, protection 352,02.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 43.4 avec marge de baisse",
+        "Configuration détectée : Compression Bollinger (Squeeze)"
+      ],
+      "invalidation": "Clôture au-dessus de 352,02",
+      "indicators": {
+        "rsi14": 43.352052238177336,
+        "macd": {
+          "macd": 0.02297183954749471,
+          "signal": 0.07537915439178526,
+          "histogram": -0.05240731484429055
+        },
+        "ema20": 351.4784162750935,
+        "ema50": 351.66292389900667,
+        "sma20": 351.506120300293,
+        "sma50": 351.0910980224609,
+        "sma200": null,
+        "bollinger": {
+          "upper": 352.23214480428703,
+          "middle": 351.506120300293,
+          "lower": 350.78009579629895
+        },
+        "atr14": 0.766173516679008,
+        "volatilityPct": 0.21831414447338143,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          350.5,
+          350.30999755859375
+        ],
+        "resistanceLevels": [
+          351.1300048828125,
+          351.6911926269531
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796304789278_0ha0o",
+      "assetId": "USD/JPY",
+      "symbol": "USD/JPY",
+      "provider": "yahoo",
+      "providerSymbol": "USDJPY=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 160.342,
+      "dataTimestamp": "2026-12-03T13:32:59.000Z",
+      "createdAt": "2026-12-03T13:33:09.278Z",
+      "signal": "SELL",
+      "confidence": 75,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "160,342",
+      "stopLoss": "160,743",
+      "takeProfit": "159,500",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL identifiée sur USD/JPY (15m) à 160,342. Objectif 159,500, protection 160,743.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD haussier en accélération",
+        "RSI(14) baissier à 39.6 avec marge de baisse",
+        "Contact bande de Bollinger supérieure (essoufflement)"
+      ],
+      "invalidation": "Clôture au-dessus de 160,743",
+      "indicators": {
+        "rsi14": 39.5903297073027,
+        "macd": {
+          "macd": -0.10797430338476488,
+          "signal": -0.11334852391865746,
+          "histogram": 0.005374220533892582
+        },
+        "ema20": 160.4400584112277,
+        "ema50": 160.60283897428846,
+        "sma20": 160.41740036010742,
+        "sma50": 160.67987976074218,
+        "sma200": 160.74113487243653,
+        "bollinger": {
+          "upper": 160.64009704471047,
+          "middle": 160.41740036010742,
+          "lower": 160.19470367550437
+        },
+        "atr14": 0.11209942928423645,
+        "volatilityPct": 0.06991488262743592,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          160.22500610351562,
+          160.17999267578125
+        ],
+        "resistanceLevels": [
+          160.41299438476562,
+          160.4499969482422
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796304774310_gaonr",
+      "assetId": "GBP/USD",
+      "symbol": "GBP/USD",
+      "provider": "yahoo",
+      "providerSymbol": "GBPUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.2969,
+      "dataTimestamp": "2026-12-03T13:32:33.000Z",
+      "createdAt": "2026-12-03T13:32:54.310Z",
+      "signal": "SELL",
+      "confidence": 91,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "1,29690",
+      "stopLoss": "1,30014",
+      "takeProfit": "1,29009",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL identifiée sur GBP/USD (15m) à 1,29690. Objectif 1,29009, protection 1,30014.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 42.5 avec marge de baisse",
+        "Contact bande de Bollinger supérieure (essoufflement)"
+      ],
+      "invalidation": "Clôture au-dessus de 1,30014",
+      "indicators": {
+        "rsi14": 42.47831143278191,
+        "macd": {
+          "macd": -0.00003737696366812315,
+          "signal": 0.00007553570635271051,
+          "histogram": -0.00011291267002083366
+        },
+        "ema20": 1.297701191963461,
+        "ema50": 1.2980921592515235,
+        "sma20": 1.2977209866046906,
+        "sma50": 1.2975450515747071,
+        "sma200": 1.300877177119255,
+        "bollinger": {
+          "upper": 1.29943419923593,
+          "middle": 1.2977209866046906,
+          "lower": 1.2960077739734512
+        },
+        "atr14": 0.0005969891456342509,
+        "volatilityPct": 0.04603144243372419,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.2968486547470093,
+          1.2962098121643066
+        ],
+        "resistanceLevels": [
+          1.298060655593872,
+          1.2990386486053467
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796304736013_fqj3k",
+      "assetId": "EUR/USD",
+      "symbol": "EUR/USD",
+      "provider": "yahoo",
+      "providerSymbol": "EURUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.0823,
+      "dataTimestamp": "2026-12-03T13:31:33.000Z",
+      "createdAt": "2026-12-03T13:32:16.013Z",
+      "signal": "SELL",
+      "confidence": 91,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "1,08230",
+      "stopLoss": "1,08501",
+      "takeProfit": "1,07662",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL identifiée sur EUR/USD (15m) à 1,08230. Objectif 1,07662, protection 1,08501.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 41.0 avec marge de baisse",
+        "Contact bande de Bollinger supérieure (essoufflement)"
+      ],
+      "invalidation": "Clôture au-dessus de 1,08501",
+      "indicators": {
+        "rsi14": 40.973242285698426,
+        "macd": {
+          "macd": -0.00007585271706567198,
+          "signal": 0.00008921029267855421,
+          "histogram": -0.0001650630097442262
+        },
+        "ema20": 1.0829471355121847,
+        "ema50": 1.0830917144325516,
+        "sma20": 1.0831541121006012,
+        "sma50": 1.082743637561798,
+        "sma200": 1.0852653676271438,
+        "bollinger": {
+          "upper": 1.0844625521372488,
+          "middle": 1.0831541121006012,
+          "lower": 1.0818456720639535
+        },
+        "atr14": 0.00044810795182408607,
+        "volatilityPct": 0.04140517514341607,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.0820168256759644,
+          1.081548810005188
+        ],
+        "resistanceLevels": [
+          1.0828369855880737,
+          1.0836584568023682
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796304733209_loufe",
+      "assetId": "BTC/USD",
+      "symbol": "BTC/USD",
+      "provider": "binance",
+      "providerSymbol": "BTCUSDT",
+      "timeframe": "15m",
+      "priceAtAnalysis": 51991.35,
+      "dataTimestamp": "2026-12-03T13:32:13.014Z",
+      "createdAt": "2026-12-03T13:32:13.209Z",
+      "signal": "BUY",
+      "confidence": 72,
+      "marketBias": "BULLISH",
+      "setupDetected": "Impulsion / Rebond haussier quantitatif",
+      "entryZone": "51 991,35",
+      "stopLoss": "50 982,76",
+      "takeProfit": "54 109,38",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité BUY identifiée sur BTC/USD (15m) à 51 991,35. Objectif 54 109,38, protection 50 982,76.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD haussier en accélération",
+        "RSI(14) en zone de survente à 32.1"
+      ],
+      "invalidation": "Clôture sous 50 982,76",
+      "indicators": {
+        "rsi14": 32.129814291208746,
+        "macd": {
+          "macd": -1250.4165706297426,
+          "signal": -1319.8628201251854,
+          "histogram": 69.44624949544277
+        },
+        "ema20": 53121.418372782835,
+        "ema50": 55225.39783671328,
+        "sma20": 53070.41049999998,
+        "sma50": 56070.09639999999,
+        "sma200": 59012.57979999998,
+        "bollinger": {
+          "upper": 55755.71742725038,
+          "middle": 53070.41049999998,
+          "lower": 50385.103572749584
+        },
+        "atr14": 720.4197521144145,
+        "volatilityPct": 1.3856530982834923,
+        "trend": "BEARISH",
+        "detectedPatterns": [],
+        "supportLevels": [
+          50855
+        ],
+        "resistanceLevels": [
+          56476.92,
+          57633.1
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303928173_3nkos",
+      "assetId": "EUR/USD",
+      "symbol": "EUR/USD",
+      "provider": "yahoo",
+      "providerSymbol": "EURUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.0821,
+      "dataTimestamp": "2026-12-03T13:18:33.000Z",
+      "createdAt": "2026-12-03T13:18:48.173Z",
+      "signal": "NO TRADE",
+      "confidence": 45,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze) en tendance baissière",
+      "entryZone": "En attente de cassure confirmée sous 1.08155 ou rebond vers 1.08284",
+      "stopLoss": "Au-dessus de 1.08366 (résistance) ou sous 1.08100 (support)",
+      "takeProfit": "1.08050 (objectif de continuation baissière)",
+      "riskReward": "1:2 (estimé)",
+      "summary": "Le prix évolue sous les moyennes mobiles EMA20 et EMA50, confirmant une pression vendeuse. Le RSI à 39.9 et le MACD négatif soutiennent la tendance baissière. Cependant, la compression des Bandes de Bollinger (Squeeze) indique une volatilité contractée, rendant le timing d'entrée incertain sans signal de cassure clair.",
+      "keyFactors": [
+        "Prix sous EMA20 et EMA50",
+        "RSI 39.9 (momentum baissier)",
+        "MACD Histogramme négatif",
+        "Pattern Squeeze (volatilité basse)",
+        "Support immédiat à 1.08155"
+      ],
+      "invalidation": "Cassure haussière au-dessus de 1.08366 avec volume, ou retour du RSI au-dessus de 50.",
+      "indicators": {
+        "rsi14": 39.8686339700183,
+        "macd": {
+          "macd": -0.00002015264165966535,
+          "signal": 0.00013154749709829816,
+          "histogram": -0.0001517001387579635
+        },
+        "ema20": 1.0830193538342943,
+        "ema50": 1.0831258508344945,
+        "sma20": 1.08317169547081,
+        "sma50": 1.082762396335602,
+        "sma200": 1.085315609574318,
+        "bollinger": {
+          "upper": 1.0844421107854347,
+          "middle": 1.08317169547081,
+          "lower": 1.0819012801561851
+        },
+        "atr14": 0.00047600060418432656,
+        "volatilityPct": 0.043987214197692776,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.081548810005188,
+          1.081548810005188
+        ],
+        "resistanceLevels": [
+          1.0828369855880737,
+          1.0836584568023682
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303924049_qmtga",
+      "assetId": "BTC/USD",
+      "symbol": "BTC/USD",
+      "provider": "binance",
+      "providerSymbol": "BTCUSDT",
+      "timeframe": "1h",
+      "priceAtAnalysis": 51998.04,
+      "dataTimestamp": "2026-12-03T13:18:40.022Z",
+      "createdAt": "2026-12-03T13:18:44.049Z",
+      "signal": "NO TRADE",
+      "confidence": 40,
+      "marketBias": "BEARISH",
+      "setupDetected": "RSI oversold (16.7) but price well below EMA20/EMA50 and MACD strongly negative",
+      "entryZone": "N/A",
+      "stopLoss": "N/A",
+      "takeProfit": "N/A",
+      "riskReward": "N/A",
+      "summary": "Le BTC/USD évolue en dessous des EMA20 (56 045) et EMA50 (58 001) avec un MACD fortement baissier et une chute de 13 % sur 24 h. Malgré un RSI en zone de survente, aucune confirmation de retournement n'est visible, les volumes restent faibles et aucune résistance proche n'est identifiée. Aucun trade recommandé pour le moment.",
+      "keyFactors": [
+        "RSI 16.7 (survente)",
+        "Prix 51 998 < EMA20 & EMA50",
+        "MACD histogram -681 (bearish)",
+        "Trend BEARISH",
+        "ATR 967 (volatilité modérée)"
+      ],
+      "invalidation": "Prix franchissant à la hausse l'EMA20 (56 045) ou un rebond confirmé au-dessus du niveau de 52 500",
+      "indicators": {
+        "rsi14": 16.6947011580029,
+        "macd": {
+          "macd": -1979.5933643442986,
+          "signal": -1298.521347151488,
+          "histogram": -681.0720171928106
+        },
+        "ema20": 56045.61124433056,
+        "ema50": 58001.22493146027,
+        "sma20": 57009.55750000002,
+        "sma50": 58892.819,
+        "sma200": 59688.59915000002,
+        "bollinger": {
+          "upper": 62836.48071617809,
+          "middle": 57009.55750000002,
+          "lower": 51182.63428382194
+        },
+        "atr14": 967.0157690529461,
+        "volatilityPct": 1.8596242525142903,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "RSI Survente (16.7)"
+        ],
+        "supportLevels": [],
+        "resistanceLevels": [
+          59639.82,
+          59854.59
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303921636_jbyqt",
+      "assetId": "EUR/USD",
+      "symbol": "EUR/USD",
+      "provider": "yahoo",
+      "providerSymbol": "EURUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.0821,
+      "dataTimestamp": "2026-12-03T13:18:33.000Z",
+      "createdAt": "2026-12-03T13:18:41.636Z",
+      "signal": "SELL",
+      "confidence": 88,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "1,08210",
+      "stopLoss": "1,08481",
+      "takeProfit": "1,07642",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL identifiée sur EUR/USD (15m) à 1,08210. Objectif 1,07642, protection 1,08481.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 39.9 avec marge de baisse",
+        "Configuration détectée : Compression Bollinger (Squeeze)"
+      ],
+      "invalidation": "Clôture au-dessus de 1,08481",
+      "indicators": {
+        "rsi14": 39.8686339700183,
+        "macd": {
+          "macd": -0.00002015264165966535,
+          "signal": 0.00013154749709829816,
+          "histogram": -0.0001517001387579635
+        },
+        "ema20": 1.0830193538342943,
+        "ema50": 1.0831258508344945,
+        "sma20": 1.08317169547081,
+        "sma50": 1.082762396335602,
+        "sma200": 1.085315609574318,
+        "bollinger": {
+          "upper": 1.0844421107854347,
+          "middle": 1.08317169547081,
+          "lower": 1.0819012801561851
+        },
+        "atr14": 0.00047600060418432656,
+        "volatilityPct": 0.043987214197692776,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.081548810005188,
+          1.081548810005188
+        ],
+        "resistanceLevels": [
+          1.0828369855880737,
+          1.0836584568023682
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303918875_v6hyd",
+      "assetId": "BTC/USD",
+      "symbol": "BTC/USD",
+      "provider": "binance",
+      "providerSymbol": "BTCUSDT",
+      "timeframe": "15m",
+      "priceAtAnalysis": 52000.53,
+      "dataTimestamp": "2026-12-03T13:18:38.022Z",
+      "createdAt": "2026-12-03T13:18:38.875Z",
+      "signal": "BUY",
+      "confidence": 72,
+      "marketBias": "BULLISH",
+      "setupDetected": "Croisement haussier MACD",
+      "entryZone": "52 000,53",
+      "stopLoss": "50 959,76",
+      "takeProfit": "54 186,15",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité BUY identifiée sur BTC/USD (15m) à 52 000,53. Objectif 54 186,15, protection 50 959,76.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD haussier en accélération",
+        "RSI(14) en zone de survente à 31.5",
+        "Configuration détectée : Croisement haussier MACD"
+      ],
+      "invalidation": "Clôture sous 50 959,76",
+      "indicators": {
+        "rsi14": 31.47119667185214,
+        "macd": {
+          "macd": -1300.0491216561131,
+          "signal": -1335.3701489853079,
+          "histogram": 35.32102732919475
+        },
+        "ema20": 53251.44150974871,
+        "ema50": 55361.94451675606,
+        "sma20": 53289.650499999974,
+        "sma50": 56215.939399999974,
+        "sma200": 59059.838999999985,
+        "bollinger": {
+          "upper": 56250.771395920805,
+          "middle": 53289.650499999974,
+          "lower": 50328.52960407914
+        },
+        "atr14": 743.4066575554192,
+        "volatilityPct": 1.4294162491588636,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Croisement haussier MACD"
+        ],
+        "supportLevels": [
+          50855
+        ],
+        "resistanceLevels": [
+          56476.92,
+          57633.1
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303878778_mpm6r",
+      "assetId": "USD/JPY",
+      "symbol": "USD/JPY",
+      "provider": "yahoo",
+      "providerSymbol": "USDJPY=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 160.379,
+      "dataTimestamp": "2026-12-03T13:17:49.000Z",
+      "createdAt": "2026-12-03T13:17:58.778Z",
+      "signal": "SELL",
+      "confidence": 75,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "160,379",
+      "stopLoss": "160,780",
+      "takeProfit": "159,537",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL détectée en temps réel sur USD/JPY (15m) à 160,379. Objectif 159,537, protection 160,780.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD haussier en accélération",
+        "RSI(14) baissier à 41.0 avec marge de baisse",
+        "Contact bande de Bollinger supérieure (essoufflement)"
+      ],
+      "invalidation": "Clôture au-dessus de 160,780",
+      "indicators": {
+        "rsi14": 41.02850194796091,
+        "macd": {
+          "macd": -0.10389371054696994,
+          "signal": -0.11180594788756415,
+          "histogram": 0.007912237340594208
+        },
+        "ema20": 160.46247887935553,
+        "ema50": 160.6186500938746,
+        "sma20": 160.44074935913085,
+        "sma50": 160.692939453125,
+        "sma200": 160.73909477233886,
+        "bollinger": {
+          "upper": 160.67748242051604,
+          "middle": 160.44074935913085,
+          "lower": 160.20401629774565
+        },
+        "atr14": 0.10962448392078632,
+        "volatilityPct": 0.0683516874759311,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          160.22500610351562,
+          160.17999267578125
+        ],
+        "resistanceLevels": [
+          160.4499969482422,
+          160.51499938964844
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303863780_8x40s",
+      "assetId": "GBP/USD",
+      "symbol": "GBP/USD",
+      "provider": "yahoo",
+      "providerSymbol": "GBPUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.2977,
+      "dataTimestamp": "2026-12-03T13:16:33.000Z",
+      "createdAt": "2026-12-03T13:17:43.781Z",
+      "signal": "SELL",
+      "confidence": 91,
+      "marketBias": "BEARISH",
+      "setupDetected": "Croisement baissier MACD",
+      "entryZone": "1,29770",
+      "stopLoss": "1,30094",
+      "takeProfit": "1,29089",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL détectée en temps réel sur GBP/USD (15m) à 1,29770. Objectif 1,29089, protection 1,30094.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 46.2 avec marge de baisse",
+        "Contact bande de Bollinger supérieure (essoufflement)"
+      ],
+      "invalidation": "Clôture au-dessus de 1,30094",
+      "indicators": {
+        "rsi14": 46.24367403114635,
+        "macd": {
+          "macd": 0.0001035672129192644,
+          "signal": 0.00012444761009805798,
+          "histogram": -0.000020880397178793574
+        },
+        "ema20": 1.2978698703858604,
+        "ema50": 1.2981768828030578,
+        "sma20": 1.2977664351463318,
+        "sma50": 1.2976208782196046,
+        "sma200": 1.3009324872493744,
+        "bollinger": {
+          "upper": 1.299442123121256,
+          "middle": 1.2977664351463318,
+          "lower": 1.2960907471714076
+        },
+        "atr14": 0.0005875626735381693,
+        "volatilityPct": 0.04528580264242909,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Croisement baissier MACD",
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.2973029613494873,
+          1.2962098121643066
+        ],
+        "resistanceLevels": [
+          1.298060655593872,
+          1.2990386486053467
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303833824_tuq08",
+      "assetId": "XAU/USD",
+      "symbol": "XAU/USD",
+      "provider": "yahoo",
+      "providerSymbol": "GC=F",
+      "timeframe": "15m",
+      "priceAtAnalysis": 3789.6,
+      "dataTimestamp": "2026-12-03T13:06:56.000Z",
+      "createdAt": "2026-12-03T13:17:13.824Z",
+      "signal": "BUY",
+      "confidence": 89,
+      "marketBias": "BULLISH",
+      "setupDetected": "RSI Surachat (75.8)",
+      "entryZone": "3 789,60",
+      "stopLoss": "3 770,78",
+      "takeProfit": "3 829,11",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité BUY détectée en temps réel sur XAU/USD (15m) à 3 789,60. Objectif 3 829,11, protection 3 770,78.",
+      "keyFactors": [
+        "Structure haussière EMA20 > EMA50 avec prix au-dessus",
+        "Momentum MACD haussier en accélération",
+        "Forte dynamique acheteuse (RSI 75.8)",
+        "Configuration détectée : RSI Surachat (75.8)"
+      ],
+      "invalidation": "Clôture sous 3 770,78",
+      "indicators": {
+        "rsi14": 75.75649983234405,
+        "macd": {
+          "macd": 24.205642241001442,
+          "signal": 20.932946634399322,
+          "histogram": 3.27269560660212
+        },
+        "ema20": 3751.5038994527,
+        "ema50": 3720.725853269339,
+        "sma20": 3743.8200073242188,
+        "sma50": 3709.5620068359376,
+        "sma200": 3667.3094958496094,
+        "bollinger": {
+          "upper": 3817.9252895642835,
+          "middle": 3743.8200073242188,
+          "lower": 3669.714725084154
+        },
+        "atr14": 13.439666079129164,
+        "volatilityPct": 0.35473028353623437,
+        "trend": "BULLISH",
+        "detectedPatterns": [
+          "RSI Surachat (75.8)"
+        ],
+        "supportLevels": [
+          3746.39990234375,
+          3681.300048828125
+        ],
+        "resistanceLevels": []
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303826393_ao6rb",
+      "assetId": "EUR/USD",
+      "symbol": "EUR/USD",
+      "provider": "yahoo",
+      "providerSymbol": "EURUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.0826,
+      "dataTimestamp": "2026-12-03T13:16:33.000Z",
+      "createdAt": "2026-12-03T13:17:06.393Z",
+      "signal": "SELL",
+      "confidence": 91,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "1,08260",
+      "stopLoss": "1,08531",
+      "takeProfit": "1,07692",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL détectée en temps réel sur EUR/USD (15m) à 1,08260. Objectif 1,07692, protection 1,08531.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 44.1 avec marge de baisse",
+        "Contact bande de Bollinger supérieure (essoufflement)"
+      ],
+      "invalidation": "Clôture au-dessus de 1,08531",
+      "indicators": {
+        "rsi14": 44.06936856501457,
+        "macd": {
+          "macd": 0.000038881486794206666,
+          "signal": 0.00014784131969245373,
+          "histogram": -0.00010895983289824706
+        },
+        "ema20": 1.0830942756563555,
+        "ema50": 1.0831574733328628,
+        "sma20": 1.0832127034664154,
+        "sma50": 1.082778799533844,
+        "sma200": 1.0853197103738785,
+        "bollinger": {
+          "upper": 1.084382479885505,
+          "middle": 1.0832127034664154,
+          "lower": 1.0820429270473257
+        },
+        "atr14": 0.00044432195190752846,
+        "volatilityPct": 0.0410420170474279,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.082602620124817,
+          1.081548810005188
+        ],
+        "resistanceLevels": [
+          1.0828369855880737,
+          1.0836584568023682
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303822878_w0cpy",
+      "assetId": "BTC/USD",
+      "symbol": "BTC/USD",
+      "provider": "binance",
+      "providerSymbol": "BTCUSDT",
+      "timeframe": "15m",
+      "priceAtAnalysis": 52243.11,
+      "dataTimestamp": "2026-12-03T13:17:02.022Z",
+      "createdAt": "2026-12-03T13:17:02.878Z",
+      "signal": "BUY",
+      "confidence": 72,
+      "marketBias": "BULLISH",
+      "setupDetected": "Croisement haussier MACD",
+      "entryZone": "52 243,11",
+      "stopLoss": "51 219,58",
+      "takeProfit": "54 392,52",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité BUY détectée en temps réel sur BTC/USD (15m) à 52 243,11. Objectif 54 392,52, protection 51 219,58.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD haussier en accélération",
+        "RSI(14) en zone de survente à 32.9",
+        "Configuration détectée : Croisement haussier MACD"
+      ],
+      "invalidation": "Clôture sous 51 219,58",
+      "indicators": {
+        "rsi14": 32.864862354405915,
+        "macd": {
+          "macd": -1281.7398339068168,
+          "signal": -1331.7082914354485,
+          "histogram": 49.96845752863169
+        },
+        "ema20": 53273.30055736775,
+        "ema50": 55370.94530106979,
+        "sma20": 53301.12649999998,
+        "sma50": 56220.529799999975,
+        "sma200": 59060.98659999998,
+        "bollinger": {
+          "upper": 56244.0083628363,
+          "middle": 53301.12649999998,
+          "lower": 50358.244637163654
+        },
+        "atr14": 731.0923718411334,
+        "volatilityPct": 1.3995619060220714,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Croisement haussier MACD"
+        ],
+        "supportLevels": [
+          52200,
+          50855
+        ],
+        "resistanceLevels": [
+          56476.92,
+          57633.1
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303499797_zqlkw",
+      "assetId": "XAU/USD",
+      "symbol": "XAU/USD",
+      "provider": "yahoo",
+      "providerSymbol": "GC=F",
+      "timeframe": "15m",
+      "priceAtAnalysis": 3785.1,
+      "dataTimestamp": "2026-12-03T13:01:29.000Z",
+      "createdAt": "2026-12-03T13:11:39.797Z",
+      "signal": "BUY",
+      "confidence": 89,
+      "marketBias": "BULLISH",
+      "setupDetected": "RSI Surachat (76.9)",
+      "entryZone": "3 785,10",
+      "stopLoss": "3 766,71",
+      "takeProfit": "3 823,72",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité BUY détectée en temps réel sur XAU/USD (15m) à 3 785,10. Objectif 3 823,72, protection 3 766,71.",
+      "keyFactors": [
+        "Structure haussière EMA20 > EMA50 avec prix au-dessus",
+        "Momentum MACD haussier en accélération",
+        "Forte dynamique acheteuse (RSI 76.9)",
+        "Configuration détectée : RSI Surachat (76.9)"
+      ],
+      "invalidation": "Clôture sous 3 766,71",
+      "indicators": {
+        "rsi14": 76.93630538758703,
+        "macd": {
+          "macd": 23.205820145147754,
+          "signal": 20.583646389017698,
+          "histogram": 2.6221737561300564
+        },
+        "ema20": 3750.162386024412,
+        "ema50": 3720.147760558603,
+        "sma20": 3743.0599975585938,
+        "sma50": 3709.2580029296873,
+        "sma200": 3667.2334948730468,
+        "bollinger": {
+          "upper": 3815.3809820274996,
+          "middle": 3743.0599975585938,
+          "lower": 3670.739013089688
+        },
+        "atr14": 13.135076982748421,
+        "volatilityPct": 0.34701144331046185,
+        "trend": "BULLISH",
+        "detectedPatterns": [
+          "RSI Surachat (76.9)"
+        ],
+        "supportLevels": [
+          3746.39990234375,
+          3681.300048828125
+        ],
+        "resistanceLevels": []
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303499132_fl2bf",
+      "assetId": "EUR/USD",
+      "symbol": "EUR/USD",
+      "provider": "yahoo",
+      "providerSymbol": "EURUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.0831,
+      "dataTimestamp": "2026-12-03T13:10:33.000Z",
+      "createdAt": "2026-12-03T13:11:39.132Z",
+      "signal": "SELL",
+      "confidence": 91,
+      "marketBias": "BEARISH",
+      "setupDetected": "Death Cross EMA 20/50",
+      "entryZone": "1,08310",
+      "stopLoss": "1,08581",
+      "takeProfit": "1,07741",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL détectée en temps réel sur EUR/USD (15m) à 1,08310. Objectif 1,07741, protection 1,08581.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 49.1 avec marge de baisse",
+        "Contact bande de Bollinger supérieure (essoufflement)"
+      ],
+      "invalidation": "Clôture au-dessus de 1,08581",
+      "indicators": {
+        "rsi14": 49.06128305153585,
+        "macd": {
+          "macd": 0.00013593524893451558,
+          "signal": 0.0001865780720226831,
+          "histogram": -0.00005064282308816752
+        },
+        "ema20": 1.083199747657674,
+        "ema50": 1.0832027553179933,
+        "sma20": 1.0832478821277618,
+        "sma50": 1.0827975606918334,
+        "sma200": 1.0853711259365082,
+        "bollinger": {
+          "upper": 1.0843742563374477,
+          "middle": 1.0832478821277618,
+          "lower": 1.082121507918076
+        },
+        "atr14": 0.00045333608142212695,
+        "volatilityPct": 0.04185652045808018,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Death Cross EMA 20/50",
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.0828369855880737,
+          1.082602620124817
+        ],
+        "resistanceLevels": [
+          1.0836584568023682,
+          1.0842459201812744
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303465183_vfxs2",
+      "assetId": "XAU/USD",
+      "symbol": "XAU/USD",
+      "provider": "yahoo",
+      "providerSymbol": "GC=F",
+      "timeframe": "15m",
+      "priceAtAnalysis": 3780,
+      "dataTimestamp": "2026-12-03T13:00:59.000Z",
+      "createdAt": "2026-12-03T13:11:05.183Z",
+      "signal": "BUY",
+      "confidence": 89,
+      "marketBias": "BULLISH",
+      "setupDetected": "RSI Surachat (76.3)",
+      "entryZone": "3 780,00",
+      "stopLoss": "3 761,84",
+      "takeProfit": "3 818,13",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité BUY détectée en temps réel sur XAU/USD (15m) à 3 780,00. Objectif 3 818,13, protection 3 761,84.",
+      "keyFactors": [
+        "Structure haussière EMA20 > EMA50 avec prix au-dessus",
+        "Momentum MACD haussier en accélération",
+        "Forte dynamique acheteuse (RSI 76.3)",
+        "Configuration détectée : RSI Surachat (76.3)"
+      ],
+      "invalidation": "Clôture sous 3 761,84",
+      "indicators": {
+        "rsi14": 76.32902239171962,
+        "macd": {
+          "macd": 23.022340466550304,
+          "signal": 20.54695045329821,
+          "histogram": 2.4753900132520954
+        },
+        "ema20": 3749.943333755067,
+        "ema50": 3720.057562565343,
+        "sma20": 3742.9449951171873,
+        "sma50": 3709.212001953125,
+        "sma200": 3667.221994628906,
+        "bollinger": {
+          "upper": 3815.004417518826,
+          "middle": 3742.9449951171873,
+          "lower": 3670.8855727155487
+        },
+        "atr14": 12.970787780739494,
+        "volatilityPct": 0.3428794870491618,
+        "trend": "BULLISH",
+        "detectedPatterns": [
+          "RSI Surachat (76.3)"
+        ],
+        "supportLevels": [
+          3746.39990234375,
+          3681.300048828125
+        ],
+        "resistanceLevels": []
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303435967_p4edl",
+      "assetId": "SOL/USD",
+      "symbol": "SOL/USD",
+      "provider": "binance",
+      "providerSymbol": "SOLUSDT",
+      "timeframe": "15m",
+      "priceAtAnalysis": 63.99,
+      "dataTimestamp": "2026-12-03T13:10:35.796Z",
+      "createdAt": "2026-12-03T13:10:35.967Z",
+      "signal": "BUY",
+      "confidence": 72,
+      "marketBias": "BULLISH",
+      "setupDetected": "Croisement haussier MACD",
+      "entryZone": "63,99",
+      "stopLoss": "62,89",
+      "takeProfit": "66,30",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité BUY détectée en temps réel sur SOL/USD (15m) à 63,99. Objectif 66,30, protection 62,89.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD haussier en accélération",
+        "RSI(14) en zone de survente à 33.9",
+        "Configuration détectée : Croisement haussier MACD"
+      ],
+      "invalidation": "Clôture sous 62,89",
+      "indicators": {
+        "rsi14": 33.88607192205714,
+        "macd": {
+          "macd": -1.2577145544636892,
+          "signal": -1.2713233575217542,
+          "histogram": 0.013608803058065
+        },
+        "ema20": 64.93585248880918,
+        "ema50": 67.0877182777848,
+        "sma20": 65.03500000000005,
+        "sma50": 67.82899999999997,
+        "sma200": 71.4231,
+        "bollinger": {
+          "upper": 67.70550182550028,
+          "middle": 65.03500000000005,
+          "lower": 62.364498174499836
+        },
+        "atr14": 0.7850737055326837,
+        "volatilityPct": 1.2272529397103076,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Croisement haussier MACD"
+        ],
+        "supportLevels": [
+          62.35
+        ],
+        "resistanceLevels": [
+          67.18,
+          67.38
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303390128_nanyw",
+      "assetId": "AAPL",
+      "symbol": "AAPL",
+      "provider": "yahoo",
+      "providerSymbol": "AAPL",
+      "timeframe": "15m",
+      "priceAtAnalysis": 350.95,
+      "dataTimestamp": "2026-12-02T21:00:01.000Z",
+      "createdAt": "2026-12-03T13:09:50.128Z",
+      "signal": "SELL",
+      "confidence": 88,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "350,95",
+      "stopLoss": "352,02",
+      "takeProfit": "348,70",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL détectée en temps réel sur AAPL (15m) à 350,95. Objectif 348,70, protection 352,02.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 43.4 avec marge de baisse",
+        "Configuration détectée : Compression Bollinger (Squeeze)"
+      ],
+      "invalidation": "Clôture au-dessus de 352,02",
+      "indicators": {
+        "rsi14": 43.352052238177336,
+        "macd": {
+          "macd": 0.02297183954749471,
+          "signal": 0.07537915439178526,
+          "histogram": -0.05240731484429055
+        },
+        "ema20": 351.4784162750935,
+        "ema50": 351.66292389900667,
+        "sma20": 351.506120300293,
+        "sma50": 351.0910980224609,
+        "sma200": null,
+        "bollinger": {
+          "upper": 352.23214480428703,
+          "middle": 351.506120300293,
+          "lower": 350.78009579629895
+        },
+        "atr14": 0.766173516679008,
+        "volatilityPct": 0.21831414447338143,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          350.5,
+          350.30999755859375
+        ],
+        "resistanceLevels": [
+          351.1300048828125,
+          351.6911926269531
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303345123_cxj7v",
+      "assetId": "USD/JPY",
+      "symbol": "USD/JPY",
+      "provider": "yahoo",
+      "providerSymbol": "USDJPY=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 160.36,
+      "dataTimestamp": "2026-12-03T13:08:56.000Z",
+      "createdAt": "2026-12-03T13:09:05.123Z",
+      "signal": "SELL",
+      "confidence": 88,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "160,360",
+      "stopLoss": "160,761",
+      "takeProfit": "159,518",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL détectée en temps réel sur USD/JPY (15m) à 160,360. Objectif 159,518, protection 160,761.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 38.6 avec marge de baisse",
+        "Configuration détectée : Compression Bollinger (Squeeze)"
+      ],
+      "invalidation": "Clôture au-dessus de 160,761",
+      "indicators": {
+        "rsi14": 38.55891087606777,
+        "macd": {
+          "macd": -0.1158150784035854,
+          "signal": -0.11525434454796002,
+          "histogram": -0.0005607338556253838
+        },
+        "ema20": 160.4639750710368,
+        "ema50": 160.62537372185218,
+        "sma20": 160.451749420166,
+        "sma50": 160.70039947509767,
+        "sma200": 160.73599479675292,
+        "bollinger": {
+          "upper": 160.71296181558762,
+          "middle": 160.451749420166,
+          "lower": 160.1905370247444
+        },
+        "atr14": 0.11419537536208124,
+        "volatilityPct": 0.0712158806867122,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          160.22500610351562,
+          160.17999267578125
+        ],
+        "resistanceLevels": [
+          160.4499969482422,
+          160.51499938964844
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303330094_06uaw",
+      "assetId": "GBP/USD",
+      "symbol": "GBP/USD",
+      "provider": "yahoo",
+      "providerSymbol": "GBPUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.2983,
+      "dataTimestamp": "2026-12-03T13:07:33.000Z",
+      "createdAt": "2026-12-03T13:08:50.094Z",
+      "signal": "BUY",
+      "confidence": 78,
+      "marketBias": "BULLISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "1,29830",
+      "stopLoss": "1,29505",
+      "takeProfit": "1,30512",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité BUY détectée en temps réel sur GBP/USD (15m) à 1,29830. Objectif 1,30512, protection 1,29505.",
+      "keyFactors": [
+        "Momentum MACD haussier en accélération",
+        "Contact bande de Bollinger inférieure (rebond potentiel)",
+        "Configuration détectée : Compression Bollinger (Squeeze)"
+      ],
+      "invalidation": "Clôture sous 1,29505",
+      "indicators": {
+        "rsi14": 53.9426751372908,
+        "macd": {
+          "macd": 0.00023446734269105818,
+          "signal": 0.00014848702639393604,
+          "histogram": 0.00008598031629712213
+        },
+        "ema20": 1.2980034496021071,
+        "ema50": 1.2982441446047865,
+        "sma20": 1.2977967798709868,
+        "sma50": 1.2976825737953186,
+        "sma200": 1.3009863048791885,
+        "bollinger": {
+          "upper": 1.2995280595531382,
+          "middle": 1.2977967798709868,
+          "lower": 1.2960655001888355
+        },
+        "atr14": 0.0005785951340045361,
+        "volatilityPct": 0.044563978853551095,
+        "trend": "BULLISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.2976733446121216,
+          1.2973029613494873
+        ],
+        "resistanceLevels": [
+          1.2990386486053467,
+          1.2991230487823486
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303291614_0y9gz",
+      "assetId": "EUR/USD",
+      "symbol": "EUR/USD",
+      "provider": "yahoo",
+      "providerSymbol": "EURUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.0831,
+      "dataTimestamp": "2026-12-03T13:07:33.000Z",
+      "createdAt": "2026-12-03T13:08:11.614Z",
+      "signal": "SELL",
+      "confidence": 91,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "1,08310",
+      "stopLoss": "1,08581",
+      "takeProfit": "1,07741",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL détectée en temps réel sur EUR/USD (15m) à 1,08310. Objectif 1,07741, protection 1,08581.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 49.2 avec marge de baisse",
+        "Contact bande de Bollinger supérieure (essoufflement)"
+      ],
+      "invalidation": "Clôture au-dessus de 1,08581",
+      "indicators": {
+        "rsi14": 49.2081646983211,
+        "macd": {
+          "macd": 0.00012871057439700628,
+          "signal": 0.0001836359499490439,
+          "histogram": -0.00005492537555203762
+        },
+        "ema20": 1.0831896400074363,
+        "ema50": 1.0831983356370207,
+        "sma20": 1.083242017030716,
+        "sma50": 1.082795214653015,
+        "sma200": 1.0853705394268036,
+        "bollinger": {
+          "upper": 1.0843732133002622,
+          "middle": 1.083242017030716,
+          "lower": 1.0821108207611698
+        },
+        "atr14": 0.0004617147914876962,
+        "volatilityPct": 0.042630126759550066,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.0828369855880737,
+          1.082602620124817
+        ],
+        "resistanceLevels": [
+          1.0836584568023682,
+          1.0842459201812744
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796303289207_s8wtj",
+      "assetId": "BTC/USD",
+      "symbol": "BTC/USD",
+      "provider": "binance",
+      "providerSymbol": "BTCUSDT",
+      "timeframe": "15m",
+      "priceAtAnalysis": 51548.86,
+      "dataTimestamp": "2026-12-03T13:08:08.021Z",
+      "createdAt": "2026-12-03T13:08:09.207Z",
+      "signal": "SELL",
+      "confidence": 89,
+      "marketBias": "BEARISH",
+      "setupDetected": "RSI Survente (23.3)",
+      "entryZone": "51 548,86",
+      "stopLoss": "52 586,33",
+      "takeProfit": "49 370,18",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL détectée en temps réel sur BTC/USD (15m) à 51 548,86. Objectif 49 370,18, protection 52 586,33.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "Pression vendeuse intense (RSI 23.3) sous les moyennes mobiles",
+        "Configuration détectée : RSI Survente (23.3)"
+      ],
+      "invalidation": "Clôture au-dessus de 52 586,33",
+      "indicators": {
+        "rsi14": 23.331767759812408,
+        "macd": {
+          "macd": -1411.6973455956395,
+          "signal": -1355.4817664476677,
+          "histogram": -56.215579147971766
+        },
+        "ema20": 53315.01775888765,
+        "ema50": 55471.10913105639,
+        "sma20": 53459.913999999975,
+        "sma50": 56346.86419999998,
+        "sma200": 59102.84759999999,
+        "bollinger": {
+          "upper": 56671.18404490993,
+          "middle": 53459.913999999975,
+          "lower": 50248.64395509002
+        },
+        "atr14": 741.0464549752568,
+        "volatilityPct": 1.4369717108359235,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "RSI Survente (23.3)"
+        ],
+        "supportLevels": [],
+        "resistanceLevels": [
+          56476.92,
+          57633.1
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796301631094_go3p4",
+      "assetId": "EUR/USD",
+      "symbol": "EUR/USD",
+      "provider": "yahoo",
+      "providerSymbol": "EURUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.083,
+      "dataTimestamp": "2026-12-03T12:39:32.000Z",
+      "createdAt": "2026-12-03T12:40:31.094Z",
+      "signal": "SELL",
+      "confidence": 91,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "1,08300",
+      "stopLoss": "1,08571",
+      "takeProfit": "1,07731",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL détectée en temps réel sur EUR/USD (15m) à 1,08300. Objectif 1,07731, protection 1,08571.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 48.4 avec marge de baisse",
+        "Contact bande de Bollinger supérieure (essoufflement)"
+      ],
+      "invalidation": "Clôture au-dessus de 1,08571",
+      "indicators": {
+        "rsi14": 48.35864242362211,
+        "macd": {
+          "macd": 0.00012162081470212804,
+          "signal": 0.00017776748940724903,
+          "histogram": -0.000056146674705120984
+        },
+        "ema20": 1.083113719880664,
+        "ema50": 1.0831645009356792,
+        "sma20": 1.0830544531345367,
+        "sma50": 1.0828022646903992,
+        "sma200": 1.0854563522338867,
+        "bollinger": {
+          "upper": 1.0844563473180568,
+          "middle": 1.0830544531345367,
+          "lower": 1.0816525589510166
+        },
+        "atr14": 0.0004268090207002624,
+        "volatilityPct": 0.03941154540087975,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.0828369855880737,
+          1.081548810005188
+        ],
+        "resistanceLevels": [
+          1.0836584568023682,
+          1.0842459201812744
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796301628685_d1im8",
+      "assetId": "BTC/USD",
+      "symbol": "BTC/USD",
+      "provider": "binance",
+      "providerSymbol": "BTCUSDT",
+      "timeframe": "15m",
+      "priceAtAnalysis": 51960.01,
+      "dataTimestamp": "2026-12-03T12:40:28.021Z",
+      "createdAt": "2026-12-03T12:40:28.685Z",
+      "signal": "SELL",
+      "confidence": 89,
+      "marketBias": "BEARISH",
+      "setupDetected": "RSI Survente (24.5)",
+      "entryZone": "51 960,01",
+      "stopLoss": "52 987,06",
+      "takeProfit": "49 803,20",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL détectée en temps réel sur BTC/USD (15m) à 51 960,01. Objectif 49 803,20, protection 52 987,06.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "Pression vendeuse intense (RSI 24.5) sous les moyennes mobiles",
+        "Configuration détectée : RSI Survente (24.5)"
+      ],
+      "invalidation": "Clôture au-dessus de 52 987,06",
+      "indicators": {
+        "rsi14": 24.516146162482897,
+        "macd": {
+          "macd": -1401.0368030947648,
+          "signal": -1313.281814631397,
+          "histogram": -87.75498846336768
+        },
+        "ema20": 53746.63375613287,
+        "ema50": 55814.18535901358,
+        "sma20": 53943.671499999975,
+        "sma50": 56662.13339999998,
+        "sma200": 59202.45494999999,
+        "bollinger": {
+          "upper": 57197.115314540344,
+          "middle": 53943.671499999975,
+          "lower": 50690.227685459606
+        },
+        "atr14": 733.6095365549116,
+        "volatilityPct": 1.4118733552108855,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "RSI Survente (24.5)"
+        ],
+        "supportLevels": [],
+        "resistanceLevels": [
+          56476.92,
+          57633.1
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796301605853_h73jo",
+      "assetId": "AAPL",
+      "symbol": "AAPL",
+      "provider": "yahoo",
+      "providerSymbol": "AAPL",
+      "timeframe": "15m",
+      "priceAtAnalysis": 350.95,
+      "dataTimestamp": "2026-12-02T21:00:01.000Z",
+      "createdAt": "2026-12-03T12:40:05.853Z",
+      "signal": "SELL",
+      "confidence": 88,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "350,95",
+      "stopLoss": "352,02",
+      "takeProfit": "348,70",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL détectée en temps réel sur AAPL (15m) à 350,95. Objectif 348,70, protection 352,02.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 43.4 avec marge de baisse",
+        "Configuration détectée : Compression Bollinger (Squeeze)"
+      ],
+      "invalidation": "Clôture au-dessus de 352,02",
+      "indicators": {
+        "rsi14": 43.352052238177336,
+        "macd": {
+          "macd": 0.02297183954749471,
+          "signal": 0.07537915439178526,
+          "histogram": -0.05240731484429055
+        },
+        "ema20": 351.4784162750935,
+        "ema50": 351.66292389900667,
+        "sma20": 351.506120300293,
+        "sma50": 351.0910980224609,
+        "sma200": null,
+        "bollinger": {
+          "upper": 352.23214480428703,
+          "middle": 351.506120300293,
+          "lower": 350.78009579629895
+        },
+        "atr14": 0.766173516679008,
+        "volatilityPct": 0.21831414447338143,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          350.5,
+          350.30999755859375
+        ],
+        "resistanceLevels": [
+          351.1300048828125,
+          351.6911926269531
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796301545827_zxs8v",
+      "assetId": "GBP/USD",
+      "symbol": "GBP/USD",
+      "provider": "yahoo",
+      "providerSymbol": "GBPUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.2979,
+      "dataTimestamp": "2026-12-03T12:38:32.000Z",
+      "createdAt": "2026-12-03T12:39:05.828Z",
+      "signal": "BUY",
+      "confidence": 78,
+      "marketBias": "BULLISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "1,29790",
+      "stopLoss": "1,29466",
+      "takeProfit": "1,30471",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité BUY détectée en temps réel sur GBP/USD (15m) à 1,29790. Objectif 1,30471, protection 1,29466.",
+      "keyFactors": [
+        "Momentum MACD haussier en accélération",
+        "Contact bande de Bollinger inférieure (rebond potentiel)",
+        "Configuration détectée : Compression Bollinger (Squeeze)"
+      ],
+      "invalidation": "Clôture sous 1,29466",
+      "indicators": {
+        "rsi14": 51.45312705258001,
+        "macd": {
+          "macd": 0.00009252941796811243,
+          "signal": 0.000053908042493310844,
+          "histogram": 0.00003862137547480158
+        },
+        "ema20": 1.297738272251592,
+        "ema50": 1.2981549108433983,
+        "sma20": 1.2975390613079072,
+        "sma50": 1.2977363634109498,
+        "sma200": 1.3010653901100158,
+        "bollinger": {
+          "upper": 1.299139932639669,
+          "middle": 1.2975390613079072,
+          "lower": 1.2959381899761453
+        },
+        "atr14": 0.0005415347074464172,
+        "volatilityPct": 0.041724706826871974,
+        "trend": "BULLISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.2976733446121216,
+          1.2973029613494873
+        ],
+        "resistanceLevels": [
+          1.298060655593872,
+          1.2990386486053467
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796301500826_62l5n",
+      "assetId": "EUR/USD",
+      "symbol": "EUR/USD",
+      "provider": "yahoo",
+      "providerSymbol": "EURUSD=X",
+      "timeframe": "15m",
+      "priceAtAnalysis": 1.0827,
+      "dataTimestamp": "2026-12-03T12:37:32.000Z",
+      "createdAt": "2026-12-03T12:38:20.826Z",
+      "signal": "SELL",
+      "confidence": 91,
+      "marketBias": "BEARISH",
+      "setupDetected": "Compression Bollinger (Squeeze)",
+      "entryZone": "1,08270",
+      "stopLoss": "1,08541",
+      "takeProfit": "1,07702",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL détectée en temps réel sur EUR/USD (15m) à 1,08270. Objectif 1,07702, protection 1,08541.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "RSI(14) baissier à 45.7 avec marge de baisse",
+        "Contact bande de Bollinger supérieure (essoufflement)"
+      ],
+      "invalidation": "Clôture au-dessus de 1,08541",
+      "indicators": {
+        "rsi14": 45.657632908065835,
+        "macd": {
+          "macd": 0.00008848081992129941,
+          "signal": 0.00016814815918213887,
+          "histogram": -0.00007966733926083945
+        },
+        "ema20": 1.083071193250617,
+        "ema50": 1.0831464750794706,
+        "sma20": 1.0830310106277465,
+        "sma50": 1.0827928876876831,
+        "sma200": 1.0854540079832078,
+        "bollinger": {
+          "upper": 1.084450472785146,
+          "middle": 1.0830310106277465,
+          "lower": 1.081611548470347
+        },
+        "atr14": 0.0004268005057510088,
+        "volatilityPct": 0.03941929432019422,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "Compression Bollinger (Squeeze)"
+        ],
+        "supportLevels": [
+          1.081548810005188,
+          1.081548810005188
+        ],
+        "resistanceLevels": [
+          1.0828369855880737,
+          1.0836584568023682
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796301491601_yurm2",
+      "assetId": "SOL/USD",
+      "symbol": "SOL/USD",
+      "provider": "binance",
+      "providerSymbol": "SOLUSDT",
+      "timeframe": "15m",
+      "priceAtAnalysis": 63.26,
+      "dataTimestamp": "2026-12-03T12:38:10.795Z",
+      "createdAt": "2026-12-03T12:38:11.601Z",
+      "signal": "SELL",
+      "confidence": 89,
+      "marketBias": "BEARISH",
+      "setupDetected": "RSI Survente (24.1)",
+      "entryZone": "63,26",
+      "stopLoss": "64,37",
+      "takeProfit": "60,93",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL détectée en temps réel sur SOL/USD (15m) à 63,26. Objectif 60,93, protection 64,37.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "Pression vendeuse intense (RSI 24.1) sous les moyennes mobiles",
+        "Configuration détectée : RSI Survente (24.1)"
+      ],
+      "invalidation": "Clôture au-dessus de 64,37",
+      "indicators": {
+        "rsi14": 24.08483395860199,
+        "macd": {
+          "macd": -1.3605622110978999,
+          "signal": -1.2607951544941671,
+          "histogram": -0.09976705660373275
+        },
+        "ema20": 65.20427778652176,
+        "ema50": 67.36835250220977,
+        "sma20": 65.36050000000007,
+        "sma50": 68.11479999999999,
+        "sma200": 71.52289999999999,
+        "bollinger": {
+          "upper": 68.097209520574,
+          "middle": 65.36050000000007,
+          "lower": 62.62379047942614
+        },
+        "atr14": 0.7908547124686081,
+        "volatilityPct": 1.249770405291732,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "RSI Survente (24.1)"
+        ],
+        "supportLevels": [
+          62.35
+        ],
+        "resistanceLevels": [
+          67.18,
+          67.38
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "sig_1796301489883_ftukn",
+      "assetId": "BTC/USD",
+      "symbol": "BTC/USD",
+      "provider": "binance",
+      "providerSymbol": "BTCUSDT",
+      "timeframe": "15m",
+      "priceAtAnalysis": 51927.6,
+      "dataTimestamp": "2026-12-03T12:38:09.014Z",
+      "createdAt": "2026-12-03T12:38:09.883Z",
+      "signal": "SELL",
+      "confidence": 89,
+      "marketBias": "BEARISH",
+      "setupDetected": "RSI Survente (24.0)",
+      "entryZone": "51 927,60",
+      "stopLoss": "52 954,65",
+      "takeProfit": "49 770,79",
+      "riskReward": "1 : 2.1",
+      "summary": "Opportunité SELL détectée en temps réel sur BTC/USD (15m) à 51 927,60. Objectif 49 770,79, protection 52 954,65.",
+      "keyFactors": [
+        "Structure baissière EMA20 < EMA50 avec prix sous EMA20",
+        "Momentum MACD baissier actif",
+        "Pression vendeuse intense (RSI 24.0) sous les moyennes mobiles",
+        "Configuration détectée : RSI Survente (24.0)"
+      ],
+      "invalidation": "Clôture au-dessus de 52 954,65",
+      "indicators": {
+        "rsi14": 24.0343780026502,
+        "macd": {
+          "macd": -1403.6222162001795,
+          "signal": -1313.79889725248,
+          "histogram": -89.82331894769959
+        },
+        "ema20": 53743.5470894662,
+        "ema50": 55812.91437862142,
+        "sma20": 53942.05099999998,
+        "sma50": 56661.48519999999,
+        "sma200": 59202.29289999999,
+        "bollinger": {
+          "upper": 57199.4752001305,
+          "middle": 53942.05099999998,
+          "lower": 50684.62679986945
+        },
+        "atr14": 733.6095365549116,
+        "volatilityPct": 1.4127545593382165,
+        "trend": "BEARISH",
+        "detectedPatterns": [
+          "RSI Survente (24.0)"
+        ],
+        "supportLevels": [],
+        "resistanceLevels": [
+          56476.92,
+          57633.1
+        ]
+      },
+      "status": "ACTIVE"
+    }
+  ],
+  "demoPositions": [
+    {
+      "assetId": "BTC/USD",
+      "symbol": "BTC/USD",
+      "provider": "binance",
+      "side": "LONG",
+      "quantity": 0.05,
+      "entryPrice": 53108.49,
+      "stopLoss": null,
+      "takeProfit": null,
+      "id": "pos_1796295688379_8cnz",
+      "openedAt": "2026-12-03T11:01:28.379Z",
+      "status": "OPEN",
+      "ticket": 100100,
+      "lots": 0.05,
+      "contractSize": 1
+    }
+  ],
+  "pendingOrders": [],
+  "demoCashBalance": 97344.5755,
+  "nextTicket": 100420,
+  "alerts": [],
+  "smartAlertRules": [
+    {
+      "id": "srule_default_btc_15m",
+      "assetId": "BTC/USD",
+      "symbol": "BTC/USD",
+      "timeframe": "15m",
+      "categories": [
+        "RESISTANCE_SUPPORT",
+        "MOMENTUM_SHIFT",
+        "HIGH_VOLATILITY",
+        "TECHNICAL_PATTERN",
+        "SCENARIO_INVALIDATION"
+      ],
+      "sensitivity": "NORMAL",
+      "active": true,
+      "triggerCount": 24,
+      "createdAt": "2026-12-03T13:11:31.168Z",
+      "lastTriggeredAt": "2026-12-03T13:46:00.909Z"
+    },
+    {
+      "id": "srule_default_eur_15m",
+      "assetId": "EUR/USD",
+      "symbol": "EUR/USD",
+      "timeframe": "15m",
+      "categories": [
+        "RESISTANCE_SUPPORT",
+        "MOMENTUM_SHIFT",
+        "TECHNICAL_PATTERN",
+        "SCENARIO_INVALIDATION"
+      ],
+      "sensitivity": "NORMAL",
+      "active": true,
+      "triggerCount": 32,
+      "createdAt": "2026-12-03T13:11:31.168Z",
+      "lastTriggeredAt": "2026-12-03T13:46:02.366Z"
+    },
+    {
+      "id": "srule_default_eth_15m",
+      "assetId": "ETH/USD",
+      "symbol": "ETH/USD",
+      "timeframe": "15m",
+      "categories": [
+        "RESISTANCE_SUPPORT",
+        "HIGH_VOLATILITY",
+        "MOMENTUM_SHIFT",
+        "TECHNICAL_PATTERN",
+        "SCENARIO_INVALIDATION"
+      ],
+      "sensitivity": "NORMAL",
+      "active": true,
+      "triggerCount": 15,
+      "createdAt": "2026-12-03T13:11:31.168Z",
+      "lastTriggeredAt": "2026-12-03T13:46:02.605Z"
+    },
+    {
+      "id": "srule_default_xau_1h",
+      "assetId": "XAU/USD",
+      "symbol": "XAU/USD",
+      "timeframe": "1h",
+      "categories": [
+        "RESISTANCE_SUPPORT",
+        "MOMENTUM_SHIFT",
+        "HIGH_VOLATILITY",
+        "SCENARIO_INVALIDATION"
+      ],
+      "sensitivity": "NORMAL",
+      "active": true,
+      "triggerCount": 9,
+      "createdAt": "2026-12-03T13:11:31.168Z",
+      "lastTriggeredAt": "2026-12-03T13:46:02.660Z"
+    }
+  ],
+  "notifications": [
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA SELL · EUR/USD (88%)",
+      "message": "Compression Bollinger (Squeeze) · Entrée : 1,08190 | SL : 1,08460 | TP : 1,07622.",
+      "assetId": "EUR/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "1,08190",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305563430_8nym",
+      "createdAt": "2026-12-03T13:46:03.430Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "XAU/USD approche d'une résistance (1h)",
+      "message": "XAU/USD évolue à 3 793,10, à seulement 0.28% sous la résistance clé 3 803,60.",
+      "assetId": "XAU/USD",
+      "timeframe": "1h",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_xau_1h",
+      "entryHint": "3 803,60",
+      "whenHint": "Timeframe 1h",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796305562662_2r9z",
+      "createdAt": "2026-12-03T13:46:02.662Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "Configuration technique détectée · ETH/USD (15m)",
+      "message": "Une configuration technique vient d'être détectée sur ETH/USD (15m) à 1 546,89 : Étoile filante / Rejet vendeur (Shooting Star).",
+      "assetId": "ETH/USD",
+      "timeframe": "15m",
+      "smartCategory": "TECHNICAL_PATTERN",
+      "ruleId": "srule_default_eth_15m",
+      "suggestedSide": "SHORT",
+      "entryHint": "1 546,89",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305562607_xakg",
+      "createdAt": "2026-12-03T13:46:02.607Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "ETH/USD montre un changement de momentum (15m)",
+      "message": "Changement de dynamique détecté à 1 546,89 : accélération haussière sur le RSI(14) (+8.0 pts -> 50.1).",
+      "assetId": "ETH/USD",
+      "timeframe": "15m",
+      "smartCategory": "MOMENTUM_SHIFT",
+      "ruleId": "srule_default_eth_15m",
+      "suggestedSide": "LONG",
+      "entryHint": "1 546,89",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796305562602_m9xy",
+      "createdAt": "2026-12-03T13:46:02.602Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "Configuration technique détectée · EUR/USD (15m)",
+      "message": "Une configuration technique vient d'être détectée sur EUR/USD (15m) à 1,08190 : Compression Bollinger (Squeeze).",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "TECHNICAL_PATTERN",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08190",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "info",
+      "id": "notif_1796305562368_nn4o",
+      "createdAt": "2026-12-03T13:46:02.368Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "EUR/USD montre un changement de momentum (15m)",
+      "message": "Changement de dynamique détecté à 1,08190 : perte de momentum sur le RSI(14) (-8.6 pts -> 38.0).",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "MOMENTUM_SHIFT",
+      "ruleId": "srule_default_eur_15m",
+      "suggestedSide": "SHORT",
+      "entryHint": "1,08190",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305562363_uzkw",
+      "createdAt": "2026-12-03T13:46:02.363Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "EUR/USD approche d'un support (15m)",
+      "message": "EUR/USD teste la proximité du support clé 1,08155 (cours actuel 1,08190, écart 0.03%).",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08155",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796305562358_0myl",
+      "createdAt": "2026-12-03T13:46:02.358Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "EUR/USD approche d'une résistance (15m)",
+      "message": "EUR/USD évolue à 1,08190, à seulement 0.09% sous la résistance clé 1,08284.",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08284",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796305562354_6lw5",
+      "createdAt": "2026-12-03T13:46:02.354Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "ETH/USD montre un changement de momentum (15m)",
+      "message": "Changement de dynamique détecté à 1 547,06 : cassure baissière de la zone neutre RSI(14) à 50.0.",
+      "assetId": "ETH/USD",
+      "timeframe": "15m",
+      "smartCategory": "MOMENTUM_SHIFT",
+      "ruleId": "srule_default_eth_15m",
+      "suggestedSide": "SHORT",
+      "entryHint": "1 547,06",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305561988_5efk",
+      "createdAt": "2026-12-03T13:46:01.988Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA BUY · ETH/USD (69%)",
+      "message": "Impulsion / Rebond haussier quantitatif · Entrée : 1 547,06 | SL : 1 522,34 | TP : 1 598,98.",
+      "assetId": "ETH/USD",
+      "suggestedSide": "LONG",
+      "entryHint": "1 547,06",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796305561754_rg97",
+      "createdAt": "2026-12-03T13:46:01.754Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "Configuration technique détectée · BTC/USD (15m)",
+      "message": "Une configuration technique vient d'être détectée sur BTC/USD (15m) à 52 200,34 : Étoile filante / Rejet vendeur (Shooting Star).",
+      "assetId": "BTC/USD",
+      "timeframe": "15m",
+      "smartCategory": "TECHNICAL_PATTERN",
+      "ruleId": "srule_default_btc_15m",
+      "suggestedSide": "SHORT",
+      "entryHint": "52 200,34",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305560912_kwv5",
+      "createdAt": "2026-12-03T13:46:00.912Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "BTC/USD approche d'un support (15m)",
+      "message": "BTC/USD teste la proximité du support clé 52 200,00 (cours actuel 52 200,34, écart 0.00%).",
+      "assetId": "BTC/USD",
+      "timeframe": "15m",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_btc_15m",
+      "entryHint": "52 200,00",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796305560907_ox4g",
+      "createdAt": "2026-12-03T13:46:00.907Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · AVAX/USD (-7.67%)",
+      "message": "AVAX/USD évolue à 6,04. Surveillance IA active pour point d'entrée.",
+      "assetId": "AVAX/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "6,04",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305557356_86rk",
+      "createdAt": "2026-12-03T13:45:57.356Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · XRP/USD (-8.04%)",
+      "message": "XRP/USD évolue à 0,8648. Surveillance IA active pour point d'entrée.",
+      "assetId": "XRP/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "0,8648",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305557354_7ffm",
+      "createdAt": "2026-12-03T13:45:57.354Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · BNB/USD (-9.65%)",
+      "message": "BNB/USD évolue à 509,74. Surveillance IA active pour point d'entrée.",
+      "assetId": "BNB/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "509,74",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305557352_va0h",
+      "createdAt": "2026-12-03T13:45:57.352Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · SOL/USD (-10.89%)",
+      "message": "SOL/USD évolue à 64,58. Surveillance IA active pour point d'entrée.",
+      "assetId": "SOL/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "64,58",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305557350_dzrm",
+      "createdAt": "2026-12-03T13:45:57.350Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · ETH/USD (-7.93%)",
+      "message": "ETH/USD évolue à 1 546,68. Surveillance IA active pour point d'entrée.",
+      "assetId": "ETH/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "1 546,68",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305557348_wapb",
+      "createdAt": "2026-12-03T13:45:57.348Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · BTC/USD (-12.79%)",
+      "message": "BTC/USD évolue à 52 226,84. Surveillance IA active pour point d'entrée.",
+      "assetId": "BTC/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "52 226,84",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305557346_z8us",
+      "createdAt": "2026-12-03T13:45:57.346Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte hausse 24h · XAU/USD (+3.09%)",
+      "message": "XAU/USD évolue à 3 793,10. Surveillance IA active pour point d'entrée.",
+      "assetId": "XAU/USD",
+      "suggestedSide": "LONG",
+      "entryHint": "3 793,10",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796305556489_jv6z",
+      "createdAt": "2026-12-03T13:45:56.489Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA BUY · ETH/USD (69%)",
+      "message": "Impulsion / Rebond haussier quantitatif · Entrée : 1 549,04 | SL : 1 524,49 | TP : 1 600,59.",
+      "assetId": "ETH/USD",
+      "suggestedSide": "LONG",
+      "entryHint": "1 549,04",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796305529767_gz94",
+      "createdAt": "2026-12-03T13:45:29.768Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA SELL · AAPL (88%)",
+      "message": "Compression Bollinger (Squeeze) · Entrée : 350,95 | SL : 352,02 | TP : 348,70.",
+      "assetId": "AAPL",
+      "suggestedSide": "SHORT",
+      "entryHint": "350,95",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305498692_sr1k",
+      "createdAt": "2026-12-03T13:44:58.692Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA SELL · USD/JPY (75%)",
+      "message": "Compression Bollinger (Squeeze) · Entrée : 160,348 | SL : 160,749 | TP : 159,506.",
+      "assetId": "USD/JPY",
+      "suggestedSide": "SHORT",
+      "entryHint": "160,348",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305453701_kepo",
+      "createdAt": "2026-12-03T13:44:13.701Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA SELL · GBP/USD (91%)",
+      "message": "Compression Bollinger (Squeeze) · Entrée : 1,29740 | SL : 1,30064 | TP : 1,29059.",
+      "assetId": "GBP/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "1,29740",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305438704_6lfr",
+      "createdAt": "2026-12-03T13:43:58.704Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte hausse 24h · XAU/USD (+3.05%)",
+      "message": "XAU/USD évolue à 3 791,80. Surveillance IA active pour point d'entrée.",
+      "assetId": "XAU/USD",
+      "suggestedSide": "LONG",
+      "entryHint": "3 791,80",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796305420038_awhf",
+      "createdAt": "2026-12-03T13:43:40.038Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "XAU/USD approche d'une résistance (1h)",
+      "message": "XAU/USD évolue à 3 789,40, à seulement 0.37% sous la résistance clé 3 803,60.",
+      "assetId": "XAU/USD",
+      "timeframe": "1h",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_xau_1h",
+      "entryHint": "3 803,60",
+      "whenHint": "Timeframe 1h",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796305401056_07kq",
+      "createdAt": "2026-12-03T13:43:21.056Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "Configuration technique détectée · EUR/USD (15m)",
+      "message": "Une configuration technique vient d'être détectée sur EUR/USD (15m) à 1,08210 : Compression Bollinger (Squeeze).",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "TECHNICAL_PATTERN",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08210",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "info",
+      "id": "notif_1796305400457_6jj5",
+      "createdAt": "2026-12-03T13:43:20.457Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "EUR/USD montre un changement de momentum (15m)",
+      "message": "Changement de dynamique détecté à 1,08210 : perte de momentum sur le RSI(14) (-6.7 pts -> 39.9).",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "MOMENTUM_SHIFT",
+      "ruleId": "srule_default_eur_15m",
+      "suggestedSide": "SHORT",
+      "entryHint": "1,08210",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305400450_iw18",
+      "createdAt": "2026-12-03T13:43:20.450Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "EUR/USD approche d'un support (15m)",
+      "message": "EUR/USD teste la proximité du support clé 1,08155 (cours actuel 1,08210, écart 0.05%).",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08155",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796305400446_nqyd",
+      "createdAt": "2026-12-03T13:43:20.446Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "EUR/USD approche d'une résistance (15m)",
+      "message": "EUR/USD évolue à 1,08210, à seulement 0.07% sous la résistance clé 1,08284.",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08284",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796305400442_fkqf",
+      "createdAt": "2026-12-03T13:43:20.442Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA SELL · EUR/USD (88%)",
+      "message": "Compression Bollinger (Squeeze) · Entrée : 1,08210 | SL : 1,08481 | TP : 1,07642.",
+      "assetId": "EUR/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "1,08210",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305400436_l329",
+      "createdAt": "2026-12-03T13:43:20.436Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "Configuration technique détectée · ETH/USD (15m)",
+      "message": "Une configuration technique vient d'être détectée sur ETH/USD (15m) à 1 532,83 : Avalement haussier (Bullish Engulfing).",
+      "assetId": "ETH/USD",
+      "timeframe": "15m",
+      "smartCategory": "TECHNICAL_PATTERN",
+      "ruleId": "srule_default_eth_15m",
+      "suggestedSide": "LONG",
+      "entryHint": "1 532,83",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796305398937_hbwm",
+      "createdAt": "2026-12-03T13:43:18.937Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "ETH/USD montre un changement de momentum (15m)",
+      "message": "Changement de dynamique détecté à 1 532,83 : accélération haussière sur le RSI(14) (+14.2 pts -> 43.7).",
+      "assetId": "ETH/USD",
+      "timeframe": "15m",
+      "smartCategory": "MOMENTUM_SHIFT",
+      "ruleId": "srule_default_eth_15m",
+      "suggestedSide": "LONG",
+      "entryHint": "1 532,83",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796305398933_w7vy",
+      "createdAt": "2026-12-03T13:43:18.933Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "Configuration technique détectée · BTC/USD (15m)",
+      "message": "Une configuration technique vient d'être détectée sur BTC/USD (15m) à 51 679,37 : RSI Survente (29.6).",
+      "assetId": "BTC/USD",
+      "timeframe": "15m",
+      "smartCategory": "TECHNICAL_PATTERN",
+      "ruleId": "srule_default_btc_15m",
+      "suggestedSide": "LONG",
+      "entryHint": "51 679,37",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796305397863_ii4j",
+      "createdAt": "2026-12-03T13:43:17.863Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "BTC/USD présente une forte volatilité (15m)",
+      "message": "BTC/USD à 51 679,37 : volatilité ATR(14) élevée à 1.43%. Surveillez l'écartement des stops.",
+      "assetId": "BTC/USD",
+      "timeframe": "15m",
+      "smartCategory": "HIGH_VOLATILITY",
+      "ruleId": "srule_default_btc_15m",
+      "entryHint": "51 679,37",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796305397857_uxxs",
+      "createdAt": "2026-12-03T13:43:17.857Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "BTC/USD montre un changement de momentum (15m)",
+      "message": "Changement de dynamique détecté à 51 679,37 : accélération haussière sur le RSI(14) (+8.5 pts -> 29.6).",
+      "assetId": "BTC/USD",
+      "timeframe": "15m",
+      "smartCategory": "MOMENTUM_SHIFT",
+      "ruleId": "srule_default_btc_15m",
+      "suggestedSide": "LONG",
+      "entryHint": "51 679,37",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796305397850_43db",
+      "createdAt": "2026-12-03T13:43:17.850Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA BUY · BTC/USD (72%)",
+      "message": "RSI Survente (29.6) · Entrée : 51 679,37 | SL : 50 643,22 | TP : 53 855,29.",
+      "assetId": "BTC/USD",
+      "suggestedSide": "LONG",
+      "entryHint": "51 679,37",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796305397610_xp14",
+      "createdAt": "2026-12-03T13:43:17.610Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · AVAX/USD (-7.98%)",
+      "message": "AVAX/USD évolue à 6,01. Surveillance IA active pour point d'entrée.",
+      "assetId": "AVAX/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "6,01",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305394925_iyax",
+      "createdAt": "2026-12-03T13:43:14.925Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · XRP/USD (-8.56%)",
+      "message": "XRP/USD évolue à 0,8590. Surveillance IA active pour point d'entrée.",
+      "assetId": "XRP/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "0,8590",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305394923_wx6r",
+      "createdAt": "2026-12-03T13:43:14.923Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · BNB/USD (-10.00%)",
+      "message": "BNB/USD évolue à 507,33. Surveillance IA active pour point d'entrée.",
+      "assetId": "BNB/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "507,33",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305394921_v617",
+      "createdAt": "2026-12-03T13:43:14.921Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · SOL/USD (-11.62%)",
+      "message": "SOL/USD évolue à 63,99. Surveillance IA active pour point d'entrée.",
+      "assetId": "SOL/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "63,99",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305394919_e4nq",
+      "createdAt": "2026-12-03T13:43:14.919Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · ETH/USD (-8.64%)",
+      "message": "ETH/USD évolue à 1 533,79. Surveillance IA active pour point d'entrée.",
+      "assetId": "ETH/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "1 533,79",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305394917_i5ba",
+      "createdAt": "2026-12-03T13:43:14.917Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · BTC/USD (-13.67%)",
+      "message": "BTC/USD évolue à 51 676,48. Surveillance IA active pour point d'entrée.",
+      "assetId": "BTC/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "51 676,48",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796305394915_vbl6",
+      "createdAt": "2026-12-03T13:43:14.915Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "XAU/USD approche d'une résistance (1h)",
+      "message": "XAU/USD évolue à 3 795,00, à seulement 0.23% sous la résistance clé 3 803,60.",
+      "assetId": "XAU/USD",
+      "timeframe": "1h",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_xau_1h",
+      "entryHint": "3 803,60",
+      "whenHint": "Timeframe 1h",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796304984394_052c",
+      "createdAt": "2026-12-03T13:36:24.394Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA SELL · EUR/USD (88%)",
+      "message": "Compression Bollinger (Squeeze) · Entrée : 1,08230 | SL : 1,08501 | TP : 1,07662.",
+      "assetId": "EUR/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "1,08230",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304984279_1j7k",
+      "createdAt": "2026-12-03T13:36:24.279Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "Configuration technique détectée · EUR/USD (15m)",
+      "message": "Une configuration technique vient d'être détectée sur EUR/USD (15m) à 1,08230 : Compression Bollinger (Squeeze).",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "TECHNICAL_PATTERN",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08230",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "info",
+      "id": "notif_1796304984102_zxht",
+      "createdAt": "2026-12-03T13:36:24.102Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "EUR/USD approche d'un support (15m)",
+      "message": "EUR/USD teste la proximité du support clé 1,08202 (cours actuel 1,08230, écart 0.03%).",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08202",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796304984098_5cef",
+      "createdAt": "2026-12-03T13:36:24.098Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "EUR/USD approche d'une résistance (15m)",
+      "message": "EUR/USD évolue à 1,08230, à seulement 0.05% sous la résistance clé 1,08284.",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08284",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796304984094_nb3e",
+      "createdAt": "2026-12-03T13:36:24.094Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "Scénario invalidé · BTC/USD (1h)",
+      "message": "Un scénario précédemment identifié (SELL @ 51989.86 - 52052.24) vient d'être invalidé au cours de 51 690,99 (seuil 51457.58).",
+      "assetId": "BTC/USD",
+      "timeframe": "1h",
+      "smartCategory": "SCENARIO_INVALIDATION",
+      "ruleId": "srule_default_btc_15m",
+      "entryHint": "51 690,99",
+      "whenHint": "Timeframe 1h",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304984019_5cs5",
+      "createdAt": "2026-12-03T13:36:24.019Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "Configuration technique détectée · BTC/USD (15m)",
+      "message": "Une configuration technique vient d'être détectée sur BTC/USD (15m) à 51 690,99 : RSI Survente (29.6).",
+      "assetId": "BTC/USD",
+      "timeframe": "15m",
+      "smartCategory": "TECHNICAL_PATTERN",
+      "ruleId": "srule_default_btc_15m",
+      "suggestedSide": "LONG",
+      "entryHint": "51 690,99",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796304984014_lgcj",
+      "createdAt": "2026-12-03T13:36:24.014Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "Configuration technique détectée · ETH/USD (15m)",
+      "message": "Une configuration technique vient d'être détectée sur ETH/USD (15m) à 1 529,54 : Étoile filante / Rejet vendeur (Shooting Star).",
+      "assetId": "ETH/USD",
+      "timeframe": "15m",
+      "smartCategory": "TECHNICAL_PATTERN",
+      "ruleId": "srule_default_eth_15m",
+      "suggestedSide": "SHORT",
+      "entryHint": "1 529,54",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304982840_xbi5",
+      "createdAt": "2026-12-03T13:36:22.840Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "ETH/USD montre un changement de momentum (15m)",
+      "message": "Changement de dynamique détecté à 1 529,54 : accélération haussière sur le RSI(14) (+11.7 pts -> 41.2).",
+      "assetId": "ETH/USD",
+      "timeframe": "15m",
+      "smartCategory": "MOMENTUM_SHIFT",
+      "ruleId": "srule_default_eth_15m",
+      "suggestedSide": "LONG",
+      "entryHint": "1 529,54",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796304982835_h6xh",
+      "createdAt": "2026-12-03T13:36:22.835Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "Configuration technique détectée · BTC/USD (15m)",
+      "message": "Une configuration technique vient d'être détectée sur BTC/USD (15m) à 51 731,46 : RSI Survente (29.9).",
+      "assetId": "BTC/USD",
+      "timeframe": "15m",
+      "smartCategory": "TECHNICAL_PATTERN",
+      "ruleId": "srule_default_btc_15m",
+      "suggestedSide": "LONG",
+      "entryHint": "51 731,46",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796304981761_c1yo",
+      "createdAt": "2026-12-03T13:36:21.761Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "BTC/USD présente une forte volatilité (15m)",
+      "message": "BTC/USD à 51 731,46 : volatilité ATR(14) élevée à 1.41%. Surveillez l'écartement des stops.",
+      "assetId": "BTC/USD",
+      "timeframe": "15m",
+      "smartCategory": "HIGH_VOLATILITY",
+      "ruleId": "srule_default_btc_15m",
+      "entryHint": "51 731,46",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796304981757_3zw2",
+      "createdAt": "2026-12-03T13:36:21.757Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "BTC/USD montre un changement de momentum (15m)",
+      "message": "Changement de dynamique détecté à 51 731,46 : accélération haussière sur le RSI(14) (+8.8 pts -> 29.9).",
+      "assetId": "BTC/USD",
+      "timeframe": "15m",
+      "smartCategory": "MOMENTUM_SHIFT",
+      "ruleId": "srule_default_btc_15m",
+      "suggestedSide": "LONG",
+      "entryHint": "51 731,46",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796304981753_v7rl",
+      "createdAt": "2026-12-03T13:36:21.753Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA BUY · BTC/USD (72%)",
+      "message": "RSI Survente (29.9) · Entrée : 51 731,46 | SL : 50 712,28 | TP : 53 871,73.",
+      "assetId": "BTC/USD",
+      "suggestedSide": "LONG",
+      "entryHint": "51 731,46",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796304981515_64du",
+      "createdAt": "2026-12-03T13:36:21.515Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · AVAX/USD (-8.28%)",
+      "message": "AVAX/USD évolue à 5,99. Surveillance IA active pour point d'entrée.",
+      "assetId": "AVAX/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "5,99",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304979057_2ecc",
+      "createdAt": "2026-12-03T13:36:19.057Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · XRP/USD (-8.51%)",
+      "message": "XRP/USD évolue à 0,8596. Surveillance IA active pour point d'entrée.",
+      "assetId": "XRP/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "0,8596",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304979055_z78l",
+      "createdAt": "2026-12-03T13:36:19.055Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · BNB/USD (-10.11%)",
+      "message": "BNB/USD évolue à 507,05. Surveillance IA active pour point d'entrée.",
+      "assetId": "BNB/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "507,05",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304979054_6fsd",
+      "createdAt": "2026-12-03T13:36:19.054Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · SOL/USD (-11.67%)",
+      "message": "SOL/USD évolue à 63,98. Surveillance IA active pour point d'entrée.",
+      "assetId": "SOL/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "63,98",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304979052_xgx5",
+      "createdAt": "2026-12-03T13:36:19.052Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · ETH/USD (-9.07%)",
+      "message": "ETH/USD évolue à 1 529,40. Surveillance IA active pour point d'entrée.",
+      "assetId": "ETH/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "1 529,40",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304979049_7445",
+      "createdAt": "2026-12-03T13:36:19.050Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · BTC/USD (-13.71%)",
+      "message": "BTC/USD évolue à 51 761,66. Surveillance IA active pour point d'entrée.",
+      "assetId": "BTC/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "51 761,66",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304979047_smmc",
+      "createdAt": "2026-12-03T13:36:19.047Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte hausse 24h · XAU/USD (+3.14%)",
+      "message": "XAU/USD évolue à 3 795,00. Surveillance IA active pour point d'entrée.",
+      "assetId": "XAU/USD",
+      "suggestedSide": "LONG",
+      "entryHint": "3 795,00",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796304978191_brv3",
+      "createdAt": "2026-12-03T13:36:18.191Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA SELL · GBP/USD (91%)",
+      "message": "Compression Bollinger (Squeeze) · Entrée : 1,29720 | SL : 1,30044 | TP : 1,29039.",
+      "assetId": "GBP/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "1,29720",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304964735_g99m",
+      "createdAt": "2026-12-03T13:36:04.735Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "XAU/USD approche d'une résistance (1h)",
+      "message": "XAU/USD évolue à 3 798,50, à seulement 0.13% sous la résistance clé 3 803,60.",
+      "assetId": "XAU/USD",
+      "timeframe": "1h",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_xau_1h",
+      "entryHint": "3 803,60",
+      "whenHint": "Timeframe 1h",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796304926221_tk86",
+      "createdAt": "2026-12-03T13:35:26.221Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA SELL · EUR/USD (88%)",
+      "message": "Compression Bollinger (Squeeze) · Entrée : 1,08210 | SL : 1,08481 | TP : 1,07642.",
+      "assetId": "EUR/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "1,08210",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304926167_zqls",
+      "createdAt": "2026-12-03T13:35:26.167Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Deep Analysis NO TRADE · BTC/USD",
+      "message": "RSI oversold (15.7) amid bearish EMA20/EMA50 alignment and negative MACD (1h) — Entrée N/A · Confiance 65%",
+      "assetId": "BTC/USD",
+      "timeframe": "1h",
+      "entryHint": "N/A",
+      "severity": "info",
+      "id": "notif_1796304926009_q8ez",
+      "createdAt": "2026-12-03T13:35:26.009Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "Configuration technique détectée · EUR/USD (15m)",
+      "message": "Une configuration technique vient d'être détectée sur EUR/USD (15m) à 1,08210 : Compression Bollinger (Squeeze).",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "TECHNICAL_PATTERN",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08210",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "info",
+      "id": "notif_1796304925935_jzy9",
+      "createdAt": "2026-12-03T13:35:25.935Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "EUR/USD approche d'un support (15m)",
+      "message": "EUR/USD teste la proximité du support clé 1,08202 (cours actuel 1,08210, écart 0.01%).",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08202",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796304925932_79d9",
+      "createdAt": "2026-12-03T13:35:25.932Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "EUR/USD approche d'une résistance (15m)",
+      "message": "EUR/USD évolue à 1,08210, à seulement 0.07% sous la résistance clé 1,08284.",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08284",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796304925928_py0c",
+      "createdAt": "2026-12-03T13:35:25.928Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "Configuration technique détectée · ETH/USD (15m)",
+      "message": "Une configuration technique vient d'être détectée sur ETH/USD (15m) à 1 531,64 : Avalement haussier (Bullish Engulfing).",
+      "assetId": "ETH/USD",
+      "timeframe": "15m",
+      "smartCategory": "TECHNICAL_PATTERN",
+      "ruleId": "srule_default_eth_15m",
+      "suggestedSide": "LONG",
+      "entryHint": "1 531,64",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796304924726_5gvm",
+      "createdAt": "2026-12-03T13:35:24.726Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "ETH/USD montre un changement de momentum (15m)",
+      "message": "Changement de dynamique détecté à 1 531,64 : accélération haussière sur le RSI(14) (+13.3 pts -> 42.8).",
+      "assetId": "ETH/USD",
+      "timeframe": "15m",
+      "smartCategory": "MOMENTUM_SHIFT",
+      "ruleId": "srule_default_eth_15m",
+      "suggestedSide": "LONG",
+      "entryHint": "1 531,64",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796304924723_s4x6",
+      "createdAt": "2026-12-03T13:35:24.723Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "BTC/USD montre un changement de momentum (15m)",
+      "message": "Changement de dynamique détecté à 51 906,76 : accélération haussière sur le RSI(14) (+9.8 pts -> 30.9).",
+      "assetId": "BTC/USD",
+      "timeframe": "15m",
+      "smartCategory": "MOMENTUM_SHIFT",
+      "ruleId": "srule_default_btc_15m",
+      "suggestedSide": "LONG",
+      "entryHint": "51 906,76",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796304923650_arpb",
+      "createdAt": "2026-12-03T13:35:23.650Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA BUY · BTC/USD (72%)",
+      "message": "Impulsion / Rebond haussier quantitatif · Entrée : 51 906,76 | SL : 50 898,17 | TP : 54 024,79.",
+      "assetId": "BTC/USD",
+      "suggestedSide": "LONG",
+      "entryHint": "51 906,76",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796304923411_xc0o",
+      "createdAt": "2026-12-03T13:35:23.411Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · AVAX/USD (-8.23%)",
+      "message": "AVAX/USD évolue à 6,00. Surveillance IA active pour point d'entrée.",
+      "assetId": "AVAX/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "6,00",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304920975_s2c8",
+      "createdAt": "2026-12-03T13:35:20.975Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · XRP/USD (-8.38%)",
+      "message": "XRP/USD évolue à 0,8605. Surveillance IA active pour point d'entrée.",
+      "assetId": "XRP/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "0,8605",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304920974_i1iq",
+      "createdAt": "2026-12-03T13:35:20.974Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · BNB/USD (-9.96%)",
+      "message": "BNB/USD évolue à 507,80. Surveillance IA active pour point d'entrée.",
+      "assetId": "BNB/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "507,80",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304920972_22n1",
+      "createdAt": "2026-12-03T13:35:20.972Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · SOL/USD (-11.57%)",
+      "message": "SOL/USD évolue à 64,03. Surveillance IA active pour point d'entrée.",
+      "assetId": "SOL/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "64,03",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304920971_orhn",
+      "createdAt": "2026-12-03T13:35:20.971Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · ETH/USD (-8.88%)",
+      "message": "ETH/USD évolue à 1 531,63. Surveillance IA active pour point d'entrée.",
+      "assetId": "ETH/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "1 531,63",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304920969_s7a4",
+      "createdAt": "2026-12-03T13:35:20.969Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · BTC/USD (-13.44%)",
+      "message": "BTC/USD évolue à 51 907,98. Surveillance IA active pour point d'entrée.",
+      "assetId": "BTC/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "51 907,98",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304920967_wjs9",
+      "createdAt": "2026-12-03T13:35:20.967Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte hausse 24h · XAU/USD (+3.23%)",
+      "message": "XAU/USD évolue à 3 798,50. Surveillance IA active pour point d'entrée.",
+      "assetId": "XAU/USD",
+      "suggestedSide": "LONG",
+      "entryHint": "3 798,50",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796304920109_dc6p",
+      "createdAt": "2026-12-03T13:35:20.109Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte hausse 24h · XAU/USD (+3.08%)",
+      "message": "XAU/USD évolue à 3 792,70. Surveillance IA active pour point d'entrée.",
+      "assetId": "XAU/USD",
+      "suggestedSide": "LONG",
+      "entryHint": "3 792,70",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796304880746_zjha",
+      "createdAt": "2026-12-03T13:34:40.746Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA SELL · AAPL (88%)",
+      "message": "Compression Bollinger (Squeeze) · Entrée : 350,95 | SL : 352,02 | TP : 348,70.",
+      "assetId": "AAPL",
+      "suggestedSide": "SHORT",
+      "entryHint": "350,95",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304834309_lv34",
+      "createdAt": "2026-12-03T13:33:54.309Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA SELL · USD/JPY (75%)",
+      "message": "Compression Bollinger (Squeeze) · Entrée : 160,342 | SL : 160,743 | TP : 159,500.",
+      "assetId": "USD/JPY",
+      "suggestedSide": "SHORT",
+      "entryHint": "160,342",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304789280_zmas",
+      "createdAt": "2026-12-03T13:33:09.280Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA SELL · GBP/USD (91%)",
+      "message": "Compression Bollinger (Squeeze) · Entrée : 1,29690 | SL : 1,30014 | TP : 1,29009.",
+      "assetId": "GBP/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "1,29690",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304774313_f54e",
+      "createdAt": "2026-12-03T13:32:54.313Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "XAU/USD approche d'une résistance (1h)",
+      "message": "XAU/USD évolue à 3 786,80, à seulement 0.44% sous la résistance clé 3 803,60.",
+      "assetId": "XAU/USD",
+      "timeframe": "1h",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_xau_1h",
+      "entryHint": "3 803,60",
+      "whenHint": "Timeframe 1h",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796304736658_0as7",
+      "createdAt": "2026-12-03T13:32:16.658Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "Configuration technique détectée · EUR/USD (15m)",
+      "message": "Une configuration technique vient d'être détectée sur EUR/USD (15m) à 1,08230 : Compression Bollinger (Squeeze).",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "TECHNICAL_PATTERN",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08230",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "info",
+      "id": "notif_1796304736026_227c",
+      "createdAt": "2026-12-03T13:32:16.026Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "EUR/USD approche d'un support (15m)",
+      "message": "EUR/USD teste la proximité du support clé 1,08202 (cours actuel 1,08230, écart 0.03%).",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08202",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796304736023_7on7",
+      "createdAt": "2026-12-03T13:32:16.023Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "EUR/USD approche d'une résistance (15m)",
+      "message": "EUR/USD évolue à 1,08230, à seulement 0.05% sous la résistance clé 1,08284.",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08284",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796304736020_dyqt",
+      "createdAt": "2026-12-03T13:32:16.020Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA SELL · EUR/USD (91%)",
+      "message": "Compression Bollinger (Squeeze) · Entrée : 1,08230 | SL : 1,08501 | TP : 1,07662.",
+      "assetId": "EUR/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "1,08230",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304736015_69qk",
+      "createdAt": "2026-12-03T13:32:16.015Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "ETH/USD montre un changement de momentum (15m)",
+      "message": "Changement de dynamique détecté à 1 530,44 : accélération haussière sur le RSI(14) (+12.6 pts -> 42.1).",
+      "assetId": "ETH/USD",
+      "timeframe": "15m",
+      "smartCategory": "MOMENTUM_SHIFT",
+      "ruleId": "srule_default_eth_15m",
+      "suggestedSide": "LONG",
+      "entryHint": "1 530,44",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796304734517_mc05",
+      "createdAt": "2026-12-03T13:32:14.517Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "BTC/USD montre un changement de momentum (15m)",
+      "message": "Changement de dynamique détecté à 51 991,35 : accélération haussière sur le RSI(14) (+11.0 pts -> 32.1).",
+      "assetId": "BTC/USD",
+      "timeframe": "15m",
+      "smartCategory": "MOMENTUM_SHIFT",
+      "ruleId": "srule_default_btc_15m",
+      "suggestedSide": "LONG",
+      "entryHint": "51 991,35",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796304733450_citi",
+      "createdAt": "2026-12-03T13:32:13.450Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Signal IA BUY · BTC/USD (72%)",
+      "message": "Impulsion / Rebond haussier quantitatif · Entrée : 51 991,35 | SL : 50 982,76 | TP : 54 109,38.",
+      "assetId": "BTC/USD",
+      "suggestedSide": "LONG",
+      "entryHint": "51 991,35",
+      "whenHint": "15m · R:R 1 : 2.1",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "positive",
+      "id": "notif_1796304733211_qkbb",
+      "createdAt": "2026-12-03T13:32:13.211Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · AVAX/USD (-8.13%)",
+      "message": "AVAX/USD évolue à 6,00. Surveillance IA active pour point d'entrée.",
+      "assetId": "AVAX/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "6,00",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304730646_tsnn",
+      "createdAt": "2026-12-03T13:32:10.646Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · XRP/USD (-8.20%)",
+      "message": "XRP/USD évolue à 0,8621. Surveillance IA active pour point d'entrée.",
+      "assetId": "XRP/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "0,8621",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304730645_cxim",
+      "createdAt": "2026-12-03T13:32:10.645Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · BNB/USD (-9.96%)",
+      "message": "BNB/USD évolue à 507,96. Surveillance IA active pour point d'entrée.",
+      "assetId": "BNB/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "507,96",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304730643_jikx",
+      "createdAt": "2026-12-03T13:32:10.643Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · SOL/USD (-11.58%)",
+      "message": "SOL/USD évolue à 64,05. Surveillance IA active pour point d'entrée.",
+      "assetId": "SOL/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "64,05",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304730642_auzm",
+      "createdAt": "2026-12-03T13:32:10.642Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · ETH/USD (-9.00%)",
+      "message": "ETH/USD évolue à 1 530,58. Surveillance IA active pour point d'entrée.",
+      "assetId": "ETH/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "1 530,58",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304730640_cija",
+      "createdAt": "2026-12-03T13:32:10.641Z",
+      "read": false
+    },
+    {
+      "type": "SIGNAL",
+      "title": "Forte baisse 24h · BTC/USD (-13.29%)",
+      "message": "BTC/USD évolue à 51 994,30. Surveillance IA active pour point d'entrée.",
+      "assetId": "BTC/USD",
+      "suggestedSide": "SHORT",
+      "entryHint": "51 994,30",
+      "whenHint": "Sur confirmation bougie 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "error",
+      "id": "notif_1796304730639_dyan",
+      "createdAt": "2026-12-03T13:32:10.639Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "XAU/USD approche d'une résistance (1h)",
+      "message": "XAU/USD évolue à 3 791,00, à seulement 0.06% sous la résistance clé 3 793,40.",
+      "assetId": "XAU/USD",
+      "timeframe": "1h",
+      "smartCategory": "RESISTANCE_SUPPORT",
+      "ruleId": "srule_default_xau_1h",
+      "entryHint": "3 793,40",
+      "whenHint": "Timeframe 1h",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "warning",
+      "id": "notif_1796303922301_xbeb",
+      "createdAt": "2026-12-03T13:18:42.301Z",
+      "read": false
+    },
+    {
+      "type": "SMART_ALERT",
+      "title": "Configuration technique détectée · EUR/USD (15m)",
+      "message": "Une configuration technique vient d'être détectée sur EUR/USD (15m) à 1,08210 : Compression Bollinger (Squeeze).",
+      "assetId": "EUR/USD",
+      "timeframe": "15m",
+      "smartCategory": "TECHNICAL_PATTERN",
+      "ruleId": "srule_default_eur_15m",
+      "entryHint": "1,08210",
+      "whenHint": "Timeframe 15m",
+      "actionLabel": "Ouvrir dans MT5",
+      "severity": "info",
+      "id": "notif_1796303921650_jjet",
+      "createdAt": "2026-12-03T13:18:41.650Z",
+      "read": false
+    }
+  ],
+  "journalEntries": [],
+  "weeklyReports": [],
+  "settings": {
+    "displayName": "Franck M.",
+    "email": "franckmby326@gmail.com",
+    "role": "Analyste Quantitatif",
+    "defaultTimeframe": "1h",
+    "autoRefreshIntervalSec": 30,
+    "demoBalanceInitial": 100000,
+    "notificationsEnabled": true,
+    "signalMinConfidence": 60,
+    "preferredChartEngine": "sync"
+  }
+}

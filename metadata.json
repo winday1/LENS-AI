@@ -1,0 +1,6 @@
+{
+  "name": "LENS AI",
+  "description": "Plateforme SaaS d'intelligence artificielle pour l'analyse des marchés financiers, graphiques TradingView, flux temps réel et aide à la décision.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
