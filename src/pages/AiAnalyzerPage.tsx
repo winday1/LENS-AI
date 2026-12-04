@@ -281,6 +281,8 @@ export const AiAnalyzerPage: React.FC = () => {
     setSelectedAssetId,
     selectedTimeframe,
     setSelectedTimeframe,
+    focusedAnalysisId,
+    setFocusedAnalysisId,
     analyses,
     runDeepAnalysis,
     askLens,
@@ -338,15 +340,21 @@ export const AiAnalyzerPage: React.FC = () => {
     };
   }, [selectedAssetId, selectedTimeframe]);
 
+  const focusedAnalysis = focusedAnalysisId
+    ? analyses.find((a) => a.id === focusedAnalysisId)
+    : undefined;
+
   const displayedAnalysis =
-    latestResult &&
-    latestResult.assetId === selectedAssetId &&
-    latestResult.timeframe === selectedTimeframe
-      ? latestResult
-      : analyses.find(
-          (a) =>
-            a.assetId === selectedAssetId && a.timeframe === selectedTimeframe
-        ) ?? analyses[0] ?? null;
+    focusedAnalysis && focusedAnalysis.assetId === selectedAssetId
+      ? focusedAnalysis
+      : latestResult &&
+          latestResult.assetId === selectedAssetId &&
+          latestResult.timeframe === selectedTimeframe
+        ? latestResult
+        : analyses.find(
+            (a) =>
+              a.assetId === selectedAssetId && a.timeframe === selectedTimeframe
+          ) ?? analyses[0] ?? null;
 
   // Reset Ask LENS thread cleanly when active analysis switches
   useEffect(() => {
@@ -404,6 +412,7 @@ export const AiAnalyzerPage: React.FC = () => {
           );
         }
       );
+      setFocusedAnalysisId(null);
       setLatestResult(result);
       setExpandedCards({
         ai_conclusion: true,

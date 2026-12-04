@@ -9,6 +9,9 @@ import {
 
 const REST_BASES = [
   'https://data-api.binance.vision',
+  'https://api1.binance.com',
+  'https://api2.binance.com',
+  'https://api3.binance.com',
   'https://api.binance.com',
 ];
 
@@ -98,7 +101,7 @@ export class BinanceProvider {
       try {
         const res = await fetch(url, {
           headers,
-          signal: AbortSignal.timeout(8000),
+          signal: AbortSignal.timeout(5000),
         });
         if (res.ok) {
           this.activeRestBaseIdx = idx;
@@ -185,7 +188,11 @@ export class BinanceProvider {
           volume24h: Number.isFinite(Number.parseFloat(row.volume))
             ? Number.parseFloat(row.volume)
             : null,
-          status: this.wsConnected ? 'LIVE DATA' : 'DELAYED DATA',
+          status:
+            this.wsConnected ||
+            (row.closeTime && Date.now() - row.closeTime < 90_000)
+              ? 'LIVE DATA'
+              : 'DELAYED DATA',
           marketState: 'OPEN',
           lastUpdatedAt: row.closeTime
             ? new Date(row.closeTime).toISOString()

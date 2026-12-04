@@ -5,7 +5,10 @@ import {
   Timeframe,
 } from '../../src/types/market.ts';
 
-const YAHOO_CHART_BASE = 'https://query1.finance.yahoo.com/v8/finance/chart';
+const YAHOO_CHART_BASES = [
+  'https://query1.finance.yahoo.com/v8/finance/chart',
+  'https://query2.finance.yahoo.com/v8/finance/chart',
+];
 
 const TIMEFRAME_CONFIG: Record<
   Timeframe,
@@ -82,6 +85,7 @@ function aggregateFourHourCandles(hourly: OhlcvCandle[]): OhlcvCandle[] {
 export class YahooFinanceProvider {
   public lastMessageAt: string | null = null;
   public lastError: string | undefined;
+  private activeBaseIdx = 0;
 
   private seriesCache = new Map<
     string,
@@ -93,20 +97,37 @@ export class YahooFinanceProvider {
     interval: string,
     range: string
   ): Promise<YahooChartJson> {
-    const url = `${YAHOO_CHART_BASE}/${encodeURIComponent(
-      yahooSymbol
-    )}?interval=${encodeURIComponent(interval)}&range=${encodeURIComponent(range)}`;
-    const res = await fetch(url, {
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-      },
-      signal: AbortSignal.timeout(9000),
-    });
-    if (!res.ok) {
-      throw new Error(`Yahoo Finance HTTP ${res.status}`);
+    let lastErr: Error | null = null;
+
+    for (let i = 0; i < YAHOO_CHART_BASES.length; i++) {
+      const idx = (this.activeBaseIdx + i) % YAHOO_CHART_BASES.length;
+      const base = YAHOO_CHART_BASES[idx];
+      const url = `${base}/${encodeURIComponent(
+        yahooSymbol
+      )}?interval=${encodeURIComponent(interval)}&range=${encodeURIComponent(range)}`;
+
+      try {
+        const res = await fetch(url, {
+          headers: {
+            'User-Agent':
+              'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+            Accept: 'application/json,text/plain,*/*',
+            'Accept-Language': 'en-US,en;q=0.9',
+          },
+          signal: AbortSignal.timeout(7000),
+        });
+        if (res.ok) {
+          this.activeBaseIdx = idx;
+          return (await res.json()) as YahooChartJson;
+        }
+        lastErr = new Error(`Yahoo Finance HTTP ${res.status}`);
+      } catch (err) {
+        lastErr =
+          err instanceof Error ? err : new Error('Yahoo Finance network error');
+      }
     }
-    return (await res.json()) as YahooChartJson;
+
+    throw lastErr ?? new Error('Yahoo Finance unreachable');
   }
 
   async fetchQuotes(assets: AssetDefinition[]): Promise<MarketQuote[]> {

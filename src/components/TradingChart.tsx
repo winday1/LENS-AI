@@ -73,6 +73,7 @@ export const TradingChart: React.FC<TradingChartProps> = ({
     selectedTimeframe,
     setSelectedTimeframe,
     latestCandleEvent,
+    transportMode,
     settings,
   } = useLens();
 
@@ -120,24 +121,38 @@ export const TradingChart: React.FC<TradingChartProps> = ({
 
   const liveQuote = quotesMap[selectedAssetId];
 
-  const fetchChartData = async (assetId: string, tf: Timeframe) => {
-    setLoading(true);
-    try {
-      const res = await fetch(
-        `/api/markets/chart?asset=${encodeURIComponent(assetId)}&timeframe=${encodeURIComponent(tf)}`
-      );
-      if (res.ok) {
-        const data = (await res.json()) as ChartDataResponse;
-        setChartData(data);
+  const fetchChartData = useCallback(
+    async (assetId: string, tf: Timeframe, silent = false) => {
+      if (!silent) setLoading(true);
+      try {
+        const res = await fetch(
+          `/api/markets/chart?asset=${encodeURIComponent(assetId)}&timeframe=${encodeURIComponent(tf)}`
+        );
+        if (res.ok) {
+          const data = (await res.json()) as ChartDataResponse;
+          setChartData(data);
+        }
+      } finally {
+        if (!silent) setLoading(false);
       }
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+    []
+  );
 
   useEffect(() => {
-    void fetchChartData(selectedAssetId, selectedTimeframe);
-  }, [selectedAssetId, selectedTimeframe]);
+    void fetchChartData(selectedAssetId, selectedTimeframe, false);
+  }, [selectedAssetId, selectedTimeframe, fetchChartData]);
+
+  // Silent chart polling in Vercel Serverless HTTPS mode so candles & indicators stay live
+  useEffect(() => {
+    if (transportMode !== 'http' || engineMode !== 'sync') return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void fetchChartData(selectedAssetId, selectedTimeframe, true);
+      }
+    }, 15_000);
+    return () => clearInterval(timer);
+  }, [transportMode, engineMode, selectedAssetId, selectedTimeframe, fetchChartData]);
 
   // Position the glowing live beacon at the exact active candle tip
   const updateBeaconPosition = useCallback(

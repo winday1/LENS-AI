@@ -28,6 +28,7 @@ const EXCLUDED_MODEL_PATTERNS = [
   'speech',
   'audio',
   'compound',
+  'allam',
 ];
 
 interface GroqModelListResponse {
@@ -164,7 +165,7 @@ async function requestGroqCompletion(
       Authorization: `Bearer ${groqKey}`,
     },
     body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(20000),
+    signal: AbortSignal.timeout(10000),
   });
 
   if (!res.ok) {
@@ -210,8 +211,13 @@ export async function callGroqJson<T>(
   const candidates = available.length > 0 ? available : ordered;
 
   let lastError = 'Aucun modèle Groq disponible actuellement.';
+  const startedAt = Date.now();
 
-  for (const model of candidates.slice(0, 10)) {
+  for (const model of candidates.slice(0, 5)) {
+    if (Date.now() - startedAt > 22_000) {
+      lastError = 'GROQ_TIMEOUT_BUDGET';
+      break;
+    }
     let result = await requestGroqCompletion(
       groqKey,
       model,
@@ -288,4 +294,23 @@ export async function callGroqJson<T>(
 
 export function getCachedGroqModel(): string | null {
   return cachedWorkingModel;
+}
+
+export function getGroqDiagnostics(): {
+  configured: boolean;
+  cachedWorkingModel: string | null;
+  rateLimitedModelsCount: number;
+} {
+  const groqKey = process.env.GROQ_API_KEY?.trim();
+  const configured = Boolean(groqKey && groqKey !== 'MY_GROQ_API_KEY');
+  const now = Date.now();
+  let rateLimitedModelsCount = 0;
+  for (const until of rateLimitedUntil.values()) {
+    if (until > now) rateLimitedModelsCount += 1;
+  }
+  return {
+    configured,
+    cachedWorkingModel,
+    rateLimitedModelsCount,
+  };
 }

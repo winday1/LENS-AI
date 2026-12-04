@@ -6,6 +6,7 @@ export type NavPageId =
   | 'ai-analyzer'
   | 'ai-scanner'
   | 'ai-signals'
+  | 'watchtower'
   | 'ai-risk-manager'
   | 'ai-trading-journal'
   | 'watchlist'
@@ -22,6 +23,7 @@ export const NAV_PAGES: Array<{ id: NavPageId; label: string }> = [
   { id: 'ai-analyzer', label: 'AI Analyzer' },
   { id: 'ai-scanner', label: 'AI Scanner' },
   { id: 'ai-signals', label: 'AI Signals' },
+  { id: 'watchtower', label: 'Watchtower' },
   { id: 'ai-risk-manager', label: 'AI Risk Manager' },
   { id: 'ai-trading-journal', label: 'AI Trading Journal' },
   { id: 'watchlist', label: 'Watchlist' },

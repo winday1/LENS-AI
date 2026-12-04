@@ -7,10 +7,14 @@ import {
   JournalEntry,
   PendingMt5Order,
   PriceAlert,
+  PushSubscriptionRecord,
   SmartAlertRule,
   UserSettings,
+  WatchtowerEvent,
+  WatchtowerRule,
   WeeklyJournalReport,
 } from '../../src/types/market.ts';
+import { SupabasePersistenceAdapter } from './supabase.ts';
 
 export interface PersistedState {
   watchlist: string[];
@@ -24,11 +28,27 @@ export interface PersistedState {
   notifications: AppNotification[];
   journalEntries: JournalEntry[];
   weeklyReports: WeeklyJournalReport[];
+  watchtowerRules: WatchtowerRule[];
+  watchtowerEvents: WatchtowerEvent[];
+  pushSubscriptions: PushSubscriptionRecord[];
   settings: UserSettings;
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
-const STORE_FILE = path.resolve(DATA_DIR, 'lens-store.json');
+export function resolveWritableDataDir(): string {
+  const localDir = path.resolve(process.cwd(), 'data');
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    return '/tmp/lens-data';
+  }
+  try {
+    if (!fs.existsSync(localDir)) {
+      fs.mkdirSync(localDir, { recursive: true });
+    }
+    fs.accessSync(localDir, fs.constants.W_OK);
+    return localDir;
+  } catch {
+    return '/tmp/lens-data';
+  }
+}
 
 const DEFAULT_STATE: PersistedState = {
   watchlist: [
@@ -119,6 +139,9 @@ const DEFAULT_STATE: PersistedState = {
   notifications: [],
   journalEntries: [],
   weeklyReports: [],
+  watchtowerRules: [],
+  watchtowerEvents: [],
+  pushSubscriptions: [],
   settings: {
     displayName: 'Franck M.',
     email: 'franckmby326@gmail.com',
@@ -133,36 +156,45 @@ const DEFAULT_STATE: PersistedState = {
 };
 
 export function getMt5ContractSize(category: string, symbol: string): number {
-  if (category === 'FOREX') return 10000; // Mini-lot friendly for $100k demo account
+  if (category === 'FOREX') return 10000;
   if (symbol === 'XAU/USD') return 10;
   if (category === 'INDICES' || category === 'STOCKS') return 10;
-  return 1; // Crypto: 1 lot = 1 coin
+  return 1;
 }
 
 export class LensStore {
   private state: PersistedState;
+  private dataDir: string;
+  private storeFile: string;
+  public readonly supabase: SupabasePersistenceAdapter;
+  private hydrated = false;
+  private hydrationPromise: Promise<void> | null = null;
+  private syncTimer: NodeJS.Timeout | null = null;
 
   constructor() {
+    this.dataDir = resolveWritableDataDir();
+    this.storeFile = path.resolve(this.dataDir, 'lens-store.json');
+    this.supabase = new SupabasePersistenceAdapter();
     this.state = this.load();
   }
 
   private ensureSafePath(): void {
-    if (!STORE_FILE.startsWith(DATA_DIR + path.sep)) {
+    if (!this.storeFile.startsWith(this.dataDir + path.sep)) {
       throw new Error('Invalid store path');
     }
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
+    if (!fs.existsSync(this.dataDir)) {
+      fs.mkdirSync(this.dataDir, { recursive: true });
     }
   }
 
   private load(): PersistedState {
     try {
       this.ensureSafePath();
-      if (!fs.existsSync(STORE_FILE)) {
-        fs.writeFileSync(STORE_FILE, JSON.stringify(DEFAULT_STATE, null, 2));
+      if (!fs.existsSync(this.storeFile)) {
+        fs.writeFileSync(this.storeFile, JSON.stringify(DEFAULT_STATE, null, 2));
         return structuredClone(DEFAULT_STATE);
       }
-      const raw = fs.readFileSync(STORE_FILE, 'utf-8');
+      const raw = fs.readFileSync(this.storeFile, 'utf-8');
       const parsed = JSON.parse(raw) as Partial<PersistedState>;
       return {
         ...structuredClone(DEFAULT_STATE),
@@ -174,6 +206,9 @@ export class LensStore {
             : structuredClone(DEFAULT_STATE.smartAlertRules),
         journalEntries: parsed.journalEntries ?? [],
         weeklyReports: parsed.weeklyReports ?? [],
+        watchtowerRules: parsed.watchtowerRules ?? [],
+        watchtowerEvents: parsed.watchtowerEvents ?? [],
+        pushSubscriptions: parsed.pushSubscriptions ?? [],
         nextTicket: parsed.nextTicket ?? 100420,
         demoPositions: (parsed.demoPositions ?? []).map((p, idx) => ({
           ...p,
@@ -191,13 +226,98 @@ export class LensStore {
     }
   }
 
-  private save(): void {
+  private saveLocalOnly(): void {
     try {
       this.ensureSafePath();
-      fs.writeFileSync(STORE_FILE, JSON.stringify(this.state, null, 2));
+      fs.writeFileSync(this.storeFile, JSON.stringify(this.state, null, 2));
     } catch (err) {
-      console.error('Failed to persist store:', err);
+      console.error('Failed to persist store locally:', err);
     }
+  }
+
+  private scheduleSupabaseSync(): void {
+    if (!this.supabase.isConfigured()) return;
+    if (this.syncTimer) clearTimeout(this.syncTimer);
+    this.syncTimer = setTimeout(() => {
+      this.syncTimer = null;
+      void this.pushAppStateToSupabase();
+    }, 350);
+  }
+
+  async pushAppStateToSupabase(): Promise<boolean> {
+    if (!this.supabase.isConfigured()) return false;
+    return this.supabase.saveAppState({
+      watchlist: this.state.watchlist,
+      analyses: this.state.analyses.slice(0, 60),
+      demoPositions: this.state.demoPositions.slice(0, 60),
+      pendingOrders: this.state.pendingOrders.slice(0, 40),
+      demoCashBalance: this.state.demoCashBalance,
+      nextTicket: this.state.nextTicket,
+      alerts: this.state.alerts,
+      smartAlertRules: this.state.smartAlertRules,
+      notifications: this.state.notifications.slice(0, 60),
+      journalEntries: this.state.journalEntries.slice(0, 120),
+      weeklyReports: this.state.weeklyReports.slice(0, 20),
+      settings: this.state.settings,
+    });
+  }
+
+  async hydrateFromSupabase(force = false): Promise<void> {
+    if (!this.supabase.isConfigured()) {
+      this.hydrated = true;
+      return;
+    }
+    if (this.hydrated && !force) return;
+    if (this.hydrationPromise && !force) {
+      return this.hydrationPromise;
+    }
+
+    this.hydrationPromise = (async () => {
+      try {
+        const [appState, remoteRules, remoteEvents, remoteSubs] =
+          await Promise.all([
+            this.supabase.loadAppState<Partial<PersistedState>>('primary'),
+            this.supabase.fetchWatchtowerRules(),
+            this.supabase.fetchWatchtowerEvents(120),
+            this.supabase.fetchPushSubscriptions(),
+          ]);
+
+        if (appState) {
+          this.state = {
+            ...this.state,
+            ...appState,
+            smartAlertRules:
+              appState.smartAlertRules && appState.smartAlertRules.length > 0
+                ? appState.smartAlertRules
+                : this.state.smartAlertRules,
+            settings: {
+              ...this.state.settings,
+              ...(appState.settings ?? {}),
+            },
+          };
+        }
+        if (remoteRules) {
+          this.state.watchtowerRules = remoteRules;
+        }
+        if (remoteEvents) {
+          this.state.watchtowerEvents = remoteEvents;
+        }
+        if (remoteSubs) {
+          this.state.pushSubscriptions = remoteSubs;
+        }
+        this.saveLocalOnly();
+        this.hydrated = true;
+      } finally {
+        this.hydrationPromise = null;
+      }
+    })();
+
+    return this.hydrationPromise;
+  }
+
+  private save(): void {
+    this.saveLocalOnly();
+    this.scheduleSupabaseSync();
   }
 
   getState(): PersistedState {
@@ -342,7 +462,7 @@ export class LensStore {
   openDemoPosition(
     pos: Omit<DemoPosition, 'id' | 'ticket' | 'openedAt' | 'status'>
   ): DemoPosition {
-    const marginRequired = (pos.quantity * pos.entryPrice) / 10; // MT5 1:10 demo leverage
+    const marginRequired = (pos.quantity * pos.entryPrice) / 10;
     if (marginRequired > this.state.demoCashBalance) {
       throw new Error('Marge libre insuffisante pour ouvrir ce volume.');
     }
@@ -513,5 +633,118 @@ export class LensStore {
     );
     this.save();
     return created;
+  }
+
+  // --- WATCHTOWER SURVEILLANCE (Awaited Supabase-first persistence) ---
+
+  async createWatchtowerRule(
+    input: Omit<
+      WatchtowerRule,
+      'id' | 'eventsCount' | 'lastCheckedAt' | 'lastEventAt' | 'createdAt' | 'updatedAt'
+    >
+  ): Promise<WatchtowerRule> {
+    const now = new Date().toISOString();
+    const created: WatchtowerRule = {
+      ...input,
+      id: `wt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      eventsCount: 0,
+      lastCheckedAt: null,
+      lastEventAt: null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.state.watchtowerRules = [created, ...this.state.watchtowerRules].slice(
+      0,
+      60
+    );
+    this.saveLocalOnly();
+    await this.supabase.upsertWatchtowerRule(created);
+    return created;
+  }
+
+  async updateWatchtowerRule(
+    id: string,
+    partial: Partial<
+      Pick<
+        WatchtowerRule,
+        'active' | 'timeframe' | 'options' | 'lastCheckedAt' | 'lastEventAt' | 'eventsCount'
+      >
+    >
+  ): Promise<WatchtowerRule | undefined> {
+    const rule = this.state.watchtowerRules.find((r) => r.id === id);
+    if (!rule) return undefined;
+    Object.assign(rule, partial, { updatedAt: new Date().toISOString() });
+    this.saveLocalOnly();
+    await this.supabase.upsertWatchtowerRule(rule);
+    return rule;
+  }
+
+  async deleteWatchtowerRule(id: string): Promise<WatchtowerRule[]> {
+    this.state.watchtowerRules = this.state.watchtowerRules.filter(
+      (r) => r.id !== id
+    );
+    this.saveLocalOnly();
+    await this.supabase.deleteWatchtowerRule(id);
+    return this.state.watchtowerRules;
+  }
+
+  async recordWatchtowerEvent(
+    eventInput: Omit<WatchtowerEvent, 'id' | 'createdAt'>
+  ): Promise<WatchtowerEvent> {
+    const now = new Date().toISOString();
+    const created: WatchtowerEvent = {
+      ...eventInput,
+      id: `wtev_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      createdAt: now,
+    };
+    this.state.watchtowerEvents = [created, ...this.state.watchtowerEvents].slice(
+      0,
+      200
+    );
+
+    const rule = this.state.watchtowerRules.find(
+      (r) => r.id === created.ruleId
+    );
+    if (rule) {
+      rule.eventsCount = (rule.eventsCount ?? 0) + 1;
+      rule.lastEventAt = now;
+      rule.lastCheckedAt = now;
+      rule.updatedAt = now;
+    }
+
+    this.saveLocalOnly();
+    // Persist event & rule to Supabase BEFORE triggering any notification
+    await this.supabase.insertWatchtowerEvent(created);
+    if (rule) {
+      await this.supabase.upsertWatchtowerRule(rule);
+    }
+    return created;
+  }
+
+  async savePushSubscription(
+    sub: Omit<PushSubscriptionRecord, 'createdAt'>
+  ): Promise<PushSubscriptionRecord[]> {
+    const record: PushSubscriptionRecord = {
+      ...sub,
+      createdAt: new Date().toISOString(),
+    };
+    this.state.pushSubscriptions = [
+      record,
+      ...this.state.pushSubscriptions.filter(
+        (s) => s.endpoint !== sub.endpoint
+      ),
+    ].slice(0, 50);
+    this.saveLocalOnly();
+    await this.supabase.upsertPushSubscription(record);
+    return this.state.pushSubscriptions;
+  }
+
+  async removePushSubscription(endpoint: string): Promise<PushSubscriptionRecord[]> {
+    this.state.pushSubscriptions = this.state.pushSubscriptions.filter(
+      (s) => s.endpoint !== endpoint
+    );
+    this.saveLocalOnly();
+    await this.supabase.deletePushSubscription(endpoint);
+    return this.state.pushSubscriptions;
   }
 }

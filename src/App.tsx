@@ -16,6 +16,7 @@ import { NotificationsPage } from './pages/NotificationsPage.tsx';
 import { PerformancePage } from './pages/PerformancePage.tsx';
 import { SettingsPage } from './pages/SettingsPage.tsx';
 import { WatchlistPage } from './pages/WatchlistPage.tsx';
+import { WatchtowerPage } from './pages/WatchtowerPage.tsx';
 
 const PageRouter: React.FC = () => {
   const { activePage } = useLens();
@@ -31,6 +32,8 @@ const PageRouter: React.FC = () => {
       return <AiScannerPage />;
     case 'ai-signals':
       return <AiSignalsPage />;
+    case 'watchtower':
+      return <WatchtowerPage />;
     case 'ai-risk-manager':
       return <AiRiskManagerPage />;
     case 'ai-trading-journal':

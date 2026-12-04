@@ -311,6 +311,9 @@ export interface SystemHealthResponse {
   aiConfigured: boolean;
   aiEngineLabel: string;
   supabaseConfigured: boolean;
+  supabaseConnected?: boolean;
+  supabaseError?: string;
+  runtimeMode?: 'node-ws' | 'vercel-serverless';
   serverTime: string;
 }
 
@@ -398,6 +401,94 @@ export interface WeeklyJournalReport {
   recurringErrors: string[];
   weeklyActionPlan: string[];
   generatedAt: string;
+}
+
+export type WatchtowerEventType =
+  | 'PRICE_MONITORING'
+  | 'MARKET_MOVEMENT'
+  | 'VOLATILITY_MONITORING'
+  | 'TREND_CHANGE'
+  | 'TECHNICAL_PATTERN'
+  | 'AI_ANALYSIS';
+
+export interface WatchtowerOptionsConfig {
+  priceMonitoring: {
+    enabled: boolean;
+    condition: 'ABOVE' | 'BELOW';
+    targetPrice: number | null;
+  };
+  marketMovement: {
+    enabled: boolean;
+  };
+  volatilityMonitoring: {
+    enabled: boolean;
+  };
+  trendChange: {
+    enabled: boolean;
+  };
+  technicalPattern: {
+    enabled: boolean;
+  };
+  aiAnalysisMonitoring: {
+    enabled: boolean;
+  };
+}
+
+export interface WatchtowerRule {
+  id: string;
+  assetId: string;
+  symbol: string;
+  assetName: string;
+  timeframe: Timeframe;
+  active: boolean;
+  options: WatchtowerOptionsConfig;
+  eventsCount: number;
+  lastCheckedAt: string | null;
+  lastEventAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface WatchtowerEvent {
+  id: string;
+  ruleId: string;
+  assetId: string;
+  symbol: string;
+  timeframe: Timeframe;
+  eventType: WatchtowerEventType;
+  title: string;
+  observedData: string;
+  observedPrice: number | null;
+  aiExplanation: string;
+  severity: 'info' | 'warning' | 'error' | 'positive';
+  linkedAnalysisId?: string;
+  pushedAt?: string | null;
+  createdAt: string;
+}
+
+export interface WatchtowerSystemStatus {
+  running: boolean;
+  runtimeMode: 'node-ws' | 'vercel-serverless';
+  supabaseConfigured: boolean;
+  supabaseSyncOk: boolean;
+  supabaseLastSyncAt: string | null;
+  supabaseError?: string;
+  webPushReady: boolean;
+  pushSubscribersCount: number;
+  lastCycleAt: string | null;
+  activeRulesCount: number;
+  totalRulesCount: number;
+  totalEventsCount: number;
+}
+
+export interface PushSubscriptionRecord {
+  endpoint: string;
+  keys: {
+    p256dh: string;
+    auth: string;
+  };
+  userAgent?: string;
+  createdAt: string;
 }
 
 

@@ -25,6 +25,10 @@ import {
   Timeframe,
   UserSettings,
   WatchdogStatus,
+  WatchtowerEvent,
+  WatchtowerOptionsConfig,
+  WatchtowerRule,
+  WatchtowerSystemStatus,
 } from '../types/market.ts';
 import { NavPageId } from '../utils/format.ts';
 import {
@@ -35,11 +39,13 @@ import {
 
 interface LiveCandleEvent {
   assetId: string;
-  provider: 'binance' | 'twelvedata';
+  provider: 'binance' | 'twelvedata' | 'yahoo';
   timeframe: Timeframe;
   candle: OhlcvCandle;
   lastUpdatedAt: string;
 }
+
+export type TransportMode = 'connecting' | 'ws' | 'http';
 
 interface LensContextValue {
   activePage: NavPageId;
@@ -48,12 +54,20 @@ interface LensContextValue {
   setSelectedAssetId: (assetId: string) => void;
   selectedTimeframe: Timeframe;
   setSelectedTimeframe: (tf: Timeframe) => void;
+  focusedAnalysisId: string | null;
+  setFocusedAnalysisId: (id: string | null) => void;
+  openAnalysisInAnalyzer: (
+    assetId: string,
+    timeframe?: Timeframe,
+    analysisId?: string
+  ) => void;
   assets: AssetDefinition[];
   quotes: MarketQuote[];
   quotesMap: Record<string, MarketQuote>;
   health: SystemHealthResponse | null;
   watchdog: WatchdogStatus | null;
   wsConnected: boolean;
+  transportMode: TransportMode;
   latestCandleEvent: LiveCandleEvent | null;
   watchlist: string[];
   analyses: AiAnalysisResult[];
@@ -140,6 +154,33 @@ interface LensContextValue {
   ) => Promise<void>;
   deleteSmartAlertRule: (id: string) => Promise<void>;
   scanSmartAlerts: (ruleId?: string) => Promise<AppNotification[]>;
+  // Watchtower & Web Push
+  watchtowerRules: WatchtowerRule[];
+  watchtowerEvents: WatchtowerEvent[];
+  watchtowerStatus: WatchtowerSystemStatus | null;
+  webPushSupported: boolean;
+  webPushEnabled: boolean;
+  webPushBusy: boolean;
+  refreshWatchtower: () => Promise<void>;
+  createWatchtowerRule: (params: {
+    assetId: string;
+    timeframe: Timeframe;
+    active?: boolean;
+    options: WatchtowerOptionsConfig;
+  }) => Promise<WatchtowerEvent[]>;
+  updateWatchtowerRule: (
+    id: string,
+    partial: Partial<{
+      active: boolean;
+      timeframe: Timeframe;
+      options: WatchtowerOptionsConfig;
+    }>
+  ) => Promise<void>;
+  deleteWatchtowerRule: (id: string) => Promise<void>;
+  scanWatchtower: (ruleId?: string, force?: boolean) => Promise<WatchtowerEvent[]>;
+  enableWebPush: () => Promise<boolean>;
+  disableWebPush: () => Promise<void>;
+  testWebPush: () => Promise<{ sent: number; failed: number }>;
   markAllNotificationsRead: () => Promise<void>;
   clearNotifications: () => Promise<void>;
   updateSettings: (partial: Partial<UserSettings>) => Promise<void>;
@@ -159,18 +200,32 @@ const DEFAULT_SETTINGS: UserSettings = {
 
 const LensContext = createContext<LensContextValue | null>(null);
 
+function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
+  const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawData = window.atob(base64);
+  const buffer = new ArrayBuffer(rawData.length);
+  const outputArray = new Uint8Array(buffer);
+  for (let i = 0; i < rawData.length; ++i) {
+    outputArray[i] = rawData.charCodeAt(i);
+  }
+  return outputArray;
+}
+
 export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [activePage, setActivePage] = useState<NavPageId>('dashboard');
   const [selectedAssetId, setSelectedAssetId] = useState<string>('BTC/USD');
   const [selectedTimeframe, setSelectedTimeframe] = useState<Timeframe>('1h');
+  const [focusedAnalysisId, setFocusedAnalysisId] = useState<string | null>(null);
 
   const [assets, setAssets] = useState<AssetDefinition[]>([]);
   const [quotesMap, setQuotesMap] = useState<Record<string, MarketQuote>>({});
   const [health, setHealth] = useState<SystemHealthResponse | null>(null);
   const [watchdog, setWatchdog] = useState<WatchdogStatus | null>(null);
   const [wsConnected, setWsConnected] = useState<boolean>(false);
+  const [transportMode, setTransportMode] = useState<TransportMode>('connecting');
   const [latestCandleEvent, setLatestCandleEvent] =
     useState<LiveCandleEvent | null>(null);
 
@@ -186,17 +241,106 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
   const [settings, setSettings] = useState<UserSettings>(DEFAULT_SETTINGS);
   const [loadingInitial, setLoadingInitial] = useState<boolean>(true);
 
+  const [watchtowerRules, setWatchtowerRules] = useState<WatchtowerRule[]>([]);
+  const [watchtowerEvents, setWatchtowerEvents] = useState<WatchtowerEvent[]>([]);
+  const [watchtowerStatus, setWatchtowerStatus] =
+    useState<WatchtowerSystemStatus | null>(null);
+
+  const [webPushSupported, setWebPushSupported] = useState<boolean>(false);
+  const [webPushEnabled, setWebPushEnabled] = useState<boolean>(false);
+  const [webPushBusy, setWebPushBusy] = useState<boolean>(false);
+
   const wsRef = useRef<WebSocket | null>(null);
   const reconnectTimerRef = useRef<number | null>(null);
+  const wsEverOpenedRef = useRef<boolean>(false);
+  const wsFailCountRef = useRef<number>(0);
   const arrivalTriggeredRef = useRef<boolean>(false);
 
   useEffect(() => {
     return initBellUnlockListeners();
   }, []);
 
+  // Check existing Service Worker / Web Push subscription status
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      !('serviceWorker' in navigator) ||
+      !('PushManager' in window) ||
+      !('Notification' in window)
+    ) {
+      setWebPushSupported(false);
+      return;
+    }
+
+    setWebPushSupported(true);
+    navigator.serviceWorker
+      .getRegistration('/sw.js')
+      .then((reg) => {
+        if (!reg) return;
+        return reg.pushManager.getSubscription();
+      })
+      .then((sub) => {
+        if (sub && Notification.permission === 'granted') {
+          setWebPushEnabled(true);
+        }
+      })
+      .catch(() => {
+        // Ignore SW check issues in unsupported private browsing modes
+      });
+  }, []);
+
   const dismissArrivalToast = useCallback((id: string) => {
     setArrivalToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
+
+  const openAnalysisInAnalyzer = useCallback(
+    (assetId: string, timeframe?: Timeframe, analysisId?: string) => {
+      setSelectedAssetId(assetId);
+      if (timeframe) {
+        setSelectedTimeframe(timeframe);
+      }
+      setFocusedAnalysisId(analysisId ?? null);
+      setActivePage('ai-analyzer');
+    },
+    []
+  );
+
+  const applyStatePayload = useCallback(
+    (s: {
+      watchlist?: string[];
+      analyses?: AiAnalysisResult[];
+      demoPositions?: DemoPosition[];
+      pendingOrders?: PendingMt5Order[];
+      demoCashBalance?: number;
+      alerts?: PriceAlert[];
+      smartAlertRules?: SmartAlertRule[];
+      watchtowerRules?: WatchtowerRule[];
+      watchtowerEvents?: WatchtowerEvent[];
+      watchtowerStatus?: WatchtowerSystemStatus;
+      notifications?: AppNotification[];
+      settings?: UserSettings;
+      watchdog?: WatchdogStatus;
+    }) => {
+      if (s.watchlist) setWatchlist(s.watchlist);
+      if (s.analyses) setAnalyses(s.analyses);
+      if (s.demoPositions) setDemoPositions(s.demoPositions);
+      if (s.pendingOrders) setPendingOrders(s.pendingOrders);
+      if (typeof s.demoCashBalance === 'number') {
+        setDemoCashBalance(s.demoCashBalance);
+      }
+      if (s.alerts) setAlerts(s.alerts);
+      if (s.smartAlertRules) setSmartAlertRules(s.smartAlertRules);
+      if (s.watchtowerRules) setWatchtowerRules(s.watchtowerRules);
+      if (s.watchtowerEvents) setWatchtowerEvents(s.watchtowerEvents);
+      if (s.watchtowerStatus) setWatchtowerStatus(s.watchtowerStatus);
+      if (s.notifications) setNotifications(s.notifications);
+      if (s.watchdog) setWatchdog(s.watchdog);
+      if (s.settings) {
+        setSettings(s.settings);
+      }
+    },
+    []
+  );
 
   const loadInitialData = useCallback(async () => {
     try {
@@ -220,6 +364,9 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
         for (const q of d.quotes) map[q.assetId] = q;
         setQuotesMap(map);
         setHealth(d.health);
+        if (d.health?.runtimeMode === 'vercel-serverless') {
+          setTransportMode('http');
+        }
       }
 
       if (stateRes.ok) {
@@ -231,28 +378,22 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
           demoCashBalance: number;
           alerts: PriceAlert[];
           smartAlertRules?: SmartAlertRule[];
+          watchtowerRules?: WatchtowerRule[];
+          watchtowerEvents?: WatchtowerEvent[];
+          watchtowerStatus?: WatchtowerSystemStatus;
           notifications: AppNotification[];
           settings: UserSettings;
           watchdog?: WatchdogStatus;
         };
-        setWatchlist(s.watchlist ?? []);
-        setAnalyses(s.analyses ?? []);
-        setDemoPositions(s.demoPositions ?? []);
-        setPendingOrders(s.pendingOrders ?? []);
-        setDemoCashBalance(s.demoCashBalance ?? 100000);
-        setAlerts(s.alerts ?? []);
-        setSmartAlertRules(s.smartAlertRules ?? []);
-        setNotifications(s.notifications ?? []);
-        if (s.watchdog) setWatchdog(s.watchdog);
-        if (s.settings) {
-          setSettings(s.settings);
-          setSelectedTimeframe(s.settings.defaultTimeframe ?? '1h');
+        applyStatePayload(s);
+        if (s.settings?.defaultTimeframe) {
+          setSelectedTimeframe(s.settings.defaultTimeframe);
         }
       }
     } finally {
       setLoadingInitial(false);
     }
-  }, []);
+  }, [applyStatePayload]);
 
   useEffect(() => {
     void loadInitialData();
@@ -292,7 +433,7 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
     return () => clearTimeout(timer);
   }, [loadingInitial]);
 
-  // Real-time WebSocket connection to LENS AI backend
+  // Real-time WebSocket connection to LENS AI backend (gracefully degrades to HTTP polling on Vercel Serverless)
   useEffect(() => {
     let unmounted = false;
 
@@ -304,7 +445,11 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
       wsRef.current = ws;
 
       ws.onopen = () => {
-        if (!unmounted) setWsConnected(true);
+        if (unmounted) return;
+        wsEverOpenedRef.current = true;
+        wsFailCountRef.current = 0;
+        setWsConnected(true);
+        setTransportMode('ws');
       };
 
       ws.onmessage = (event) => {
@@ -348,6 +493,27 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
             );
           } else if (msg.type === 'smart-rules:update') {
             setSmartAlertRules(msg.payload as SmartAlertRule[]);
+          } else if (msg.type === 'watchtower:rules') {
+            const p = msg.payload as {
+              rules: WatchtowerRule[];
+              status: WatchtowerSystemStatus;
+            };
+            if (p.rules) setWatchtowerRules(p.rules);
+            if (p.status) setWatchtowerStatus(p.status);
+          } else if (msg.type === 'watchtower:event') {
+            const p = msg.payload as {
+              event: WatchtowerEvent;
+              rules?: WatchtowerRule[];
+              status?: WatchtowerSystemStatus;
+            };
+            if (p.event) {
+              setWatchtowerEvents((prev) => {
+                if (prev.some((e) => e.id === p.event.id)) return prev;
+                return [p.event, ...prev].slice(0, 200);
+              });
+            }
+            if (p.rules) setWatchtowerRules(p.rules);
+            if (p.status) setWatchtowerStatus(p.status);
           } else if (msg.type === 'demo:update') {
             const d = msg.payload as {
               demoPositions: DemoPosition[];
@@ -377,6 +543,14 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
       ws.onclose = () => {
         if (unmounted) return;
         setWsConnected(false);
+        wsFailCountRef.current += 1;
+
+        // If WebSocket never opened after 2 attempts (e.g. Vercel Serverless HTTPS), switch permanently to HTTP polling
+        if (!wsEverOpenedRef.current && wsFailCountRef.current >= 2) {
+          setTransportMode('http');
+          return;
+        }
+
         reconnectTimerRef.current = window.setTimeout(connect, 3000);
       };
 
@@ -395,6 +569,71 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
       wsRef.current?.close();
     };
   }, []);
+
+  // Serverless HTTPS Polling Mode (active whenever transportMode === 'http' and tab is visible)
+  useEffect(() => {
+    if (transportMode !== 'http') return;
+
+    const pollQuotes = async () => {
+      if (document.visibilityState !== 'visible') return;
+      try {
+        const res = await fetch('/api/markets/quotes');
+        if (res.ok) {
+          const d = (await res.json()) as {
+            quotes: MarketQuote[];
+            health: SystemHealthResponse;
+          };
+          const map: Record<string, MarketQuote> = {};
+          for (const q of d.quotes) map[q.assetId] = q;
+          setQuotesMap(map);
+          setHealth(d.health);
+        }
+      } catch {
+        // ignore transient network errors
+      }
+    };
+
+    const pollStateAndWatchtower = async () => {
+      if (document.visibilityState !== 'visible') return;
+      try {
+        const [stateRes, wtRes] = await Promise.all([
+          fetch('/api/state'),
+          fetch('/api/watchtower'),
+        ]);
+        if (stateRes.ok) {
+          const s = (await stateRes.json()) as Parameters<
+            typeof applyStatePayload
+          >[0];
+          applyStatePayload(s);
+        }
+        if (wtRes.ok) {
+          const wt = (await wtRes.json()) as {
+            rules: WatchtowerRule[];
+            events: WatchtowerEvent[];
+            status: WatchtowerSystemStatus;
+          };
+          if (wt.rules) setWatchtowerRules(wt.rules);
+          if (wt.events) setWatchtowerEvents(wt.events);
+          if (wt.status) setWatchtowerStatus(wt.status);
+        }
+      } catch {
+        // ignore transient network errors
+      }
+    };
+
+    const quoteTimer = window.setInterval(() => {
+      void pollQuotes();
+    }, 5000);
+
+    const stateTimer = window.setInterval(() => {
+      void pollStateAndWatchtower();
+    }, 18000);
+
+    return () => {
+      clearInterval(quoteTimer);
+      clearInterval(stateTimer);
+    };
+  }, [transportMode, applyStatePayload]);
 
   const quotes = useMemo(() => {
     if (assets.length === 0) return Object.values(quotesMap);
@@ -804,6 +1043,197 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
     return data.emitted ?? [];
   }, []);
 
+  // --- WATCHTOWER Actions ---
+  const refreshWatchtower = useCallback(async () => {
+    const res = await fetch('/api/watchtower');
+    if (res.ok) {
+      const data = (await res.json()) as {
+        rules: WatchtowerRule[];
+        events: WatchtowerEvent[];
+        status: WatchtowerSystemStatus;
+      };
+      setWatchtowerRules(data.rules ?? []);
+      setWatchtowerEvents(data.events ?? []);
+      setWatchtowerStatus(data.status ?? null);
+    }
+  }, []);
+
+  const createWatchtowerRule = useCallback(
+    async (params: {
+      assetId: string;
+      timeframe: Timeframe;
+      active?: boolean;
+      options: WatchtowerOptionsConfig;
+    }) => {
+      const res = await fetch('/api/watchtower', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(params),
+      });
+      const data = (await res.json()) as {
+        rules?: WatchtowerRule[];
+        events?: WatchtowerEvent[];
+        status?: WatchtowerSystemStatus;
+        emitted?: WatchtowerEvent[];
+        error?: string;
+      };
+      if (!res.ok) {
+        throw new Error(data.error ?? 'Erreur création surveillance Watchtower.');
+      }
+      if (data.rules) setWatchtowerRules(data.rules);
+      if (data.events) setWatchtowerEvents(data.events);
+      if (data.status) setWatchtowerStatus(data.status);
+      return data.emitted ?? [];
+    },
+    []
+  );
+
+  const updateWatchtowerRule = useCallback(
+    async (
+      id: string,
+      partial: Partial<{
+        active: boolean;
+        timeframe: Timeframe;
+        options: WatchtowerOptionsConfig;
+      }>
+    ) => {
+      const res = await fetch(`/api/watchtower/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(partial),
+      });
+      const data = (await res.json()) as {
+        rules?: WatchtowerRule[];
+        status?: WatchtowerSystemStatus;
+        error?: string;
+      };
+      if (!res.ok) {
+        throw new Error(data.error ?? 'Erreur mise à jour Watchtower.');
+      }
+      if (data.rules) setWatchtowerRules(data.rules);
+      if (data.status) setWatchtowerStatus(data.status);
+    },
+    []
+  );
+
+  const deleteWatchtowerRule = useCallback(async (id: string) => {
+    const res = await fetch(`/api/watchtower/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+    if (res.ok) {
+      const data = (await res.json()) as {
+        rules?: WatchtowerRule[];
+        events?: WatchtowerEvent[];
+        status?: WatchtowerSystemStatus;
+      };
+      if (data.rules) setWatchtowerRules(data.rules);
+      if (data.events) setWatchtowerEvents(data.events);
+      if (data.status) setWatchtowerStatus(data.status);
+    }
+  }, []);
+
+  const scanWatchtower = useCallback(async (ruleId?: string, force = true) => {
+    const res = await fetch('/api/watchtower/scan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...(ruleId ? { ruleId } : {}), force }),
+    });
+    const data = (await res.json()) as {
+      emitted?: WatchtowerEvent[];
+      rules?: WatchtowerRule[];
+      events?: WatchtowerEvent[];
+      status?: WatchtowerSystemStatus;
+      error?: string;
+    };
+    if (!res.ok) {
+      throw new Error(data.error ?? 'Erreur analyse Watchtower.');
+    }
+    if (data.rules) setWatchtowerRules(data.rules);
+    if (data.events) setWatchtowerEvents(data.events);
+    if (data.status) setWatchtowerStatus(data.status);
+    return data.emitted ?? [];
+  }, []);
+
+  // --- Web Push Background Subscriptions ---
+  const enableWebPush = useCallback(async (): Promise<boolean> => {
+    if (!webPushSupported) {
+      throw new Error('Les notifications Web Push ne sont pas supportées par ce navigateur.');
+    }
+    setWebPushBusy(true);
+    try {
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') {
+        throw new Error('Permission de notification refusée par le navigateur.');
+      }
+
+      const keyRes = await fetch('/api/push/public-key');
+      if (!keyRes.ok) {
+        throw new Error('Clé VAPID serveur indisponible.');
+      }
+      const keyData = (await keyRes.json()) as {
+        ready: boolean;
+        publicKey: string | null;
+      };
+      if (!keyData.ready || !keyData.publicKey) {
+        throw new Error('Service Web Push serveur non initialisé.');
+      }
+
+      const reg = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+      await navigator.serviceWorker.ready;
+
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(keyData.publicKey),
+        });
+      }
+
+      const saveRes = await fetch('/api/push/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ subscription: sub.toJSON() }),
+      });
+      if (!saveRes.ok) {
+        throw new Error("Échec de l'enregistrement de l'abonnement Web Push.");
+      }
+      const saveData = (await saveRes.json()) as {
+        status?: WatchtowerSystemStatus;
+      };
+      if (saveData.status) setWatchtowerStatus(saveData.status);
+      setWebPushEnabled(true);
+      return true;
+    } finally {
+      setWebPushBusy(false);
+    }
+  }, [webPushSupported]);
+
+  const disableWebPush = useCallback(async () => {
+    if (!('serviceWorker' in navigator)) return;
+    setWebPushBusy(true);
+    try {
+      const reg = await navigator.serviceWorker.getRegistration('/sw.js');
+      const sub = await reg?.pushManager.getSubscription();
+      if (sub) {
+        await fetch('/api/push/subscribe', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ endpoint: sub.endpoint }),
+        });
+        await sub.unsubscribe();
+      }
+      setWebPushEnabled(false);
+    } finally {
+      setWebPushBusy(false);
+    }
+  }, []);
+
+  const testWebPush = useCallback(async () => {
+    const res = await fetch('/api/push/test', { method: 'POST' });
+    const data = (await res.json()) as { sent?: number; failed?: number };
+    return { sent: data.sent ?? 0, failed: data.failed ?? 0 };
+  }, []);
+
   const markAllNotificationsRead = useCallback(async () => {
     const res = await fetch('/api/notifications/read-all', { method: 'POST' });
     if (res.ok) {
@@ -863,12 +1293,16 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
     setSelectedAssetId,
     selectedTimeframe,
     setSelectedTimeframe,
+    focusedAnalysisId,
+    setFocusedAnalysisId,
+    openAnalysisInAnalyzer,
     assets,
     quotes,
     quotesMap,
     health,
     watchdog,
     wsConnected,
+    transportMode,
     latestCandleEvent,
     watchlist,
     analyses,
@@ -903,6 +1337,20 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
     updateSmartAlertRule,
     deleteSmartAlertRule,
     scanSmartAlerts,
+    watchtowerRules,
+    watchtowerEvents,
+    watchtowerStatus,
+    webPushSupported,
+    webPushEnabled,
+    webPushBusy,
+    refreshWatchtower,
+    createWatchtowerRule,
+    updateWatchtowerRule,
+    deleteWatchtowerRule,
+    scanWatchtower,
+    enableWebPush,
+    disableWebPush,
+    testWebPush,
     markAllNotificationsRead,
     clearNotifications,
     updateSettings,

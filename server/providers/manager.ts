@@ -24,6 +24,11 @@ export class MarketProviderManager {
   private listeners = new Set<Listener>();
   private pollTimer: NodeJS.Timeout | null = null;
   private nonCryptoPollTimer: NodeJS.Timeout | null = null;
+  private lastWarmAt = 0;
+  private warmPromise: Promise<void> | null = null;
+  public readonly isServerlessRuntime = Boolean(
+    process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+  );
 
   public readonly binance: BinanceProvider;
   public readonly twelvedata: TwelveDataProvider;
@@ -189,7 +194,8 @@ export class MarketProviderManager {
     });
   }
 
-  async start(): Promise<void> {
+  private seedPlaceholderQuotes(): void {
+    if (this.quotes.size > 0) return;
     for (const asset of TRACKED_ASSETS) {
       const effectiveProvider =
         asset.provider === 'binance'
@@ -219,8 +225,41 @@ export class MarketProviderManager {
         lastUpdatedAt: null,
       });
     }
+  }
 
-    await Promise.allSettled([this.refreshBinance(), this.refreshNonCrypto()]);
+  async ensureWarmQuotes(maxAgeMs = 8_000): Promise<void> {
+    this.seedPlaceholderQuotes();
+    const now = Date.now();
+    const hasAnyPrice = Array.from(this.quotes.values()).some(
+      (q) => q.price !== null
+    );
+    if (hasAnyPrice && now - this.lastWarmAt < maxAgeMs) {
+      return;
+    }
+    if (this.warmPromise) {
+      return this.warmPromise;
+    }
+    this.warmPromise = (async () => {
+      try {
+        await Promise.allSettled([
+          this.refreshBinance(),
+          this.refreshNonCrypto(),
+        ]);
+        this.lastWarmAt = Date.now();
+      } finally {
+        this.warmPromise = null;
+      }
+    })();
+    return this.warmPromise;
+  }
+
+  async start(): Promise<void> {
+    this.seedPlaceholderQuotes();
+    await this.ensureWarmQuotes(0);
+
+    if (this.isServerlessRuntime) {
+      return;
+    }
 
     const binanceSymbols = TRACKED_ASSETS.filter(
       (a) => a.provider === 'binance'
@@ -248,7 +287,10 @@ export class MarketProviderManager {
   }
 
   async refreshBinance(): Promise<void> {
+    this.seedPlaceholderQuotes();
     const quotes = await this.binance.fetchQuotes(TRACKED_ASSETS);
+    const failedCryptoAssets: AssetDefinition[] = [];
+
     for (const q of quotes) {
       const existing = this.quotes.get(q.assetId);
       if (
@@ -260,26 +302,65 @@ export class MarketProviderManager {
       ) {
         continue;
       }
+      if (q.price === null) {
+        const assetDef = findAssetById(q.assetId);
+        if (assetDef?.yahooSymbol) {
+          failedCryptoAssets.push(assetDef);
+          continue;
+        }
+      }
       this.quotes.set(q.assetId, q);
       this.emit({ type: 'quote:update', payload: q });
     }
+
+    if (failedCryptoAssets.length > 0) {
+      const fallbackQuotes = await this.yahoo.fetchQuotes(failedCryptoAssets);
+      for (const fq of fallbackQuotes) {
+        this.quotes.set(fq.assetId, fq);
+        this.emit({ type: 'quote:update', payload: fq });
+      }
+    }
+
+    this.lastWarmAt = Date.now();
     this.emitHealth();
   }
 
   async refreshNonCrypto(): Promise<void> {
+    this.seedPlaceholderQuotes();
+    const nonCryptoAssets = TRACKED_ASSETS.filter(
+      (a) => a.provider !== 'binance'
+    );
+
     if (this.twelvedata.isConfigured()) {
-      const quotes = await this.twelvedata.fetchQuotes(TRACKED_ASSETS);
+      const quotes = await this.twelvedata.fetchQuotes(nonCryptoAssets);
+      const fallbackAssets: AssetDefinition[] = [];
       for (const q of quotes) {
+        if (q.price === null) {
+          const def = findAssetById(q.assetId);
+          if (def?.yahooSymbol) {
+            fallbackAssets.push(def);
+            continue;
+          }
+        }
         this.quotes.set(q.assetId, q);
         this.emit({ type: 'quote:update', payload: q });
       }
+      if (fallbackAssets.length > 0) {
+        const yahooQuotes = await this.yahoo.fetchQuotes(fallbackAssets);
+        for (const yq of yahooQuotes) {
+          this.quotes.set(yq.assetId, yq);
+          this.emit({ type: 'quote:update', payload: yq });
+        }
+      }
     } else {
-      const quotes = await this.yahoo.fetchQuotes(TRACKED_ASSETS);
+      const quotes = await this.yahoo.fetchQuotes(nonCryptoAssets);
       for (const q of quotes) {
         this.quotes.set(q.assetId, q);
         this.emit({ type: 'quote:update', payload: q });
       }
     }
+
+    this.lastWarmAt = Date.now();
     this.emitHealth();
   }
 
@@ -301,6 +382,7 @@ export class MarketProviderManager {
   }
 
   getAllQuotes(): MarketQuote[] {
+    this.seedPlaceholderQuotes();
     return this.getAssets().map(
       (a) =>
         this.quotes.get(a.id) ?? {
@@ -353,24 +435,60 @@ export class MarketProviderManager {
 
     try {
       if (effectiveAsset.provider === 'binance') {
-        this.binance.subscribeKline(effectiveAsset.providerSymbol, timeframe);
-        const { candles, lastUpdatedAt } = await this.binance.fetchKlines(
-          effectiveAsset.providerSymbol,
-          timeframe,
-          220
-        );
-        const { snapshot, series } = computeTechnicalIndicators(candles);
-        return {
-          asset: effectiveAsset,
-          timeframe,
-          provider: 'binance',
-          providerSymbol: effectiveAsset.providerSymbol,
-          status: this.binance.wsConnected ? 'LIVE DATA' : 'DELAYED DATA',
-          lastUpdatedAt,
-          candles,
-          indicators: snapshot,
-          series,
-        };
+        if (!this.isServerlessRuntime) {
+          this.binance.subscribeKline(effectiveAsset.providerSymbol, timeframe);
+        }
+        try {
+          const { candles, lastUpdatedAt } = await this.binance.fetchKlines(
+            effectiveAsset.providerSymbol,
+            timeframe,
+            220
+          );
+          if (candles.length >= 5) {
+            const { snapshot, series } = computeTechnicalIndicators(candles);
+            const recentRest =
+              Date.now() - Date.parse(lastUpdatedAt) < 90_000;
+            return {
+              asset: effectiveAsset,
+              timeframe,
+              provider: 'binance',
+              providerSymbol: effectiveAsset.providerSymbol,
+              status:
+                this.binance.wsConnected || recentRest
+                  ? 'LIVE DATA'
+                  : 'DELAYED DATA',
+              lastUpdatedAt,
+              candles,
+              indicators: snapshot,
+              series,
+            };
+          }
+        } catch (binanceErr) {
+          if (!rawAsset.yahooSymbol) throw binanceErr;
+        }
+
+        if (rawAsset.yahooSymbol) {
+          const { candles, lastUpdatedAt } = await this.yahoo.fetchTimeSeries(
+            rawAsset.yahooSymbol,
+            timeframe
+          );
+          const { snapshot, series } = computeTechnicalIndicators(candles);
+          return {
+            asset: {
+              ...rawAsset,
+              provider: 'yahoo',
+              providerSymbol: rawAsset.yahooSymbol,
+            },
+            timeframe,
+            provider: 'yahoo',
+            providerSymbol: rawAsset.yahooSymbol,
+            status: 'LIVE DATA',
+            lastUpdatedAt,
+            candles,
+            indicators: snapshot,
+            series,
+          };
+        }
       }
 
       if (effectiveAsset.provider === 'yahoo') {
@@ -393,23 +511,55 @@ export class MarketProviderManager {
         };
       }
 
-      const { candles, lastUpdatedAt } = await this.twelvedata.fetchTimeSeries(
-        effectiveAsset.providerSymbol,
-        timeframe,
-        180
-      );
-      const { snapshot, series } = computeTechnicalIndicators(candles);
-      return {
-        asset: effectiveAsset,
-        timeframe,
-        provider: 'twelvedata',
-        providerSymbol: effectiveAsset.providerSymbol,
-        status: this.twelvedata.wsConnected ? 'LIVE DATA' : 'DELAYED DATA',
-        lastUpdatedAt,
-        candles,
-        indicators: snapshot,
-        series,
-      };
+      try {
+        const { candles, lastUpdatedAt } =
+          await this.twelvedata.fetchTimeSeries(
+            effectiveAsset.providerSymbol,
+            timeframe,
+            180
+          );
+        if (candles.length >= 5) {
+          const { snapshot, series } = computeTechnicalIndicators(candles);
+          return {
+            asset: effectiveAsset,
+            timeframe,
+            provider: 'twelvedata',
+            providerSymbol: effectiveAsset.providerSymbol,
+            status: this.twelvedata.wsConnected ? 'LIVE DATA' : 'DELAYED DATA',
+            lastUpdatedAt,
+            candles,
+            indicators: snapshot,
+            series,
+          };
+        }
+      } catch (tdErr) {
+        if (!rawAsset.yahooSymbol) throw tdErr;
+      }
+
+      if (rawAsset.yahooSymbol) {
+        const { candles, lastUpdatedAt } = await this.yahoo.fetchTimeSeries(
+          rawAsset.yahooSymbol,
+          timeframe
+        );
+        const { snapshot, series } = computeTechnicalIndicators(candles);
+        return {
+          asset: {
+            ...rawAsset,
+            provider: 'yahoo',
+            providerSymbol: rawAsset.yahooSymbol,
+          },
+          timeframe,
+          provider: 'yahoo',
+          providerSymbol: rawAsset.yahooSymbol,
+          status: 'DELAYED DATA',
+          lastUpdatedAt,
+          candles,
+          indicators: snapshot,
+          series,
+        };
+      }
+
+      throw new Error(`Données indisponibles pour ${rawAsset.symbol}`);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       const requiresConfig = msg.startsWith('CONFIGURATION_REQUIRED:');
@@ -432,14 +582,22 @@ export class MarketProviderManager {
     }
   }
 
-  getHealth(): SystemHealthResponse {
-    const binanceStatus: FeedStatus = this.binance.wsConnected
-      ? 'LIVE DATA'
-      : this.binance.lastError
-        ? 'CONNECTION ERROR'
+  getHealth(supabaseSnap?: {
+    configured: boolean;
+    connected: boolean;
+    error?: string;
+  }): SystemHealthResponse {
+    const binanceRecent =
+      this.binance.lastMessageAt !== null &&
+      Date.now() - Date.parse(this.binance.lastMessageAt) < 120_000;
+    const binanceStatus: FeedStatus =
+      this.binance.wsConnected || (binanceRecent && !this.binance.lastError)
+        ? 'LIVE DATA'
         : this.binance.lastMessageAt
           ? 'DELAYED DATA'
-          : 'CONNECTION ERROR';
+          : this.binance.lastError
+            ? 'CONNECTION ERROR'
+            : 'DELAYED DATA';
 
     const tdConfigured = this.twelvedata.isConfigured();
     const providers: ProviderHealth[] = [
@@ -470,22 +628,22 @@ export class MarketProviderManager {
         errorMessage: this.twelvedata.lastError,
         rateLimitNote: this.twelvedata.rateLimitNote,
       });
-    } else {
-      const yahooStatus: FeedStatus = this.yahoo.lastError
-        ? 'CONNECTION ERROR'
-        : this.yahoo.lastMessageAt
-          ? 'LIVE DATA'
-          : 'DELAYED DATA';
-      providers.push({
-        provider: 'yahoo',
-        label: 'Yahoo Finance (Sans clé API)',
-        status: yahooStatus,
-        wsConnected: false,
-        configured: true,
-        lastMessageAt: this.yahoo.lastMessageAt,
-        errorMessage: this.yahoo.lastError,
-      });
     }
+
+    const yahooStatus: FeedStatus = this.yahoo.lastError
+      ? 'CONNECTION ERROR'
+      : this.yahoo.lastMessageAt
+        ? 'LIVE DATA'
+        : 'DELAYED DATA';
+    providers.push({
+      provider: 'yahoo',
+      label: 'Yahoo Finance (Sans clé API)',
+      status: yahooStatus,
+      wsConnected: false,
+      configured: true,
+      lastMessageAt: this.yahoo.lastMessageAt,
+      errorMessage: this.yahoo.lastError,
+    });
 
     let overallStatus: FeedStatus = 'CONNECTION ERROR';
     if (providers.some((p) => p.status === 'LIVE DATA')) {
@@ -509,12 +667,15 @@ export class MarketProviderManager {
         : 'Groq Cloud AI'
       : fallbackConfigured
         ? 'LENS AI Cloud Engine'
-        : 'Groq Cloud AI';
+        : 'Moteur Quantitatif Local';
 
-    const supabaseConfigured = Boolean(
-      process.env.SUPABASE_URL?.trim() &&
-        process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
-    );
+    const supabaseConfigured =
+      supabaseSnap?.configured ??
+      Boolean(
+        process.env.SUPABASE_URL?.trim() &&
+          (process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
+            process.env.SUPABASE_ANON_KEY?.trim())
+      );
 
     return {
       overallStatus,
@@ -522,6 +683,9 @@ export class MarketProviderManager {
       aiConfigured,
       aiEngineLabel,
       supabaseConfigured,
+      supabaseConnected: supabaseSnap?.connected,
+      supabaseError: supabaseSnap?.error,
+      runtimeMode: this.isServerlessRuntime ? 'vercel-serverless' : 'node-ws',
       serverTime: new Date().toISOString(),
     };
   }

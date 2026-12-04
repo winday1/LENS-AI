@@ -8,6 +8,7 @@ import {
   BrainCircuit,
   CandlestickChart,
   Compass,
+  Eye,
   History,
   LayoutDashboard,
   Menu,
@@ -40,6 +41,7 @@ const PAGE_ICONS: Record<NavPageId, React.ReactNode> = {
   'ai-analyzer': <BrainCircuit className="w-[18px] h-[18px] shrink-0" />,
   'ai-scanner': <Radar className="w-[18px] h-[18px] shrink-0" />,
   'ai-signals': <Activity className="w-[18px] h-[18px] shrink-0" />,
+  watchtower: <Eye className="w-[18px] h-[18px] shrink-0" />,
   'ai-risk-manager': <ShieldAlert className="w-[18px] h-[18px] shrink-0" />,
   'ai-trading-journal': <BookOpen className="w-[18px] h-[18px] shrink-0" />,
   watchlist: <Bookmark className="w-[18px] h-[18px] shrink-0" />,
@@ -59,6 +61,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     quotesMap,
     health,
     wsConnected,
+    transportMode,
     selectedAssetId,
     setSelectedAssetId,
     notifications,
@@ -125,9 +128,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const activePageLabel =
     NAV_PAGES.find((p) => p.id === activePage)?.label ?? 'Dashboard';
 
-  const overallStatus = !wsConnected
-    ? 'CONNECTION ERROR'
-    : (health?.overallStatus ?? 'DELAYED DATA');
+  const overallStatus =
+    transportMode === 'ws' && !wsConnected
+      ? 'CONNECTION ERROR'
+      : (health?.overallStatus ?? 'DELAYED DATA');
 
   const handleSelectAsset = (assetId: string) => {
     setSelectedAssetId(assetId);
@@ -516,6 +520,42 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                       )}
                     </div>
                   ))}
+                </div>
+
+                <div className="pt-2.5 border-t border-[#1E1E1E] space-y-1.5 text-[11px]">
+                  <div className="flex items-center justify-between text-[#858585]">
+                    <span>Transport temps réel</span>
+                    <span className="font-mono text-white">
+                      {transportMode === 'ws'
+                        ? 'WebSocket Live'
+                        : transportMode === 'http'
+                          ? 'Serverless HTTPS'
+                          : 'Initialisation'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-[#858585]">
+                    <span>Base Supabase</span>
+                    <span
+                      className={`font-mono ${
+                        health?.supabaseConnected
+                          ? 'text-emerald-400'
+                          : health?.supabaseConfigured
+                            ? 'text-red-400'
+                            : 'text-[#858585]'
+                      }`}
+                    >
+                      {health?.supabaseConnected
+                        ? 'Connectée'
+                        : health?.supabaseConfigured
+                          ? 'Erreur'
+                          : 'Stockage local'}
+                    </span>
+                  </div>
+                  {health?.supabaseError && (
+                    <div className="text-red-400 leading-snug">
+                      {health.supabaseError}
+                    </div>
+                  )}
                 </div>
               </div>
             )}
