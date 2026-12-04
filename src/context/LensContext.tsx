@@ -433,8 +433,138 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
     return () => clearTimeout(timer);
   }, [loadingInitial]);
 
-  // Real-time WebSocket connection to LENS AI backend (gracefully degrades to HTTP polling on Vercel Serverless)
+  const handleServerEvent = useCallback(
+    (msg: { type: string; payload: unknown }) => {
+      if (msg.type === 'init') {
+        const payload = msg.payload as {
+          quotes: MarketQuote[];
+          health: SystemHealthResponse;
+          watchdog?: WatchdogStatus;
+          watchtowerStatus?: WatchtowerSystemStatus;
+        };
+        setQuotesMap((prev) => {
+          const next = { ...prev };
+          for (const q of payload.quotes) {
+            const existing = prev[q.assetId];
+            if (
+              existing &&
+              existing.provider === 'binance' &&
+              existing.price !== null &&
+              existing.lastUpdatedAt &&
+              q.lastUpdatedAt &&
+              Date.parse(existing.lastUpdatedAt) > Date.parse(q.lastUpdatedAt)
+            ) {
+              continue;
+            }
+            next[q.assetId] = q;
+          }
+          return next;
+        });
+        setHealth(payload.health);
+        if (payload.watchdog) setWatchdog(payload.watchdog);
+        if (payload.watchtowerStatus) {
+          setWatchtowerStatus(payload.watchtowerStatus);
+        }
+      } else if (msg.type === 'quotes:batch') {
+        const payload = msg.payload as {
+          quotes: MarketQuote[];
+          health: SystemHealthResponse;
+        };
+        setQuotesMap((prev) => {
+          const next = { ...prev };
+          for (const q of payload.quotes) {
+            const existing = prev[q.assetId];
+            if (
+              existing &&
+              existing.provider === 'binance' &&
+              existing.price !== null &&
+              existing.lastUpdatedAt &&
+              q.lastUpdatedAt &&
+              Date.parse(existing.lastUpdatedAt) > Date.parse(q.lastUpdatedAt)
+            ) {
+              continue;
+            }
+            next[q.assetId] = q;
+          }
+          return next;
+        });
+        if (payload.health) setHealth(payload.health);
+      } else if (msg.type === 'quote:update') {
+        const q = msg.payload as MarketQuote;
+        setQuotesMap((prev) => ({ ...prev, [q.assetId]: q }));
+      } else if (msg.type === 'candle:update') {
+        setLatestCandleEvent(msg.payload as LiveCandleEvent);
+      } else if (msg.type === 'health:update') {
+        setHealth(msg.payload as SystemHealthResponse);
+      } else if (msg.type === 'watchdog:status') {
+        setWatchdog(msg.payload as WatchdogStatus);
+      } else if (msg.type === 'signal:new') {
+        const sig = msg.payload as AiAnalysisResult;
+        setAnalyses((prev) => {
+          if (prev.some((s) => s.id === sig.id)) return prev;
+          return [sig, ...prev].slice(0, 100);
+        });
+        playSignalBell(sig.signal);
+      } else if (msg.type === 'signal:updated') {
+        const updated = msg.payload as AiAnalysisResult;
+        setAnalyses((prev) =>
+          prev.map((s) => (s.id === updated.id ? updated : s))
+        );
+      } else if (msg.type === 'smart-rules:update') {
+        setSmartAlertRules(msg.payload as SmartAlertRule[]);
+      } else if (msg.type === 'watchtower:rules') {
+        const p = msg.payload as {
+          rules: WatchtowerRule[];
+          status: WatchtowerSystemStatus;
+        };
+        if (p.rules) setWatchtowerRules(p.rules);
+        if (p.status) setWatchtowerStatus(p.status);
+      } else if (msg.type === 'watchtower:event') {
+        const p = msg.payload as {
+          event: WatchtowerEvent;
+          rules?: WatchtowerRule[];
+          status?: WatchtowerSystemStatus;
+        };
+        if (p.event) {
+          setWatchtowerEvents((prev) => {
+            if (prev.some((e) => e.id === p.event.id)) return prev;
+            return [p.event, ...prev].slice(0, 200);
+          });
+        }
+        if (p.rules) setWatchtowerRules(p.rules);
+        if (p.status) setWatchtowerStatus(p.status);
+      } else if (msg.type === 'demo:update') {
+        const d = msg.payload as {
+          demoPositions: DemoPosition[];
+          pendingOrders: PendingMt5Order[];
+          demoCashBalance: number;
+        };
+        setDemoPositions(d.demoPositions);
+        setPendingOrders(d.pendingOrders);
+        setDemoCashBalance(d.demoCashBalance);
+      } else if (msg.type === 'notification:new') {
+        const notif = msg.payload as AppNotification;
+        setNotifications((prev) => {
+          if (prev.some((n) => n.id === notif.id)) return prev;
+          return [notif, ...prev].slice(0, 100);
+        });
+        setArrivalToasts((prev) => {
+          if (prev.some((n) => n.id === notif.id)) return prev;
+          return [notif, ...prev].slice(0, 3);
+        });
+        playNotificationBell(notif);
+      }
+    },
+    []
+  );
+
+  // Real-time WebSocket connection to LENS AI backend (switches immediately to SSE + Direct Stream on Vercel)
   useEffect(() => {
+    if (health?.runtimeMode === 'vercel-serverless') {
+      setTransportMode('http');
+      return;
+    }
+
     let unmounted = false;
 
     const connect = () => {
@@ -458,83 +588,7 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
             type: string;
             payload: unknown;
           };
-
-          if (msg.type === 'init') {
-            const payload = msg.payload as {
-              quotes: MarketQuote[];
-              health: SystemHealthResponse;
-              watchdog?: WatchdogStatus;
-            };
-            const map: Record<string, MarketQuote> = {};
-            for (const q of payload.quotes) map[q.assetId] = q;
-            setQuotesMap(map);
-            setHealth(payload.health);
-            if (payload.watchdog) setWatchdog(payload.watchdog);
-          } else if (msg.type === 'quote:update') {
-            const q = msg.payload as MarketQuote;
-            setQuotesMap((prev) => ({ ...prev, [q.assetId]: q }));
-          } else if (msg.type === 'candle:update') {
-            setLatestCandleEvent(msg.payload as LiveCandleEvent);
-          } else if (msg.type === 'health:update') {
-            setHealth(msg.payload as SystemHealthResponse);
-          } else if (msg.type === 'watchdog:status') {
-            setWatchdog(msg.payload as WatchdogStatus);
-          } else if (msg.type === 'signal:new') {
-            const sig = msg.payload as AiAnalysisResult;
-            setAnalyses((prev) => {
-              if (prev.some((s) => s.id === sig.id)) return prev;
-              return [sig, ...prev].slice(0, 100);
-            });
-            playSignalBell(sig.signal);
-          } else if (msg.type === 'signal:updated') {
-            const updated = msg.payload as AiAnalysisResult;
-            setAnalyses((prev) =>
-              prev.map((s) => (s.id === updated.id ? updated : s))
-            );
-          } else if (msg.type === 'smart-rules:update') {
-            setSmartAlertRules(msg.payload as SmartAlertRule[]);
-          } else if (msg.type === 'watchtower:rules') {
-            const p = msg.payload as {
-              rules: WatchtowerRule[];
-              status: WatchtowerSystemStatus;
-            };
-            if (p.rules) setWatchtowerRules(p.rules);
-            if (p.status) setWatchtowerStatus(p.status);
-          } else if (msg.type === 'watchtower:event') {
-            const p = msg.payload as {
-              event: WatchtowerEvent;
-              rules?: WatchtowerRule[];
-              status?: WatchtowerSystemStatus;
-            };
-            if (p.event) {
-              setWatchtowerEvents((prev) => {
-                if (prev.some((e) => e.id === p.event.id)) return prev;
-                return [p.event, ...prev].slice(0, 200);
-              });
-            }
-            if (p.rules) setWatchtowerRules(p.rules);
-            if (p.status) setWatchtowerStatus(p.status);
-          } else if (msg.type === 'demo:update') {
-            const d = msg.payload as {
-              demoPositions: DemoPosition[];
-              pendingOrders: PendingMt5Order[];
-              demoCashBalance: number;
-            };
-            setDemoPositions(d.demoPositions);
-            setPendingOrders(d.pendingOrders);
-            setDemoCashBalance(d.demoCashBalance);
-          } else if (msg.type === 'notification:new') {
-            const notif = msg.payload as AppNotification;
-            setNotifications((prev) => {
-              if (prev.some((n) => n.id === notif.id)) return prev;
-              return [notif, ...prev].slice(0, 100);
-            });
-            setArrivalToasts((prev) => {
-              if (prev.some((n) => n.id === notif.id)) return prev;
-              return [notif, ...prev].slice(0, 3);
-            });
-            playNotificationBell(notif);
-          }
+          handleServerEvent(msg);
         } catch {
           // ignore malformed messages
         }
@@ -545,13 +599,13 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
         setWsConnected(false);
         wsFailCountRef.current += 1;
 
-        // If WebSocket never opened after 2 attempts (e.g. Vercel Serverless HTTPS), switch permanently to HTTP polling
-        if (!wsEverOpenedRef.current && wsFailCountRef.current >= 2) {
+        // On Vercel Serverless, /ws fails immediately on first attempt -> switch right away to SSE + Direct WS
+        if (!wsEverOpenedRef.current && wsFailCountRef.current >= 1) {
           setTransportMode('http');
           return;
         }
 
-        reconnectTimerRef.current = window.setTimeout(connect, 3000);
+        reconnectTimerRef.current = window.setTimeout(connect, 2500);
       };
 
       ws.onerror = () => {
@@ -568,25 +622,216 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
       }
       wsRef.current?.close();
     };
-  }, []);
+  }, [handleServerEvent, health?.runtimeMode]);
 
-  // Serverless HTTPS Polling Mode (active whenever transportMode === 'http' and tab is visible)
+  // Serverless Real-Time Mode: SSE (/api/stream) + Direct Binance Public WebSocket + Fast Sync
   useEffect(() => {
     if (transportMode !== 'http') return;
+
+    let unmounted = false;
+    let eventSource: EventSource | null = null;
+    let binanceWs: WebSocket | null = null;
+    let binanceEndpointIdx = 0;
+    let lastTradeUpdateMs = 0;
+
+    const BINANCE_TF_MAP: Record<Timeframe, string> = {
+      '1m': '1m',
+      '5m': '5m',
+      '15m': '15m',
+      '30m': '30m',
+      '1h': '1h',
+      '4h': '4h',
+      '1D': '1d',
+      '1W': '1w',
+    };
+
+    const BINANCE_WS_ENDPOINTS = [
+      'wss://data-stream.binance.vision/stream',
+      'wss://stream.binance.com:9443/stream',
+    ];
+
+    const openSse = () => {
+      if (unmounted || document.visibilityState !== 'visible') return;
+      if (eventSource) return;
+      try {
+        const es = new EventSource('/api/stream');
+        eventSource = es;
+        es.onmessage = (ev) => {
+          try {
+            const msg = JSON.parse(ev.data as string) as {
+              type: string;
+              payload: unknown;
+            };
+            handleServerEvent(msg);
+          } catch {
+            // ignore
+          }
+        };
+        es.onerror = () => {
+          // Allow native EventSource retry, or reopen cleanly if closed
+          if (es.readyState === EventSource.CLOSED) {
+            eventSource = null;
+            if (!unmounted && document.visibilityState === 'visible') {
+              window.setTimeout(openSse, 2000);
+            }
+          }
+        };
+      } catch {
+        // fallback polling continues cleanly
+      }
+    };
+
+    const openDirectBinanceStream = () => {
+      if (unmounted || document.visibilityState !== 'visible') return;
+      const cryptoAssets = assets.filter((a) => a.provider === 'binance');
+      if (cryptoAssets.length === 0) return;
+
+      const streams = cryptoAssets.map(
+        (a) => `${a.providerSymbol.toLowerCase()}@ticker`
+      );
+      const activeAsset = assets.find((a) => a.id === selectedAssetId);
+      if (activeAsset && activeAsset.provider === 'binance') {
+        const sym = activeAsset.providerSymbol.toLowerCase();
+        const tf = BINANCE_TF_MAP[selectedTimeframe] ?? '1h';
+        streams.push(`${sym}@kline_${tf}`);
+        streams.push(`${sym}@aggTrade`);
+      }
+
+      const base =
+        BINANCE_WS_ENDPOINTS[binanceEndpointIdx % BINANCE_WS_ENDPOINTS.length];
+      try {
+        const ws = new WebSocket(`${base}?streams=${streams.join('/')}`);
+        binanceWs = ws;
+
+        ws.onmessage = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.data as string) as {
+              data?: Record<string, unknown>;
+            };
+            const payload = parsed.data ?? (parsed as Record<string, unknown>);
+            const evType = payload.e as string | undefined;
+
+            if (evType === '24hrTicker') {
+              const sym = String(payload.s ?? '').toUpperCase();
+              const assetDef = cryptoAssets.find(
+                (a) => a.providerSymbol.toUpperCase() === sym
+              );
+              const price = Number.parseFloat(String(payload.c ?? ''));
+              const open = Number.parseFloat(String(payload.o ?? ''));
+              const high = Number.parseFloat(String(payload.h ?? ''));
+              const low = Number.parseFloat(String(payload.l ?? ''));
+              const volume = Number.parseFloat(String(payload.v ?? ''));
+              if (!assetDef || !Number.isFinite(price)) return;
+
+              const change = Number.isFinite(open) ? price - open : null;
+              const changePercent =
+                change !== null && open > 0 ? (change / open) * 100 : null;
+              const nowIso = new Date().toISOString();
+
+              setQuotesMap((prev) => ({
+                ...prev,
+                [assetDef.id]: {
+                  assetId: assetDef.id,
+                  symbol: assetDef.symbol,
+                  name: assetDef.name,
+                  category: assetDef.category,
+                  provider: 'binance',
+                  providerSymbol: assetDef.providerSymbol,
+                  price,
+                  change,
+                  changePercent,
+                  high24h: Number.isFinite(high) ? high : null,
+                  low24h: Number.isFinite(low) ? low : null,
+                  volume24h: Number.isFinite(volume) ? volume : null,
+                  status: 'LIVE DATA',
+                  marketState: 'OPEN',
+                  lastUpdatedAt: nowIso,
+                },
+              }));
+            } else if (evType === 'aggTrade') {
+              const now = Date.now();
+              if (now - lastTradeUpdateMs < 150) return;
+              lastTradeUpdateMs = now;
+              const sym = String(payload.s ?? '').toUpperCase();
+              const assetDef = cryptoAssets.find(
+                (a) => a.providerSymbol.toUpperCase() === sym
+              );
+              const price = Number.parseFloat(String(payload.p ?? ''));
+              if (!assetDef || !Number.isFinite(price)) return;
+
+              const nowIso = new Date().toISOString();
+              setQuotesMap((prev) => {
+                const cur = prev[assetDef.id];
+                if (!cur || cur.price === price) return prev;
+                const openRef =
+                  cur.price !== null && cur.change !== null
+                    ? cur.price - cur.change
+                    : null;
+                const change = openRef !== null ? price - openRef : cur.change;
+                const changePercent =
+                  openRef !== null && openRef > 0 && change !== null
+                    ? (change / openRef) * 100
+                    : cur.changePercent;
+                return {
+                  ...prev,
+                  [assetDef.id]: {
+                    ...cur,
+                    price,
+                    change,
+                    changePercent,
+                    status: 'LIVE DATA',
+                    lastUpdatedAt: nowIso,
+                  },
+                };
+              });
+            } else if (evType === 'kline' && payload.k) {
+              const k = payload.k as Record<string, unknown>;
+              const sym = String(payload.s ?? k.s ?? '').toUpperCase();
+              const assetDef = cryptoAssets.find(
+                (a) => a.providerSymbol.toUpperCase() === sym
+              );
+              if (!assetDef) return;
+              const candle: OhlcvCandle = {
+                time: Math.floor(Number(k.t) / 1000),
+                open: Number.parseFloat(String(k.o)),
+                high: Number.parseFloat(String(k.h)),
+                low: Number.parseFloat(String(k.l)),
+                close: Number.parseFloat(String(k.c)),
+                volume: Number.parseFloat(String(k.v)),
+              };
+              if (!Number.isFinite(candle.close)) return;
+              setLatestCandleEvent({
+                assetId: assetDef.id,
+                provider: 'binance',
+                timeframe: selectedTimeframe,
+                candle,
+                lastUpdatedAt: new Date().toISOString(),
+              });
+            }
+          } catch {
+            // ignore malformed frame
+          }
+        };
+
+        ws.onerror = () => {
+          binanceEndpointIdx += 1;
+          ws.close();
+        };
+      } catch {
+        // browser blocked direct WS; SSE + fast polling still keeps quotes updating
+      }
+    };
 
     const pollQuotes = async () => {
       if (document.visibilityState !== 'visible') return;
       try {
-        const res = await fetch('/api/markets/quotes');
+        const res = await fetch('/api/markets/quotes?fast=1');
         if (res.ok) {
           const d = (await res.json()) as {
             quotes: MarketQuote[];
             health: SystemHealthResponse;
           };
-          const map: Record<string, MarketQuote> = {};
-          for (const q of d.quotes) map[q.assetId] = q;
-          setQuotesMap(map);
-          setHealth(d.health);
+          handleServerEvent({ type: 'quotes:batch', payload: d });
         }
       } catch {
         // ignore transient network errors
@@ -621,19 +866,49 @@ export const LensProvider: React.FC<{ children: React.ReactNode }> = ({
       }
     };
 
+    openSse();
+    openDirectBinanceStream();
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        openSse();
+        if (!binanceWs || binanceWs.readyState > WebSocket.OPEN) {
+          openDirectBinanceStream();
+        }
+        void pollQuotes();
+      } else {
+        eventSource?.close();
+        eventSource = null;
+        binanceWs?.close();
+        binanceWs = null;
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
     const quoteTimer = window.setInterval(() => {
       void pollQuotes();
-    }, 5000);
+    }, 4500);
 
     const stateTimer = window.setInterval(() => {
       void pollStateAndWatchtower();
-    }, 18000);
+    }, 12000);
 
     return () => {
+      unmounted = true;
+      document.removeEventListener('visibilitychange', onVisibility);
+      eventSource?.close();
+      binanceWs?.close();
       clearInterval(quoteTimer);
       clearInterval(stateTimer);
     };
-  }, [transportMode, applyStatePayload]);
+  }, [
+    transportMode,
+    assets,
+    selectedAssetId,
+    selectedTimeframe,
+    applyStatePayload,
+    handleServerEvent,
+  ]);
 
   const quotes = useMemo(() => {
     if (assets.length === 0) return Object.values(quotesMap);

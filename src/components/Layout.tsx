@@ -529,7 +529,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                       {transportMode === 'ws'
                         ? 'WebSocket Live'
                         : transportMode === 'http'
-                          ? 'Serverless HTTPS'
+                          ? 'SSE + Direct Live'
                           : 'Initialisation'}
                     </span>
                   </div>

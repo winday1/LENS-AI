@@ -150,7 +150,7 @@ export const TradingChart: React.FC<TradingChartProps> = ({
       if (document.visibilityState === 'visible') {
         void fetchChartData(selectedAssetId, selectedTimeframe, true);
       }
-    }, 15_000);
+    }, 4_500);
     return () => clearInterval(timer);
   }, [transportMode, engineMode, selectedAssetId, selectedTimeframe, fetchChartData]);
 

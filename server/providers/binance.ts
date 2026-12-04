@@ -101,7 +101,7 @@ export class BinanceProvider {
       try {
         const res = await fetch(url, {
           headers,
-          signal: AbortSignal.timeout(5000),
+          signal: AbortSignal.timeout(3200),
         });
         if (res.ok) {
           this.activeRestBaseIdx = idx;

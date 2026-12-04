@@ -129,9 +129,19 @@ export function createLensRuntime(): LensRuntime {
 
   let externalBroadcast: (event: { type: string; payload: unknown }) => void =
     () => {};
+  const sseListeners = new Set<
+    (event: { type: string; payload: unknown }) => void
+  >();
 
   const broadcast = (event: { type: string; payload: unknown }) => {
     externalBroadcast(event);
+    for (const listener of sseListeners) {
+      try {
+        listener(event);
+      } catch {
+        // ignore disconnected SSE clients
+      }
+    }
   };
 
   const smartAlerts = new SmartAlertEngine(providerManager, store, broadcast);
@@ -286,12 +296,25 @@ export function createLensRuntime(): LensRuntime {
     }
   });
 
-  // Ensure Supabase state is hydrated on cold starts before handling API requests
-  app.use('/api', async (_req, _res, next) => {
+  // Ensure Supabase state is hydrated on cold starts & flush writes before serverless freeze
+  app.use('/api', async (req, res, next) => {
     try {
       await store.hydrateFromSupabase();
     } catch {
       // Never block requests if Supabase unreachable
+    }
+    if (
+      providerManager.isServerlessRuntime &&
+      req.method !== 'GET' &&
+      req.method !== 'HEAD'
+    ) {
+      const origJson = res.json.bind(res);
+      res.json = ((body: unknown) => {
+        void store.flushSupabaseSync().finally(() => {
+          if (!res.headersSent) origJson(body);
+        });
+        return res;
+      }) as typeof res.json;
     }
     next();
   });
@@ -299,13 +322,13 @@ export function createLensRuntime(): LensRuntime {
   // --- API Routes ---
 
   app.get('/api/health', async (_req, res) => {
-    await providerManager.ensureWarmQuotes(25_000);
+    await providerManager.ensureWarmQuotes(6_000);
     const supa = await store.supabase.checkHealth();
     res.json(providerManager.getHealth(supa));
   });
 
   app.get('/api/diagnostics', async (_req, res) => {
-    await providerManager.ensureWarmQuotes(15_000);
+    await providerManager.ensureWarmQuotes(8_000);
     const supa = await store.supabase.checkHealth();
     const groq = getGroqDiagnostics();
     res.json({
@@ -324,8 +347,9 @@ export function createLensRuntime(): LensRuntime {
     res.json({ assets: providerManager.getAssets() });
   });
 
-  app.get('/api/markets/quotes', async (_req, res) => {
-    await providerManager.ensureWarmQuotes(4_500);
+  app.get('/api/markets/quotes', async (req, res) => {
+    const fast = req.query.fast === '1';
+    await providerManager.ensureWarmQuotes(fast ? 2_000 : 4_000);
     res.json({
       quotes: providerManager.getAllQuotes(),
       health: providerManager.getHealth({
@@ -334,6 +358,84 @@ export function createLensRuntime(): LensRuntime {
         error: store.supabase.lastError,
       }),
     });
+  });
+
+  // Real-time Server-Sent Events stream for Vercel Serverless (replaces /ws push loop)
+  app.get('/api/stream', async (req, res) => {
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.setHeader('X-Accel-Buffering', 'no');
+    res.flushHeaders?.();
+
+    const sendEvent = (event: { type: string; payload: unknown }) => {
+      if (!res.writableEnded) {
+        res.write(`data: ${JSON.stringify(event)}\n\n`);
+      }
+    };
+
+    sseListeners.add(sendEvent);
+    let closed = false;
+
+    const sendSnapshot = async () => {
+      await providerManager.ensureWarmQuotes(2_000);
+      sendEvent({
+        type: 'init',
+        payload: {
+          quotes: providerManager.getAllQuotes(),
+          health: providerManager.getHealth({
+            configured: store.supabase.isConfigured(),
+            connected: store.supabase.connected,
+            error: store.supabase.lastError,
+          }),
+          watchdog: watchdog.getStatus(),
+          watchtowerStatus: watchtower.getStatus(),
+        },
+      });
+    };
+
+    try {
+      await sendSnapshot();
+    } catch {
+      // continue stream gracefully
+    }
+
+    const tickInterval = setInterval(async () => {
+      if (closed || res.writableEnded) return;
+      try {
+        await providerManager.ensureWarmQuotes(1_800);
+        sendEvent({
+          type: 'quotes:batch',
+          payload: {
+            quotes: providerManager.getAllQuotes(),
+            health: providerManager.getHealth({
+              configured: store.supabase.isConfigured(),
+              connected: store.supabase.connected,
+              error: store.supabase.lastError,
+            }),
+          },
+        });
+      } catch {
+        // ignore transient provider timeout
+      }
+    }, 2_200);
+
+    // Gracefully end SSE stream at 48s so Vercel avoids 60s timeout & EventSource auto-reconnects
+    const maxLifeTimer = setTimeout(() => {
+      cleanup();
+      if (!res.writableEnded) res.end();
+    }, 48_000);
+
+    const cleanup = () => {
+      if (closed) return;
+      closed = true;
+      clearInterval(tickInterval);
+      clearTimeout(maxLifeTimer);
+      sseListeners.delete(sendEvent);
+    };
+
+    req.on('close', cleanup);
+    res.on('close', cleanup);
   });
 
   app.post('/api/markets/refresh', async (_req, res) => {

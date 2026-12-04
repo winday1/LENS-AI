@@ -170,6 +170,7 @@ export class LensStore {
   private hydrated = false;
   private hydrationPromise: Promise<void> | null = null;
   private syncTimer: NodeJS.Timeout | null = null;
+  private pendingSync = false;
 
   constructor() {
     this.dataDir = resolveWritableDataDir();
@@ -237,11 +238,26 @@ export class LensStore {
 
   private scheduleSupabaseSync(): void {
     if (!this.supabase.isConfigured()) return;
+    this.pendingSync = true;
+    if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+      return;
+    }
     if (this.syncTimer) clearTimeout(this.syncTimer);
     this.syncTimer = setTimeout(() => {
       this.syncTimer = null;
+      this.pendingSync = false;
       void this.pushAppStateToSupabase();
     }, 350);
+  }
+
+  async flushSupabaseSync(): Promise<void> {
+    if (!this.supabase.isConfigured() || !this.pendingSync) return;
+    if (this.syncTimer) {
+      clearTimeout(this.syncTimer);
+      this.syncTimer = null;
+    }
+    this.pendingSync = false;
+    await this.pushAppStateToSupabase();
   }
 
   async pushAppStateToSupabase(): Promise<boolean> {
